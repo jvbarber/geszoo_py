@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Nuevo" %} · {{ nivel }}{% endblock %}
+{% block cabecera %}{% blocktranslate %}Nueva {{ nivel }}{% endblocktranslate %}{% if padre %} <span class="text-secondary">· {{ padre }}</span>{% endif %}{% endblock %}
+{% block contenido %}
+<div class="card"><form method="post" novalidate>{% csrf_token %}
+  <div class="card-body">
+    {% for e in form.non_field_errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+    {% for campo in form.hidden_fields %}{{ campo }}{% endfor %}
+    <div class="row">{% for campo in form.visible_fields %}<div class="col-12 col-md-6">{% include "parciales/campo.html" with campo=campo %}</div>{% endfor %}</div>
+  </div>
+  <div class="card-footer d-flex gap-2 justify-content-end">
+    <a class="btn" href="javascript:history.back()">{% translate "Cancelar" %}</a>
+    <button class="btn btn-primary" type="submit">{% translate "Crear" %}</button>
+  </div>
+</form></div>
+{% endblock %}

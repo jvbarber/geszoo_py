@@ -1,0 +1,312 @@
+# =============================================================================
+#  GesZoo · fichero base de Docker Compose.
+#
+#  Desarrollo / máquina propia:   docker compose up -d --build
+#      (se combina solo con docker-compose.override.yml: Mailpit y Daphne sin TLS)
+#  Producción en el VPS, detrás del edge (Caddy público):
+#      docker compose -f docker-compose.yml -f docker-compose.edge.yml up -d
+#      (lo hace scripts/deploy.sh)
+#
+#  Flujo:  navegador ─HTTPS─> [edge Caddy: cert público] ─HTTPS─> front (Caddy de la
+#  app, cert de la CA interna) ─HTTPS─> web (Daphne) ─TLS─> db / redis.
+#  Todos los tramos internos van cifrados con la CA que genera el servicio «certs».
+# =============================================================================
+name: geszoo
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "5" }
+
+x-app: &app
+  build: &build
+    context: ./app
+    network: ${BUILD_NETWORK:-default}
+  image: geszoo-app:latest
+  env_file: .env
+  environment: &app-env
+    BD_ROL: app
+    DB_MIGRADOR_PASSWORD: ""
+    DB_HOST: db
+    DB_PORT: "5432"
+    DB_SSLMODE: verify-full
+    DB_SSLROOTCERT: /certs/ca.crt
+    REDIS_URL: rediss://app:${REDIS_PASSWORD:-}@redis:6379/0
+    REDIS_SEGURIDAD_URL: rediss://app:${REDIS_PASSWORD:-}@redis-seguridad:6379/0
+    CELERY_BROKER_URL: rediss://app:${REDIS_PASSWORD:-}@redis:6379/1
+    REDIS_SSL_CA: /certs/ca.crt
+    DAPHNE_TLS: ${DAPHNE_TLS:-true}
+  volumes:
+    - certs_public:/certs:ro
+    - static:/app/staticfiles
+    - ${MEDIA_HOST_DIR:-media}:/app/media
+    - ${LOG_HOST_DIR:-logs}:/app/logs
+  depends_on: &app-deps
+    certs:
+      condition: service_completed_successfully
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+    redis-seguridad:
+      condition: service_healthy
+  # 'edge': salida a internet (SMTP) y conexión con el Caddy de la app.
+  # 'datos' (interna): BD y Redis. No publica puertos.
+  networks: [edge, datos]
+  restart: unless-stopped
+  stop_grace_period: 30s
+  logging: *logging
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 512
+
+services:
+  # CA interna + certificados (en cada «up»; conserva los válidos y renueva los que caducan).
+  certs:
+    build: *build
+    image: geszoo-app:latest
+    user: root
+    security_opt: ["no-new-privileges:true"]
+    command: ["/bin/sh", "-c", "mkdir -p /app/logs /app/media; chown -R app:app /app/logs /app/media 2>/dev/null || true; exec python /app/docker/generar_certs.py"]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+      CERT_EXTRA_NAMES: ${CERT_EXTRA_NAMES:-}
+    volumes:
+      - ${LOG_HOST_DIR:-logs}:/app/logs
+      - ${MEDIA_HOST_DIR:-media}:/app/media
+      - certs_ca:/ca
+      - certs_db:/db
+      - certs_redis:/redis
+      - certs_front:/front
+      - certs_public:/public
+    networks: [datos]
+    restart: "no"
+    logging: *logging
+
+  # PostgreSQL 18 con TLS obligatorio (verify-full) y roles de mínimo privilegio.
+  db:
+    image: postgres:18-alpine
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -eu
+        D=/var/run/postgresql/ssl
+        mkdir -p "$$D"
+        cp /certs/db.crt /certs/db.key /certs/ca.crt "$$D/"
+        printf '%s\n' \
+          "postgres   postgres   $$POSTGRES_USER" \
+          "postgres   postgres   postgres" \
+          "postgres   postgres   $${DB_LECTURA_USER:-postgres}" > "$$D/pg_ident.conf"
+        if [ -n "$${DB_APP_USER:-}" ]; then
+          ROLES="$${DB_APP_USER},$${DB_MIGRADOR_USER:?Falta DB_MIGRADOR_USER}"
+          TCP4="hostssl    $$POSTGRES_DB $$ROLES 0.0.0.0/0 scram-sha-256"
+          TCP6="hostssl    $$POSTGRES_DB $$ROLES ::/0      scram-sha-256"
+        else
+          TCP4='hostssl    all all 0.0.0.0/0    scram-sha-256'
+          TCP6='hostssl    all all ::/0         scram-sha-256'
+        fi
+        printf '%s\n' \
+          'local      all all              peer map=postgres' \
+          "$$TCP4" \
+          "$$TCP6" \
+          'host       all all 0.0.0.0/0    reject' \
+          'host       all all ::/0         reject' > "$$D/pg_hba.conf"
+        chown -R postgres:postgres "$$D"
+        chmod 700 "$$D"
+        chmod 600 "$$D/db.key" "$$D/pg_hba.conf" "$$D/pg_ident.conf"
+        chmod 644 "$$D/db.crt" "$$D/ca.crt"
+        chown postgres:postgres /var/lib/postgresql
+        chmod 700 /var/lib/postgresql
+        exec docker-entrypoint.sh postgres \
+          -c ssl=on \
+          -c ssl_cert_file="$$D/db.crt" \
+          -c ssl_key_file="$$D/db.key" \
+          -c ssl_ca_file="$$D/ca.crt" \
+          -c ssl_min_protocol_version=TLSv1.2 \
+          -c password_encryption=scram-sha-256 \
+          -c hba_file="$$D/pg_hba.conf" \
+          -c ident_file="$$D/pg_ident.conf" \
+          -c timezone=Europe/Madrid \
+          -c shared_buffers=${PG_SHARED_BUFFERS:-256MB} \
+          -c effective_cache_size=${PG_EFFECTIVE_CACHE_SIZE:-1GB} \
+          -c work_mem=${PG_WORK_MEM:-8MB} \
+          -c random_page_cost=1.1 \
+          -c idle_in_transaction_session_timeout=10min \
+          -c shared_preload_libraries=pg_stat_statements
+    shm_size: 256mb
+    stop_grace_period: 60s
+    logging: *logging
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      DB_PROPIETARIO: ${DB_PROPIETARIO:-}
+      DB_APP_USER: ${DB_APP_USER:-}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:-}
+      DB_MIGRADOR_USER: ${DB_MIGRADOR_USER:-}
+      DB_MIGRADOR_PASSWORD: ${DB_MIGRADOR_PASSWORD:-}
+      DB_LECTURA_USER: ${DB_LECTURA_USER:-}
+      DB_EXTENSIONES: pg_trgm,btree_gist
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256 --auth-local=scram-sha-256 --encoding=UTF8 --locale=C.UTF-8 --data-checksums"
+    volumes:
+      - ${PGDATA_DIR:-pgdata}:/var/lib/postgresql
+      - certs_db:/certs:ro
+      - ./scripts/roles-bd.sql:/roles/roles-bd.sql:ro
+      - ./docker/postgres/10-roles.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
+    depends_on:
+      certs:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB} -h localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [datos]
+    restart: unless-stopped
+
+  # Redis 8 solo TLS: caché, canales (WebSocket), bloqueos de edición y broker de Celery.
+  redis: &redis
+    image: redis:8-alpine
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    command:
+      - /bin/sh
+      - -c
+      - |
+        exec redis-server \
+          --tls-port 6379 --port 0 \
+          --tls-cert-file /certs/redis.crt \
+          --tls-key-file /certs/redis.key \
+          --tls-ca-cert-file /certs/ca.crt \
+          --tls-auth-clients no \
+          --user default off \
+          --user app reset on ">$${REDIS_PASSWORD:?Falta REDIS_PASSWORD}" '~*' '&*' '+@all' '-@dangerous' '-@admin' \
+          --appendonly no --save "" \
+          --maxmemory "$${REDIS_MAXMEMORY:-256mb}" --maxmemory-policy "$${REDIS_POLITICA:-volatile-lru}"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --tls --cacert /certs/ca.crt ping 2>&1 | grep -qE 'PONG|NOAUTH'"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      REDIS_MAXMEMORY: ${REDIS_MAXMEMORY:-256mb}
+      # Sin expulsión: la cola de Celery (db 1) no puede perder tareas.
+      REDIS_POLITICA: noeviction
+    mem_limit: ${REDIS_MEM_LIMIT:-512m}
+    volumes:
+      - certs_redis:/certs:ro
+    depends_on:
+      certs:
+        condition: service_completed_successfully
+    networks: [datos]
+    restart: unless-stopped
+    logging: *logging
+
+  # Sesiones y contadores de seguridad, aparte y sin expulsión de claves.
+  redis-seguridad:
+    <<: *redis
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      REDIS_MAXMEMORY: ${REDIS_SEGURIDAD_MAXMEMORY:-64mb}
+      REDIS_POLITICA: noeviction
+    mem_limit: ${REDIS_SEGURIDAD_MEM_LIMIT:-128m}
+
+  # Migraciones con el rol migrador (el único que puede crear/alterar tablas). Termina.
+  migrar:
+    <<: *app
+    command: ["/app/docker/entrypoint.sh", "migrar"]
+    environment:
+      <<: *app-env
+      BD_ROL: migrador
+      DB_MIGRADOR_PASSWORD: ${DB_MIGRADOR_PASSWORD:-}
+      DB_APP_PASSWORD: ""
+    networks: [datos]
+    restart: "no"
+
+  # Django (ASGI: HTTP + WebSocket) con Daphne.
+  web:
+    <<: *app
+    command: ["/app/docker/entrypoint.sh", "web"]
+    depends_on:
+      <<: *app-deps
+      migrar:
+        condition: service_completed_successfully
+    mem_limit: ${WEB_MEM_LIMIT:-1g}
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os, ssl, urllib.request as u; tls = os.environ.get('DAPHNE_TLS', 'true') == 'true'; ctx = ssl.create_default_context(cafile='/certs/ca.crt') if tls else None; u.build_opener(u.ProxyHandler({}), u.HTTPSHandler(context=ctx)).open(('https' if tls else 'http') + '://localhost:8000/salud/', timeout=5)"
+      interval: 10s
+      timeout: 10s
+      retries: 6
+      start_period: 120s
+
+  # Worker de Celery.
+  tareas:
+    <<: *app
+    command: ["/app/docker/entrypoint.sh", "tareas"]
+    mem_limit: ${TAREAS_MEM_LIMIT:-512m}
+    depends_on:
+      web:
+        condition: service_healthy
+
+  # Celery beat (tareas periódicas). Solo necesita el broker.
+  planificador:
+    <<: *app
+    command: ["/app/docker/entrypoint.sh", "planificador"]
+    mem_limit: ${PLANIFICADOR_MEM_LIMIT:-256m}
+    networks: [datos]
+    depends_on:
+      web:
+        condition: service_healthy
+
+  # Caddy propio de la app: certificado de la CA interna, sirve /static/ y reparte
+  # / y /ws/ a Daphne por HTTPS. En el VPS no publica puertos (lo alcanza el edge).
+  front:
+    image: caddy:2.11-alpine
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${HTTPS_PORT:-8443}:8443"
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certs_front:/certs:ro
+      - static:/srv/static:ro
+      - caddy_data:/data
+    depends_on:
+      web:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider --no-check-certificate https://localhost:8443/salud-front || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [edge]
+    restart: unless-stopped
+    logging: *logging
+
+networks:
+  edge:
+  datos:
+    internal: true
+
+volumes:
+  pgdata:
+  static:
+  media:
+  logs:
+  caddy_data:
+  certs_ca:
+  certs_db:
+  certs_redis:
+  certs_front:
+  certs_public:

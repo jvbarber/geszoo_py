@@ -1,0 +1,17 @@
+{% extends "acceso.html" %}{% load i18n %}
+{% block titulo %}{% translate "Iniciar sesión" %}{% endblock %}
+{% block contenido %}
+<h2 class="h2 text-center mb-4">{% translate "Iniciar sesión" %}</h2>
+<form method="post" novalidate>{% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% for e in form.non_field_errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+  {% include "parciales/campo.html" with campo=form.email %}
+  {% include "parciales/campo.html" with campo=form.password %}
+  <div class="form-footer">
+    <button type="submit" class="btn btn-primary w-100">{% translate "Entrar" %}</button>
+  </div>
+</form>
+{% endblock %}
+{% block pie %}
+<div class="text-center text-secondary mt-3"><a href="{% url 'cuentas:restablecer' %}">{% translate "¿Has olvidado la contraseña?" %}</a></div>
+{% endblock %}

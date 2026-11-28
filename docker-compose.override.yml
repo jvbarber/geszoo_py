@@ -1,0 +1,20 @@
+# Solo DESARROLLO (se carga sola con «docker compose up»; deploy.sh no la usa).
+# Mailpit para ver los correos en http://localhost:8025.
+services:
+  web:
+    environment:
+      DJANGO_DEBUG: "true"
+      EMAIL_HOST: mailpit
+      EMAIL_PORT: "1025"
+      EMAIL_USE_SSL: "false"
+  tareas:
+    environment:
+      DJANGO_DEBUG: "true"
+      EMAIL_HOST: mailpit
+      EMAIL_PORT: "1025"
+      EMAIL_USE_SSL: "false"
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:8025:8025"
+    networks: [edge]

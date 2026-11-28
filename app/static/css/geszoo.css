@@ -1,0 +1,11 @@
+/* GesZoo · ajustes sobre Tabler. Mantener mínimo: el diseño lo da Tabler. */
+:root { --gz-verde: #2f7d4f; }
+.navbar-brand .ti { color: var(--gz-verde); }
+.tabulator { font-size: .875rem; border: 0; }
+.tabulator .tabulator-header .tabulator-col { background: var(--tblr-bg-surface-secondary); }
+.tabulator-row .tabulator-cell { padding: .5rem .75rem; }
+/* En móvil las tablas pliegan columnas (responsiveLayout: collapse). */
+@media (max-width: 576px) {
+  .page-title { font-size: 1.1rem; }
+  .card-footer .btn { flex: 1 1 auto; }
+}

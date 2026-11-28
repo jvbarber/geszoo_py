@@ -1,0 +1,15 @@
+{% extends "acceso.html" %}{% load i18n %}
+{% block titulo %}{% translate "Activar segundo factor" %}{% endblock %}
+{% block contenido %}
+<h2 class="h2 text-center mb-3">{% translate "Activa la verificación en dos pasos" %}</h2>
+<ol class="text-secondary">
+  <li>{% translate "Escanea el código con tu aplicación de autenticación (Google Authenticator, Aegis, 1Password...)." %}</li>
+  <li>{% translate "Escribe el código de 6 dígitos que muestra." %}</li>
+</ol>
+<div class="text-center my-3"><img src="{{ qr }}" alt="{% translate 'Código QR' %}" width="200" height="200" class="bg-white p-2 rounded"></div>
+<p class="small text-secondary text-center">{% translate "Clave manual:" %} <code class="user-select-all">{{ secreto }}</code></p>
+<form method="post" novalidate>{% csrf_token %}
+  {% include "parciales/campo.html" with campo=form.codigo %}
+  <div class="form-footer"><button type="submit" class="btn btn-primary w-100">{% translate "Activar" %}</button></div>
+</form>
+{% endblock %}

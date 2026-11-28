@@ -1,0 +1,7 @@
+Hola {{ user.nombre }}:
+
+Hemos recibido una solicitud para restablecer tu contraseña de GesZoo. Para crear una nueva, abre este enlace (caduca en 2 horas):
+
+{{ protocol }}://{{ domain }}{% url 'cuentas:restablecer_confirmar' uidb64=uid token=token %}
+
+Si no lo has pedido tú, ignora este correo: tu contraseña no cambiará.

@@ -1,0 +1,43 @@
+# =============================================================================
+#  GesZoo · producción en el VPS, detrás del edge (Caddy público, proyecto «edge»).
+#
+#     docker compose -f docker-compose.yml -f docker-compose.edge.yml up -d
+#     (scripts/deploy.sh ya usa estos dos ficheros)
+#
+#  - front no publica puertos: el edge lo alcanza por la red externa 'proxy' como
+#    https://geszoo-front:8443 (TLS con la CA interna, SNI geszoo-front).
+#  - web y tareas se unen a la red 'mail' para enviar correo al docker-mailserver
+#    del VPS (SMTP 465 SSL, tráfico interno).
+#  Publicar el subdominio (como root, una vez):  bash scripts/edge_geszoo.sh
+#  Requiere Docker Compose v2.24.4+ (!reset / !override).
+# =============================================================================
+services:
+  front:
+    ports: !reset []
+    networks: !override
+      edge: {}
+      proxy:
+        aliases:
+          - geszoo-front
+
+  web:
+    environment:
+      DJANGO_DEBUG: "false"
+    networks: !override [edge, datos, mail]
+
+  tareas:
+    environment:
+      DJANGO_DEBUG: "false"
+    networks: !override [edge, datos, mail]
+
+  migrar:
+    environment:
+      DJANGO_DEBUG: "false"
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-proxy}
+  mail:
+    external: true
+    name: ${MAIL_NETWORK:-mail}

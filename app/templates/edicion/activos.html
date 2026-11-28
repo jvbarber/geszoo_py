@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Bloqueos activos" %}{% endblock %}
+{% block cabecera %}{% translate "Bloqueos de edición activos" %}{% endblock %}
+{% block contenido %}
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table" data-tabla>
+      <thead><tr><th>{% translate "Recurso" %}</th><th>{% translate "Id" %}</th><th>{% translate "Usuario" %}</th><th>{% translate "Caduca en (s)" %}</th><th data-sin-filtro></th></tr></thead>
+      <tbody>
+      {% for b in bloqueos %}
+        <tr><td>{{ b.recurso }}</td><td>{{ b.pk }}</td><td>{{ b.info.nombre }} ({{ b.info.username }})</td><td>{{ b.ttl }}</td>
+          <td><form method="post" action="{% url 'edicion:forzar' b.recurso b.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">{% translate "Liberar" %}</button></form></td></tr>
+      {% empty %}
+        <tr><td colspan="5" class="text-secondary">{% translate "No hay bloqueos activos." %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

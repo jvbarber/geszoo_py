@@ -1,0 +1,5 @@
+{% extends "acceso.html" %}{% load i18n %}
+{% block contenido %}
+<h2 class="h2 text-center mb-3">{% translate "Contraseña cambiada" %}</h2>
+<a class="btn btn-primary w-100" href="{% url 'cuentas:login' %}">{% translate "Iniciar sesión" %}</a>
+{% endblock %}

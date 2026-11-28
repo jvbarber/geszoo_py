@@ -1,0 +1,27 @@
+"""Registro de eventos de seguridad (EventoAuditoria) y log «geszoo.auditoria»."""
+import logging
+
+log = logging.getLogger("geszoo.auditoria")
+
+
+def ip_cliente(request):
+    # Caddy (edge y el de la app) añade X-Forwarded-For; el primer valor es el cliente.
+    reenviada = request.META.get("HTTP_X_FORWARDED_FOR", "")
+    ip = reenviada.split(",")[0].strip() if reenviada else request.META.get("REMOTE_ADDR")
+    return ip or None
+
+
+def registrar(tipo, request=None, usuario=None, detalle=None):
+    from .models import EventoAuditoria
+
+    if usuario is None and request is not None and getattr(request, "user", None) is not None:
+        usuario = request.user if request.user.is_authenticated else None
+    ip = ip_cliente(request) if request is not None else None
+    try:
+        EventoAuditoria.objects.create(
+            usuario=usuario, empresa_id=getattr(usuario, "empresa_id", None),
+            tipo=tipo, detalle=detalle or {}, ip=ip,
+        )
+    except Exception:  # la auditoría nunca debe tumbar el login
+        log.exception("No se pudo guardar el evento %s", tipo)
+    log.info("%s usuario=%s ip=%s %s", tipo, getattr(usuario, "pk", None), ip, detalle or "")

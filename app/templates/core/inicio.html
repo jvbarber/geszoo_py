@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Inicio" %}{% endblock %}
+{% block cabecera %}{% translate "Inicio" %}{% endblock %}
+{% block contenido %}
+<div class="row row-cards">
+  <div class="col-12">
+    <div class="card"><div class="card-body">
+      <h3 class="card-title">{% blocktranslate with nombre=user.nombre %}Hola, {{ nombre }}{% endblocktranslate %}</h3>
+      <p class="text-secondary mb-0">{% translate "El panel con alertas, hoja diaria y gráficos llegará con los módulos de individuos, alimentación y salud." %}</p>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
