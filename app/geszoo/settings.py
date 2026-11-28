@@ -201,8 +201,14 @@ CELERY_WORKER_PREFETCH_MULTIPLIER = 1
 CELERY_TASK_TIME_LIMIT = 600
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
 CELERY_TIMEZONE = "Europe/Madrid"
-# Las tareas periódicas se añaden por módulo (ver geszoo/celery.py y <app>/tareas.py).
-CELERY_BEAT_SCHEDULE = {}
+# Tareas periódicas (las tareas viven en <app>/tareas.py).
+from celery.schedules import crontab  # noqa: E402
+
+CELERY_BEAT_SCHEDULE = {
+    # Hoja diaria con 4 días de antelación (dieta pautada + medicación/suplementación).
+    "hoja-diaria": {"task": "alimentacion.generar_hoja_diaria", "schedule": crontab(hour=2, minute=17)},
+    "finalizar-pautas": {"task": "salud.finalizar_pautas", "schedule": crontab(hour=0, minute=41)},
+}
 
 # --- Sesiones -----------------------------------------------------------------
 SESSION_ENGINE = "django.contrib.sessions.backends.cache"
