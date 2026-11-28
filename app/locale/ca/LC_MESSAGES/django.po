@@ -1,0 +1,2939 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: GesZoo\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: actividades/forms.py:10
+msgid "Individuos"
+msgstr "Individus"
+
+#: actividades/models.py:14
+msgid "Entrenamiento"
+msgstr "Entrenament"
+
+#: actividades/models.py:15
+msgid "categoría"
+msgstr "categoria"
+
+#: actividades/models.py:18
+msgid "tipo de actividad"
+msgstr "tipus d'activitat"
+
+#: actividades/models.py:19
+msgid "tipos de actividad"
+msgstr "tipus d'activitat"
+
+#: actividades/models.py:26
+msgid "conducta"
+msgstr "conducta"
+
+#: actividades/models.py:27
+msgid "conductas"
+msgstr "conductes"
+
+#: actividades/models.py:33
+msgid "hora"
+msgstr "hora"
+
+#: actividades/models.py:36
+msgid "responsable"
+msgstr "responsable"
+
+#: actividades/models.py:42
+msgid "sesión"
+msgstr "sessió"
+
+#: actividades/models.py:43
+msgid "sesiones"
+msgstr "sessions"
+
+#: actividades/models.py:58
+msgid "valoración (1-5)"
+msgstr "valoració (1-5)"
+
+#: actividades/models.py:66
+msgid "1 · No responde"
+msgstr "1 · No respon"
+
+#: actividades/models.py:66
+msgid "2 · Inicio"
+msgstr "2 · Inici"
+
+#: actividades/models.py:66
+msgid "3 · En progreso"
+msgstr "3 · En progrés"
+
+#: actividades/models.py:67
+msgid "4 · Casi consolidada"
+msgstr "4 · Quasi consolidada"
+
+#: actividades/models.py:67
+msgid "5 · Consolidada"
+msgstr "5 · Consolidada"
+
+#: actividades/models.py:70
+msgid "nivel"
+msgstr "nivell"
+
+#: actividades/templates/actividades/sesion.html
+msgid "Duración"
+msgstr "Duració"
+
+#: actividades/templates/actividades/sesion.html
+msgid "Responsable"
+msgstr "Responsable"
+
+#: actividades/templates/actividades/sesion.html
+msgid "Valoración"
+msgstr "Valoració"
+
+#: actividades/templates/actividades/sesion.html
+msgid "Notas"
+msgstr "Notes"
+
+#: actividades/templates/actividades/sesion.html
+msgid "Guardar"
+msgstr "Guardar"
+
+#: actividades/templates/actividades/sesion.html
+msgid "Conductas"
+msgstr "Conductes"
+
+#: actividades/templates/actividades/sesion.html
+msgid "Sin evaluar."
+msgstr "Sense avaluar."
+
+#: actividades/templates/actividades/sesion.html
+msgid "Evaluar"
+msgstr "Avaluar"
+
+#: actividades/views.py:32
+msgid "Actividades y entrenamientos"
+msgstr "Activitats i entrenaments"
+
+#: actividades/views.py:36
+msgid "Fecha"
+msgstr "Data"
+
+#: actividades/views.py:38
+msgid "Hora"
+msgstr "Hora"
+
+#: actividades/views.py:39
+msgid "Categoría"
+msgstr "Categoria"
+
+#: actividades/views.py:42
+msgid "Equipo"
+msgstr "Equip"
+
+#: actividades/views.py:83
+msgid "Nueva actividad"
+msgstr "Nova activitat"
+
+#: actividades/views.py:83
+msgid "Nuevo entrenamiento"
+msgstr "Nou entrenament"
+
+#: alimentacion/forms.py:17
+msgid "Toma"
+msgstr "Presa"
+
+#: alimentacion/forms.py:20
+msgid "Cantidad"
+msgstr "Quantitat"
+
+#: alimentacion/forms.py:21
+msgid "Unidad"
+msgstr "Unitat"
+
+#: alimentacion/forms.py:32
+msgid "La dieta necesita al menos un alimento."
+msgstr "La dieta necessita almenys un aliment."
+
+#: alimentacion/models.py:103
+msgid "cantidad"
+msgstr "quantitat"
+
+#: alimentacion/models.py:104
+msgid "unidad"
+msgstr "unitat"
+
+#: alimentacion/models.py:107
+msgid "alimento de la toma"
+msgstr "aliment de la presa"
+
+#: alimentacion/models.py:108
+msgid "alimentos de la toma"
+msgstr "aliments de la presa"
+
+#: alimentacion/models.py:130
+msgid "pautado (g)"
+msgstr "pautat (g)"
+
+#: alimentacion/models.py:131
+msgid "consumido (g)"
+msgstr "consumit (g)"
+
+#: alimentacion/models.py:132
+msgid "kcal consumidas"
+msgstr "kcal consumides"
+
+#: alimentacion/models.py:133
+msgid "observaciones"
+msgstr "observacions"
+
+#: alimentacion/models.py:139
+msgid "registro de alimentación"
+msgstr "registre d'alimentació"
+
+#: alimentacion/models.py:140
+msgid "diario de alimentación"
+msgstr "diari d'alimentació"
+
+#: alimentacion/models.py:17
+msgid "grupo de alimentos"
+msgstr "grup d'aliments"
+
+#: alimentacion/models.py:18
+msgid "grupos de alimentos"
+msgstr "grups d'aliments"
+
+#: alimentacion/models.py:22
+msgid "Congelado"
+msgstr "Congelat"
+
+#: alimentacion/models.py:22
+msgid "Refrigerado"
+msgstr "Refrigerat"
+
+#: alimentacion/models.py:22
+msgid "Ambiente"
+msgstr "Ambient"
+
+#: alimentacion/models.py:24
+msgid "grupo"
+msgstr "grup"
+
+#: alimentacion/models.py:25
+msgid "kcal por kg"
+msgstr "kcal per kg"
+
+#: alimentacion/models.py:26
+msgid "conservación"
+msgstr "conservació"
+
+#: alimentacion/models.py:30
+msgid "alimentos"
+msgstr "aliments"
+
+#: alimentacion/models.py:44
+msgid "motivo del cambio"
+msgstr "motiu del canvi"
+
+#: alimentacion/models.py:48
+msgid "dieta"
+msgstr "dieta"
+
+#: alimentacion/models.py:49
+msgid "dietas"
+msgstr "dietes"
+
+#: alimentacion/models.py:87
+msgid "orden"
+msgstr "ordre"
+
+#: alimentacion/models.py:88
+msgid "toma"
+msgstr "presa"
+
+#: alimentacion/models.py:93
+msgid "tomas"
+msgstr "preses"
+
+#: alimentacion/templates/alimentacion/hoja.html
+msgid "Día anterior"
+msgstr "Dia anterior"
+
+#: alimentacion/templates/alimentacion/hoja.html
+msgid "Ver"
+msgstr "Veure"
+
+#: alimentacion/templates/alimentacion/hoja.html
+msgid "Día siguiente"
+msgstr "Dia següent"
+
+#: alimentacion/templates/alimentacion/hoja.html
+msgid "No se ha podido guardar. Revisa la conexión."
+msgstr "No s'ha pogut guardar. Revisa la connexió."
+
+#: alimentacion/templates/alimentacion/hoja.html
+msgid "Anotar todo lo pautado como consumido"
+msgstr "Anotar tot el pautat com a consumit"
+
+#: alimentacion/templates/alimentacion/hoja.html
+msgid "Todo"
+msgstr "Tot"
+
+#: alimentacion/templates/alimentacion/hoja.html
+msgid "Medicación y suplementos"
+msgstr "Medicació i suplements"
+
+#: alimentacion/templates/alimentacion/hoja.html
+msgid "Dada"
+msgstr "Donada"
+
+#: alimentacion/templates/alimentacion/hoja.html
+msgid "No"
+msgstr "No"
+
+#: alimentacion/templates/alimentacion/hoja.html
+msgid "No hay nada pautado para este día."
+msgstr "No hi ha res pautat per a este dia."
+
+#: alimentacion/templates/alimentacion/hoja.html
+msgid "No tienes ningún equipo asignado."
+msgstr "No tens cap equip assignat."
+
+#: alimentacion/templates/alimentacion/nueva_dieta.html
+msgid "Nueva dieta"
+msgstr "Nova dieta"
+
+#: alimentacion/templates/alimentacion/nueva_dieta.html
+#, python-format
+msgid ""
+"Se parte de la dieta vigente (desde %(f)s); al guardar se cerrará el día "
+"anterior al inicio de la nueva."
+msgstr ""
+"Es parteix de la dieta vigent (des del %(f)s); en guardar es tancarà el dia "
+"anterior a l'inici de la nova."
+
+#: alimentacion/templates/alimentacion/nueva_dieta.html
+msgid "El individuo no tiene dieta vigente."
+msgstr "L'individu no té dieta vigent."
+
+#: alimentacion/templates/alimentacion/nueva_dieta.html
+msgid ""
+"Puede haber una o varias tomas al día: escribe el mismo nombre de toma en "
+"todos sus alimentos."
+msgstr ""
+"Pot haver-hi una o diverses preses al dia: escriu el mateix nom de presa en "
+"tots els seus aliments."
+
+#: alimentacion/templates/alimentacion/nueva_dieta.html
+msgid "Alimentos por toma"
+msgstr "Aliments per presa"
+
+#: alimentacion/templates/alimentacion/nueva_dieta.html
+msgid "Quitar"
+msgstr "Llevar"
+
+#: alimentacion/templates/alimentacion/nueva_dieta.html
+msgid "Añadir alimento"
+msgstr "Afegir aliment"
+
+#: alimentacion/templates/alimentacion/nueva_dieta.html
+msgid "Guardar dieta"
+msgstr "Guardar dieta"
+
+#: alimentacion/views.py:105
+msgid "Cantidad no válida."
+msgstr "Quantitat no vàlida."
+
+#: alimentacion/views.py:158
+msgid "Individuo"
+msgstr "Individu"
+
+#: alimentacion/views.py:162
+msgid "Pautado (g)"
+msgstr "Pautat (g)"
+
+#: alimentacion/views.py:163
+msgid "Consumido (g)"
+msgstr "Consumit (g)"
+
+#: alimentacion/views.py:164
+msgid "Kcal"
+msgstr "Kcal"
+
+#: alimentacion/views.py:165
+msgid "Observaciones"
+msgstr "Observacions"
+
+#: alimentacion/views.py:227
+msgid "Dieta guardada. La anterior queda en el historial."
+msgstr "Dieta guardada. L'anterior queda en l'historial."
+
+#: alimentacion/views.py:242
+msgid "Grupo"
+msgstr "Grup"
+
+#: alimentacion/views.py:243
+msgid "Kcal/kg"
+msgstr "Kcal/kg"
+
+#: alimentacion/views.py:244
+msgid "Conservación"
+msgstr "Conservació"
+
+#: alimentacion/views.py:245
+msgid "Propio de"
+msgstr "Propi de"
+
+#: alimentacion/views.py:245
+msgid "Común"
+msgstr "Comú"
+
+#: alimentacion/views.py:255
+msgid "Nuevo alimento"
+msgstr "Nou aliment"
+
+#: almacenes/forms.py:20
+msgid "Traspaso, salida, merma o ajuste a la baja."
+msgstr "Traspàs, eixida, minva o ajust a la baixa."
+
+#: almacenes/forms.py:21
+msgid "Entrada, traspaso o ajuste al alza."
+msgstr "Entrada, traspàs o ajust a l'alça."
+
+#: almacenes/models.py:15
+msgid "Entrada (proveedor)"
+msgstr "Entrada (proveïdor)"
+
+#: almacenes/models.py:15
+msgid "Traspaso entre almacenes"
+msgstr "Traspàs entre magatzems"
+
+#: almacenes/models.py:16
+msgid "Salida a alimentación"
+msgstr "Eixida a alimentació"
+
+#: almacenes/models.py:16
+msgid "Merma / caducado"
+msgstr "Minva / caducat"
+
+#: almacenes/models.py:16
+msgid "Ajuste de inventario"
+msgstr "Ajust d'inventari"
+
+#: almacenes/models.py:21
+msgid "alimento"
+msgstr "aliment"
+
+#: almacenes/models.py:22
+msgid "cantidad (kg)"
+msgstr "quantitat (kg)"
+
+#: almacenes/models.py:24
+msgid "origen"
+msgstr "origen"
+
+#: almacenes/models.py:27
+msgid "destino"
+msgstr "destinació"
+
+#: almacenes/models.py:29
+msgid "lote"
+msgstr "lot"
+
+#: almacenes/models.py:30
+msgid "caducidad"
+msgstr "caducitat"
+
+#: almacenes/models.py:31
+msgid "proveedor"
+msgstr "proveïdor"
+
+#: almacenes/models.py:32
+msgid "albarán / documento"
+msgstr "albarà / document"
+
+#: almacenes/models.py:38
+msgid "movimiento de alimento"
+msgstr "moviment d'aliment"
+
+#: almacenes/models.py:39
+msgid "movimientos de alimento"
+msgstr "moviments d'aliment"
+
+#: almacenes/models.py:54
+msgid "Indica el almacén de origen."
+msgstr "Indica el magatzem d'origen."
+
+#: almacenes/models.py:56
+msgid "Indica el almacén de destino."
+msgstr "Indica el magatzem de destinació."
+
+#: almacenes/models.py:62
+msgid "Un ajuste suma (destino) o resta (origen) en un único almacén."
+msgstr "Un ajust suma (destinació) o resta (origen) en un únic magatzem."
+
+#: almacenes/models.py:64
+msgid "El origen y el destino no pueden ser el mismo."
+msgstr "L'origen i la destinació no poden ser el mateix."
+
+#: almacenes/models.py:67
+msgid "Solo se mueve alimento entre instalaciones de almacenamiento."
+msgstr "Només es mou aliment entre instal·lacions d'emmagatzematge."
+
+#: almacenes/models.py:71
+#, python-format
+msgid "No hay bastante stock en el origen (%(kg)s kg)."
+msgstr "No hi ha prou estoc en l'origen (%(kg)s kg)."
+
+#: almacenes/templates/almacenes/resumen.html
+msgid "Stock de alimento"
+msgstr "Estoc d'aliment"
+
+#: almacenes/templates/almacenes/resumen.html
+msgid "Movimientos"
+msgstr "Moviments"
+
+#: almacenes/templates/almacenes/resumen.html
+msgid "Movimiento"
+msgstr "Moviment"
+
+#: almacenes/templates/almacenes/resumen.html
+msgid "Vacío"
+msgstr "Buit"
+
+#: almacenes/templates/almacenes/resumen.html
+msgid "No hay almacenes en tu ámbito."
+msgstr "No hi ha magatzems en el teu àmbit."
+
+#: almacenes/views.py:37
+msgid "Movimientos de alimento"
+msgstr "Moviments d'aliment"
+
+#: almacenes/views.py:44
+msgid "Alimento"
+msgstr "Aliment"
+
+#: almacenes/views.py:45
+msgid "Kg"
+msgstr "Kg"
+
+#: almacenes/views.py:46
+msgid "Origen"
+msgstr "Origen"
+
+#: almacenes/views.py:47
+msgid "Destino"
+msgstr "Destinació"
+
+#: almacenes/views.py:48
+msgid "Lote"
+msgstr "Lot"
+
+#: almacenes/views.py:49
+msgid "Caducidad"
+msgstr "Caducitat"
+
+#: almacenes/views.py:50
+msgid "Proveedor"
+msgstr "Proveïdor"
+
+#: almacenes/views.py:59
+msgid "Stock"
+msgstr "Estoc"
+
+#: almacenes/views.py:66
+msgid "Nuevo movimiento de alimento"
+msgstr "Nou moviment d'aliment"
+
+#: core/models.py:102
+msgid "cambio"
+msgstr "canvi"
+
+#: core/models.py:103
+msgid "historial de cambios"
+msgstr "historial de canvis"
+
+#: core/models.py:191
+msgid "No pertenece al nivel superior seleccionado."
+msgstr "No pertany al nivell superior seleccionat."
+
+#: core/models.py:30
+msgid "creado"
+msgstr "creat"
+
+#: core/models.py:31
+msgid "modificado"
+msgstr "modificat"
+
+#: core/models.py:34
+msgid "creado por"
+msgstr "creat per"
+
+#: core/models.py:38
+msgid "modificado por"
+msgstr "modificat per"
+
+#: core/models.py:46
+msgid "versión"
+msgstr "versió"
+
+#: core/tablas.py:66
+msgid "Sí"
+msgstr "Sí"
+
+#: core/tablas.py:85
+msgid "sí / no"
+msgstr "sí / no"
+
+#: core/vistas.py:17
+msgid "Guardado correctamente."
+msgstr "Guardat correctament."
+
+#: cuentas/catalogo.py:12
+msgid "Consultar"
+msgstr "Consultar"
+
+#: cuentas/catalogo.py:14
+msgid "Modificar"
+msgstr "Modificar"
+
+#: cuentas/catalogo.py:15
+msgid "Borrar"
+msgstr "Esborrar"
+
+#: cuentas/catalogo.py:21
+msgid "Fichas médicas y salud"
+msgstr "Fitxes mèdiques i salut"
+
+#: cuentas/catalogo.py:22
+msgid "Medicación y suplementación"
+msgstr "Medicació i suplementació"
+
+#: cuentas/catalogo.py:23
+msgid "Dietas"
+msgstr "Dietes"
+
+#: cuentas/catalogo.py:25
+msgid "Control de peso"
+msgstr "Control de pes"
+
+#: cuentas/catalogo.py:26
+msgid "Actividades y sesiones"
+msgstr "Activitats i sessions"
+
+#: cuentas/catalogo.py:27
+msgid "Entrenamientos"
+msgstr "Entrenaments"
+
+#: cuentas/catalogo.py:29
+msgid "Instalaciones y ubicaciones"
+msgstr "Instal·lacions i ubicacions"
+
+#: cuentas/catalogo.py:30
+msgid "Controles de instalaciones"
+msgstr "Controls d'instal·lacions"
+
+#: cuentas/catalogo.py:31
+msgid "Almacenes y movimientos de alimento"
+msgstr "Magatzems i moviments d'aliment"
+
+#: cuentas/catalogo.py:32
+msgid "Catálogos (especies, alimentos, medicamentos...)"
+msgstr "Catàlegs (espècies, aliments, medicaments...)"
+
+#: cuentas/catalogo.py:33
+msgid "Organigrama de la empresa"
+msgstr "Organigrama de l'empresa"
+
+#: cuentas/catalogo.py:35
+msgid "Roles y permisos"
+msgstr "Rols i permisos"
+
+#: cuentas/forms.py:14
+msgid "Código de 6 dígitos"
+msgstr "Codi de 6 dígits"
+
+#: cuentas/forms.py:8
+msgid "Contraseña"
+msgstr "Contrasenya"
+
+#: cuentas/gestion.py:110
+msgid "Correo"
+msgstr "Correu"
+
+#: cuentas/gestion.py:112
+msgid "Empresa"
+msgstr "Empresa"
+
+#: cuentas/gestion.py:114
+msgid "Administrador"
+msgstr "Administrador"
+
+#: cuentas/gestion.py:116
+msgid "2FA"
+msgstr "2FA"
+
+#: cuentas/gestion.py:117
+msgid "Activo"
+msgstr "Actiu"
+
+#: cuentas/gestion.py:118
+msgid "Último acceso"
+msgstr "Últim accés"
+
+#: cuentas/gestion.py:219
+#, python-format
+msgid "Se ha enviado a %(email)s un enlace para crear la contraseña."
+msgstr "S'ha enviat a %(email)s un enllaç per a crear la contrasenya."
+
+#: cuentas/gestion.py:221
+msgid "Usuario guardado."
+msgstr "Usuari guardat."
+
+#: cuentas/gestion.py:239
+msgid "Rol"
+msgstr "Rol"
+
+#: cuentas/gestion.py:240
+msgid "Ámbito"
+msgstr "Àmbit"
+
+#: cuentas/gestion.py:240
+msgid "Global (plantilla)"
+msgstr "Global (plantilla)"
+
+#: cuentas/gestion.py:241
+msgid "Descripción"
+msgstr "Descripció"
+
+#: cuentas/gestion.py:285
+msgid "Rol guardado."
+msgstr "Rol guardat."
+
+#: cuentas/gestion.py:47
+msgid "Toda la empresa"
+msgstr "Tota l'empresa"
+
+#: cuentas/gestion.py:60
+msgid "Ámbito de acceso"
+msgstr "Àmbit d'accés"
+
+#: cuentas/gestion.py:62
+msgid "Qué datos ve: puede tener varios."
+msgstr "Quines dades veu: en pot tindre diversos."
+
+#: cuentas/gestion.py:98
+msgid "Ya existe un usuario con ese correo."
+msgstr "Ja existix un usuari amb eixe correu."
+
+#: cuentas/models.py:102
+msgid "El usuario debe pertenecer a una empresa."
+msgstr "L'usuari ha de pertànyer a una empresa."
+
+#: cuentas/models.py:154
+msgid "permisos"
+msgstr "permisos"
+
+#: cuentas/models.py:176
+msgid "rol"
+msgstr "rol"
+
+#: cuentas/models.py:177
+msgid "roles"
+msgstr "rols"
+
+#: cuentas/models.py:204
+msgid "El rol pertenece a otra empresa."
+msgstr "El rol pertany a una altra empresa."
+
+#: cuentas/models.py:216
+msgid "motivo"
+msgstr "motiu"
+
+#: cuentas/models.py:221
+msgid "excepción de permiso"
+msgstr "excepció de permís"
+
+#: cuentas/models.py:222
+msgid "excepciones de permisos"
+msgstr "excepcions de permisos"
+
+#: cuentas/models.py:231
+msgid "Sede"
+msgstr "Seu"
+
+#: cuentas/models.py:249
+msgid "ámbito"
+msgstr "àmbit"
+
+#: cuentas/models.py:250
+msgid "ámbitos"
+msgstr "àmbits"
+
+#: cuentas/models.py:264
+msgid "Selecciona el elemento del nivel elegido."
+msgstr "Selecciona l'element del nivell triat."
+
+#: cuentas/models.py:268
+msgid "El ámbito debe estar dentro de la empresa del usuario."
+msgstr "L'àmbit ha d'estar dins de l'empresa de l'usuari."
+
+#: cuentas/models.py:48
+msgid "correo electrónico"
+msgstr "correu electrònic"
+
+#: cuentas/models.py:50
+msgid "apellidos"
+msgstr "cognoms"
+
+#: cuentas/models.py:55
+msgid "administrador global"
+msgstr "administrador global"
+
+#: cuentas/models.py:56
+msgid "administrador de la empresa"
+msgstr "administrador de l'empresa"
+
+#: cuentas/models.py:58
+msgid "acceso a la administración técnica"
+msgstr "accés a l'administració tècnica"
+
+#: cuentas/models.py:60
+msgid "segundo factor obligatorio"
+msgstr "segon factor obligatori"
+
+#: cuentas/models.py:61
+msgid "Solo el superadministrador puede activarlo o desactivarlo."
+msgstr "Només el superadministrador pot activar-lo o desactivar-lo."
+
+#: cuentas/models.py:63
+msgid "idioma"
+msgstr "idioma"
+
+#: cuentas/models.py:67
+msgid "alta"
+msgstr "alta"
+
+#: cuentas/models.py:77
+msgid "usuario"
+msgstr "usuari"
+
+#: cuentas/models.py:78
+msgid "usuarios"
+msgstr "usuaris"
+
+#: cuentas/views.py:109
+msgid "Demasiados códigos incorrectos. Vuelve a iniciar sesión más tarde."
+msgstr "Massa codis incorrectes. Torna a iniciar la sessió més tard."
+
+#: cuentas/views.py:124
+msgid "Código incorrecto."
+msgstr "Codi incorrecte."
+
+#: cuentas/views.py:144
+msgid "El segundo factor no está activado para tu usuario."
+msgstr "El segon factor no està activat per al teu usuari."
+
+#: cuentas/views.py:159
+msgid "Segundo factor activado."
+msgstr "Segon factor activat."
+
+#: cuentas/views.py:161
+msgid "Código incorrecto. Comprueba la hora del móvil."
+msgstr "Codi incorrecte. Comprova l'hora del mòbil."
+
+#: cuentas/views.py:62
+msgid "La sesión se ha cerrado por inactividad."
+msgstr "La sessió s'ha tancat per inactivitat."
+
+#: cuentas/views.py:68
+msgid "Demasiados intentos. Espera unos minutos y vuelve a probar."
+msgstr "Massa intents. Espera uns minuts i torna a provar-ho."
+
+#: cuentas/views.py:74
+msgid "Correo o contraseña incorrectos."
+msgstr "Correu o contrasenya incorrectes."
+
+#: edicion/views.py:34
+msgid "Bloqueo liberado."
+msgstr "Bloqueig alliberat."
+
+#: edicion/vistas.py:108
+msgid "Cambios guardados."
+msgstr "Canvis guardats."
+
+#: edicion/vistas.py:22
+msgid ""
+"Este registro se está modificando en este momento. Puedes consultarlo, pero "
+"no editarlo hasta que quede libre."
+msgstr ""
+"Este registre s'està modificant en este moment. Pots consultar-lo, però no "
+"editar-lo fins que quede lliure."
+
+#: edicion/vistas.py:24
+msgid ""
+"Otro usuario ha guardado cambios en este registro mientras lo editabas. "
+"Cancela y vuelve a abrirlo para ver los datos actuales."
+msgstr ""
+"Un altre usuari ha guardat canvis en este registre mentres l'editaves. "
+"Cancel·la i torna a obrir-lo per a veure les dades actuals."
+
+#: edicion/vistas.py:88
+msgid "Edición cancelada."
+msgstr "Edició cancel·lada."
+
+#: edicion/vistas.py:91
+msgid "Se ha perdido el bloqueo de edición y no se han guardado los cambios. "
+msgstr "S'ha perdut el bloqueig d'edició i no s'han guardat els canvis. "
+
+#: enriquecimiento/apps.py:7
+msgid "Enriquecimiento ambiental"
+msgstr "Enriquiment ambiental"
+
+#: enriquecimiento/forms.py:22
+msgid "División o equipo"
+msgstr "Divisió o equip"
+
+#: enriquecimiento/forms.py:59
+#, python-format
+msgid "%% %(tipo)s"
+msgstr "%% %(tipo)s"
+
+#: enriquecimiento/forms.py:62
+msgid "Solo para el reparto personalizado."
+msgstr "Només per al repartiment personalitzat."
+
+#: enriquecimiento/forms.py:69
+msgid "En el reparto personalizado los porcentajes deben sumar 100."
+msgstr "En el repartiment personalitzat els percentatges han de sumar 100."
+
+#: enriquecimiento/forms.py:74
+msgid "Como máximo 5 actividades al día."
+msgstr "Com a màxim 5 activitats al dia."
+
+#: enriquecimiento/models.py:11
+msgid "Motriz"
+msgstr "Motriu"
+
+#: enriquecimiento/models.py:11
+msgid "Sensorial"
+msgstr "Sensorial"
+
+#: enriquecimiento/models.py:11
+msgid "Alimentación"
+msgstr "Alimentació"
+
+#: enriquecimiento/models.py:12
+msgid "Estructural"
+msgstr "Estructural"
+
+#: enriquecimiento/models.py:12
+msgid "Cognitivo"
+msgstr "Cognitiu"
+
+#: enriquecimiento/models.py:16
+msgid "nombre"
+msgstr "nom"
+
+#: enriquecimiento/models.py:17
+msgid "tipo"
+msgstr "tipus"
+
+#: enriquecimiento/models.py:18
+msgid "descripción"
+msgstr "descripció"
+
+#: enriquecimiento/models.py:19
+msgid "materiales"
+msgstr "materials"
+
+#: enriquecimiento/models.py:20
+msgid "duración (min)"
+msgstr "duració (min)"
+
+#: enriquecimiento/models.py:21
+msgid "activa"
+msgstr "activa"
+
+#: enriquecimiento/models.py:24
+msgid "actividad de enriquecimiento"
+msgstr "activitat d'enriquiment"
+
+#: enriquecimiento/models.py:25
+msgid "actividades de enriquecimiento"
+msgstr "activitats d'enriquiment"
+
+#: enriquecimiento/models.py:35
+msgid "Proporcional: cada tipo según cuántas actividades tiene"
+msgstr "Proporcional: cada tipus segons quantes activitats té"
+
+#: enriquecimiento/models.py:36
+msgid "Equitativo: todos los tipos se repiten lo mismo"
+msgstr "Equitatiu: tots els tipus es repetixen igual"
+
+#: enriquecimiento/models.py:37
+msgid "Personalizado: porcentaje por tipo"
+msgstr "Personalitzat: percentatge per tipus"
+
+#: enriquecimiento/models.py:40
+msgid "desde"
+msgstr "des de"
+
+#: enriquecimiento/models.py:41
+msgid "hasta"
+msgstr "fins a"
+
+#: enriquecimiento/models.py:42
+msgid "reparto"
+msgstr "repartiment"
+
+#: enriquecimiento/models.py:43
+msgid "actividades por día"
+msgstr "activitats per dia"
+
+#: enriquecimiento/models.py:44
+msgid "porcentajes por tipo"
+msgstr "percentatges per tipus"
+
+#: enriquecimiento/models.py:45
+msgid "Solo para el reparto personalizado, p. ej. {\"motriz\": 30}."
+msgstr "Només per al repartiment personalitzat, p. ex. {\"motriz\": 30}."
+
+#: enriquecimiento/models.py:47
+msgid "actividades"
+msgstr "activitats"
+
+#: enriquecimiento/models.py:49
+msgid "individuos"
+msgstr "individus"
+
+#: enriquecimiento/models.py:50
+msgid "notas"
+msgstr "notes"
+
+#: enriquecimiento/models.py:53
+msgid "plan de enriquecimiento"
+msgstr "pla d'enriquiment"
+
+#: enriquecimiento/models.py:54
+msgid "planes de enriquecimiento"
+msgstr "plans d'enriquiment"
+
+#: enriquecimiento/models.py:66
+msgid "La fecha final es anterior a la inicial."
+msgstr "La data final és anterior a la inicial."
+
+#: enriquecimiento/models.py:68
+msgid "Un plan puede durar como máximo dos años."
+msgstr "Un pla pot durar com a màxim dos anys."
+
+#: enriquecimiento/models.py:76
+msgid "fecha"
+msgstr "data"
+
+#: enriquecimiento/models.py:79
+msgid "realizada"
+msgstr "realitzada"
+
+#: enriquecimiento/models.py:80
+msgid "respuesta (1-5)"
+msgstr "resposta (1-5)"
+
+#: enriquecimiento/models.py:86
+msgid "sesión de enriquecimiento"
+msgstr "sessió d'enriquiment"
+
+#: enriquecimiento/models.py:87
+msgid "calendario de enriquecimiento"
+msgstr "calendari d'enriquiment"
+
+#: enriquecimiento/templates/enriquecimiento/plan.html
+msgid "Rehace las fechas futuras no anotadas"
+msgstr "Refà les dates futures no anotades"
+
+#: enriquecimiento/templates/enriquecimiento/plan.html
+msgid "Regenerar calendario"
+msgstr "Regenerar el calendari"
+
+#: enriquecimiento/templates/enriquecimiento/plan.html
+msgid "Hechas"
+msgstr "Fetes"
+
+#: enriquecimiento/templates/enriquecimiento/plan.html
+msgid "Mes anterior"
+msgstr "Mes anterior"
+
+#: enriquecimiento/templates/enriquecimiento/plan.html
+msgid "Mes siguiente"
+msgstr "Mes següent"
+
+#: enriquecimiento/templates/enriquecimiento/plan.html
+msgid "Hecha"
+msgstr "Feta"
+
+#: enriquecimiento/templates/enriquecimiento/plan.html
+msgid "No hecha"
+msgstr "No feta"
+
+#: enriquecimiento/templates/enriquecimiento/plan.html
+msgid "%(n)s actividad al día"
+msgid_plural "%(n)s actividades al día"
+msgstr[0] "%(n)s activitat al dia"
+msgstr[1] "%(n)s activitats al dia"
+
+#: enriquecimiento/views.py:141
+#, python-format
+msgid "Calendario regenerado desde hoy: %(n)s actividades."
+msgstr "Calendari regenerat des de hui: %(n)s activitats."
+
+#: enriquecimiento/views.py:30
+msgid "Actividades de enriquecimiento"
+msgstr "Activitats d'enriquiment"
+
+#: enriquecimiento/views.py:36
+msgid "Actividad"
+msgstr "Activitat"
+
+#: enriquecimiento/views.py:37
+msgid "Tipo"
+msgstr "Tipus"
+
+#: enriquecimiento/views.py:38
+msgid "De"
+msgstr "De"
+
+#: enriquecimiento/views.py:39
+msgid "Min"
+msgstr "Min"
+
+#: enriquecimiento/views.py:40
+msgid "Activa"
+msgstr "Activa"
+
+#: enriquecimiento/views.py:44
+msgid "Planes"
+msgstr "Plans"
+
+#: enriquecimiento/views.py:51
+msgid "Nueva actividad de enriquecimiento"
+msgstr "Nova activitat d'enriquiment"
+
+#: enriquecimiento/views.py:66
+msgid "Planes de enriquecimiento"
+msgstr "Plans d'enriquiment"
+
+#: enriquecimiento/views.py:71
+msgid "Plan"
+msgstr "Pla"
+
+#: enriquecimiento/views.py:73
+msgid "Desde"
+msgstr "Des de"
+
+#: enriquecimiento/views.py:74
+msgid "Hasta"
+msgstr "Fins a"
+
+#: enriquecimiento/views.py:75
+msgid "Reparto"
+msgstr "Repartiment"
+
+#: enriquecimiento/views.py:82
+msgid "Nuevo plan de enriquecimiento"
+msgstr "Nou pla d'enriquiment"
+
+#: enriquecimiento/views.py:90
+#, python-format
+msgid "Calendario generado: %(n)s actividades."
+msgstr "Calendari generat: %(n)s activitats."
+
+#: individuos/forms.py:24
+msgid "Equipo principal"
+msgstr "Equip principal"
+
+#: individuos/forms.py:40
+msgid "La foto es demasiado grande."
+msgstr "La foto és massa gran."
+
+#: individuos/forms.py:46
+msgid "El equipo principal no puede estar también como compartido."
+msgstr "L'equip principal no pot estar també com a compartit."
+
+#: individuos/models.py:109
+msgid "identificación"
+msgstr "identificació"
+
+#: individuos/models.py:110
+msgid "fecha de asignación"
+msgstr "data d'assignació"
+
+#: individuos/models.py:115
+msgid "identificaciones"
+msgstr "identificacions"
+
+#: individuos/models.py:126
+msgid "Alta"
+msgstr "Alta"
+
+#: individuos/models.py:131
+msgid "hacia"
+msgstr "cap a"
+
+#: individuos/models.py:138
+msgid "movimiento"
+msgstr "moviment"
+
+#: individuos/models.py:139
+msgid "movimientos"
+msgstr "moviments"
+
+#: individuos/models.py:18
+msgid "Mamífero"
+msgstr "Mamífer"
+
+#: individuos/models.py:18
+msgid "Ave"
+msgstr "Au"
+
+#: individuos/models.py:18
+msgid "Reptil"
+msgstr "Rèptil"
+
+#: individuos/models.py:19
+msgid "Anfibio"
+msgstr "Amfibi"
+
+#: individuos/models.py:19
+msgid "Pez"
+msgstr "Peix"
+
+#: individuos/models.py:19
+msgid "Invertebrado"
+msgstr "Invertebrat"
+
+#: individuos/models.py:21
+msgid "nombre científico"
+msgstr "nom científic"
+
+#: individuos/models.py:25
+msgid "especie"
+msgstr "espècie"
+
+#: individuos/models.py:26
+msgid "especies"
+msgstr "espècies"
+
+#: individuos/models.py:31
+msgid "tipo de identificación"
+msgstr "tipus d'identificació"
+
+#: individuos/models.py:32
+msgid "tipos de identificación"
+msgstr "tipus d'identificació"
+
+#: individuos/models.py:42
+msgid "Macho"
+msgstr "Mascle"
+
+#: individuos/models.py:42
+msgid "Hembra"
+msgstr "Femella"
+
+#: individuos/models.py:42
+msgid "Indeterminado"
+msgstr "Indeterminat"
+
+#: individuos/models.py:44
+msgid "Nacido en el centro"
+msgstr "Nascut en el centre"
+
+#: individuos/models.py:44
+msgid "Cesión / préstamo"
+msgstr "Cessió / préstec"
+
+#: individuos/models.py:45
+msgid "Rescate"
+msgstr "Rescat"
+
+#: individuos/models.py:45
+msgid "Adquisición"
+msgstr "Adquisició"
+
+#: individuos/models.py:47
+msgid "Trasladado"
+msgstr "Traslladat"
+
+#: individuos/models.py:47
+msgid "Baja"
+msgstr "Baixa"
+
+#: individuos/models.py:48
+msgid "Fallecido"
+msgstr "Mort"
+
+#: individuos/models.py:53
+msgid "sexo"
+msgstr "sexe"
+
+#: individuos/models.py:54
+msgid "fecha de nacimiento"
+msgstr "data de naixement"
+
+#: individuos/models.py:55
+msgid "fecha aproximada"
+msgstr "data aproximada"
+
+#: individuos/models.py:56
+msgid "lugar de nacimiento"
+msgstr "lloc de naixement"
+
+#: individuos/models.py:58
+msgid "foto"
+msgstr "foto"
+
+#: individuos/models.py:64
+msgid "equipos con acceso"
+msgstr "equips amb accés"
+
+#: individuos/models.py:65
+msgid "Otros equipos que también trabajan con este individuo."
+msgstr "Altres equips que també treballen amb este individu."
+
+#: individuos/models.py:68
+msgid "fecha de baja"
+msgstr "data de baixa"
+
+#: individuos/models.py:72
+msgid "individuo"
+msgstr "individu"
+
+#: individuos/models.py:89
+msgid "El individuo debe pertenecer a un equipo."
+msgstr "L'individu ha de pertànyer a un equip."
+
+#: individuos/models.py:92
+msgid "La fecha no puede ser futura."
+msgstr "La data no pot ser futura."
+
+#: individuos/models.py:94
+msgid "La instalación es de otra empresa."
+msgstr "La instal·lació és d'una altra empresa."
+
+#: individuos/templates/individuos/ficha.html
+msgid "Ficha"
+msgstr "Fitxa"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Dieta"
+msgstr "Dieta"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Peso"
+msgstr "Pes"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Actividades"
+msgstr "Activitats"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Historial"
+msgstr "Historial"
+
+#: individuos/templates/individuos/ficha.html
+msgid "aprox."
+msgstr "aprox."
+
+#: individuos/templates/individuos/ficha.html
+msgid "Lugar de nacimiento"
+msgstr "Lloc de naixement"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Equipos con acceso"
+msgstr "Equips amb accés"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Último peso"
+msgstr "Últim pes"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Identificaciones"
+msgstr "Identificacions"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Identificación"
+msgstr "Identificació"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Sin identificaciones."
+msgstr "Sense identificacions."
+
+#: individuos/templates/individuos/ficha.html
+msgid "Dieta vigente"
+msgstr "Dieta vigent"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Total"
+msgstr "Total"
+
+#: individuos/templates/individuos/ficha.html
+msgid "día"
+msgstr "dia"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Composición de la dieta"
+msgstr "Composició de la dieta"
+
+#: individuos/templates/individuos/ficha.html
+msgid "No tiene dieta pautada."
+msgstr "No té dieta pautada."
+
+#: individuos/templates/individuos/ficha.html
+msgid "Evolución de la dieta (kcal pautadas)"
+msgstr "Evolució de la dieta (kcal pautades)"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Historial de dietas"
+msgstr "Historial de dietes"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Kcal consumidas y pautadas"
+msgstr "Kcal consumides i pautades"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Ver el diario de alimentación completo"
+msgstr "Veure el diari d'alimentació complet"
+
+#: individuos/templates/individuos/ficha.html
+msgid "umbral"
+msgstr "llindar"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Umbral"
+msgstr "Llindar"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Ficha médica"
+msgstr "Fitxa mèdica"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Editar ficha médica"
+msgstr "Editar la fitxa mèdica"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Revisión / prueba"
+msgstr "Revisió / prova"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Veterinario responsable"
+msgstr "Veterinari responsable"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Alergias e intolerancias"
+msgstr "Al·lèrgies i intoleràncies"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Enfermedades crónicas"
+msgstr "Malalties cròniques"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Vacunación y desparasitación"
+msgstr "Vacunació i desparasitació"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Lesiones"
+msgstr "Lesions"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Zona"
+msgstr "Zona"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Gravedad"
+msgstr "Gravetat"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Sin lesiones registradas."
+msgstr "Sense lesions registrades."
+
+#: individuos/templates/individuos/ficha.html
+msgid "Revisiones, pruebas y controles"
+msgstr "Revisions, proves i controls"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Título"
+msgstr "Títol"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Resultado"
+msgstr "Resultat"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Historial de pautas"
+msgstr "Historial de pautes"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Últimas sesiones"
+msgstr "Últimes sessions"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Conductas evaluadas"
+msgstr "Conductes avaluades"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Sin sesiones."
+msgstr "Sense sessions."
+
+#: individuos/templates/individuos/ficha.html
+msgid "Ver todas las sesiones"
+msgstr "Veure totes les sessions"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Hacia"
+msgstr "Cap a"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Cambios en la ficha"
+msgstr "Canvis en la fitxa"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Versión"
+msgstr "Versió"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Acción"
+msgstr "Acció"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Sin cambios registrados."
+msgstr "Sense canvis registrats."
+
+#: individuos/templates/individuos/ficha.html
+msgid "Kcal consumidas"
+msgstr "Kcal consumides"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Kcal pautadas"
+msgstr "Kcal pautades"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Kcal/día de la dieta"
+msgstr "Kcal/dia de la dieta"
+
+#: individuos/templates/individuos/ficha.html
+msgid "%(n)s año"
+msgid_plural "%(n)s años"
+msgstr[0] "%(n)s any"
+msgstr[1] "%(n)s anys"
+
+#: individuos/views.py:131
+msgid "El último peso está fuera del umbral establecido."
+msgstr "L'últim pes està fora del llindar establit."
+
+#: individuos/views.py:133
+#, python-format
+msgid "Tiene %(n)s lesión(es) en seguimiento."
+msgstr "Té %(n)s lesió(ns) en seguiment."
+
+#: individuos/views.py:159
+msgid "Identificación añadida."
+msgstr "Identificació afegida."
+
+#: individuos/views.py:161
+#, python-format
+msgid "Revisa la identificación: %(e)s"
+msgstr "Revisa la identificació: %(e)s"
+
+#: individuos/views.py:170
+msgid "Identificación eliminada."
+msgstr "Identificació eliminada."
+
+#: individuos/views.py:44
+msgid "Sexo"
+msgstr "Sexe"
+
+#: individuos/views.py:45
+msgid "Nacimiento"
+msgstr "Naixement"
+
+#: individuos/views.py:52
+msgid "Animales"
+msgstr "Animals"
+
+#: individuos/views.py:58
+msgid "Nuevo individuo"
+msgstr "Nou individu"
+
+#: instalaciones/forms.py:14
+msgid "Pertenece a"
+msgstr "Pertany a"
+
+#: instalaciones/forms.py:69
+msgid "Fecha y hora"
+msgstr "Data i hora"
+
+#: instalaciones/forms.py:77
+#, python-format
+msgid "Rango: %(min)s – %(max)s"
+msgstr "Rang: %(min)s – %(max)s"
+
+#: instalaciones/models.py:101
+msgid "fecha y hora"
+msgstr "data i hora"
+
+#: instalaciones/models.py:103
+msgid "realizado por"
+msgstr "realitzat per"
+
+#: instalaciones/models.py:105
+msgid "valores fuera de rango"
+msgstr "valors fora de rang"
+
+#: instalaciones/models.py:108
+msgid "control"
+msgstr "control"
+
+#: instalaciones/models.py:109
+msgid "controles"
+msgstr "controls"
+
+#: instalaciones/models.py:139
+msgid "Opción no válida."
+msgstr "Opció no vàlida."
+
+#: instalaciones/models.py:20
+msgid "Instalación de animales"
+msgstr "Instal·lació d'animals"
+
+#: instalaciones/models.py:20
+msgid "Preparación de alimentos"
+msgstr "Preparació d'aliments"
+
+#: instalaciones/models.py:21
+msgid "Almacenamiento"
+msgstr "Emmagatzematge"
+
+#: instalaciones/models.py:23
+msgid "Recinto"
+msgstr "Recinte"
+
+#: instalaciones/models.py:23
+msgid "Piscina / instalación acuática"
+msgstr "Piscina / instal·lació aquàtica"
+
+#: instalaciones/models.py:23
+msgid "Terrario"
+msgstr "Terrari"
+
+#: instalaciones/models.py:24
+msgid "Aviario"
+msgstr "Aviari"
+
+#: instalaciones/models.py:24
+msgid "Cocina"
+msgstr "Cuina"
+
+#: instalaciones/models.py:24
+msgid "Cámara frigorífica"
+msgstr "Cambra frigorífica"
+
+#: instalaciones/models.py:25
+msgid "Congelador"
+msgstr "Congelador"
+
+#: instalaciones/models.py:25
+msgid "Nevera"
+msgstr "Nevera"
+
+#: instalaciones/models.py:25
+msgid "Almacén seco"
+msgstr "Magatzem sec"
+
+#: instalaciones/models.py:31
+msgid "subtipo"
+msgstr "subtipus"
+
+#: instalaciones/models.py:33
+msgid "dentro de"
+msgstr "dins de"
+
+#: instalaciones/models.py:34
+msgid "Por ejemplo, la nevera de una cocina."
+msgstr "Per exemple, la nevera d'una cuina."
+
+#: instalaciones/models.py:35
+msgid "tiene agua (piscina, estanque...)"
+msgstr "té aigua (piscina, estany...)"
+
+#: instalaciones/models.py:36
+msgid "capacidad (kg)"
+msgstr "capacitat (kg)"
+
+#: instalaciones/models.py:41
+msgid "instalación"
+msgstr "instal·lació"
+
+#: instalaciones/models.py:42
+msgid "instalaciones"
+msgstr "instal·lacions"
+
+#: instalaciones/models.py:58
+msgid "Número"
+msgstr "Número"
+
+#: instalaciones/models.py:58
+msgid "Sí / No"
+msgstr "Sí / No"
+
+#: instalaciones/models.py:58
+msgid "Opción"
+msgstr "Opció"
+
+#: instalaciones/models.py:58
+msgid "Texto"
+msgstr "Text"
+
+#: instalaciones/models.py:62
+msgid "opciones"
+msgstr "opcions"
+
+#: instalaciones/models.py:62
+msgid "Separadas por comas."
+msgstr "Separades per comes."
+
+#: instalaciones/models.py:66
+msgid "parámetro de control"
+msgstr "paràmetre de control"
+
+#: instalaciones/models.py:67
+msgid "parámetros de control"
+msgstr "paràmetres de control"
+
+#: instalaciones/models.py:81
+msgid "parámetro"
+msgstr "paràmetre"
+
+#: instalaciones/models.py:82
+msgid "mínimo"
+msgstr "mínim"
+
+#: instalaciones/models.py:83
+msgid "máximo"
+msgstr "màxim"
+
+#: instalaciones/models.py:84
+msgid "obligatorio"
+msgstr "obligatori"
+
+#: instalaciones/models.py:87
+msgid "parámetro de la instalación"
+msgstr "paràmetre de la instal·lació"
+
+#: instalaciones/models.py:88
+msgid "parámetros de la instalación"
+msgstr "paràmetres de la instal·lació"
+
+#: instalaciones/templates/instalaciones/ficha.html
+msgid "Parámetros"
+msgstr "Paràmetres"
+
+#: instalaciones/templates/instalaciones/ficha.html
+msgid "Capacidad"
+msgstr "Capacitat"
+
+#: instalaciones/templates/instalaciones/ficha.html
+msgid "Se controla"
+msgstr "Es controla"
+
+#: instalaciones/templates/instalaciones/ficha.html
+msgid "Sin parámetros configurados."
+msgstr "Sense paràmetres configurats."
+
+#: instalaciones/templates/instalaciones/ficha.html
+msgid "Mínimo"
+msgstr "Mínim"
+
+#: instalaciones/templates/instalaciones/ficha.html
+msgid "Máximo"
+msgstr "Màxim"
+
+#: instalaciones/templates/instalaciones/ficha.html
+msgid "Últimos controles"
+msgstr "Últims controls"
+
+#: instalaciones/templates/instalaciones/ficha.html
+msgid "Todos"
+msgstr "Tots"
+
+#: instalaciones/templates/instalaciones/ficha.html
+msgid "Valores"
+msgstr "Valors"
+
+#: instalaciones/templates/instalaciones/ficha.html
+msgid "sí"
+msgstr "sí"
+
+#: instalaciones/templates/instalaciones/ficha.html
+msgid "no"
+msgstr "no"
+
+#: instalaciones/templates/instalaciones/ficha.html
+msgid "Sin controles."
+msgstr "Sense controls."
+
+#: instalaciones/templates/instalaciones/parametros.html
+msgid "Parámetros de control"
+msgstr "Paràmetres de control"
+
+#: instalaciones/templates/instalaciones/parametros.html
+msgid "Qué se controla en esta instalación"
+msgstr "Què es controla en esta instal·lació"
+
+#: instalaciones/templates/instalaciones/parametros.html
+msgid "Parámetro"
+msgstr "Paràmetre"
+
+#: instalaciones/templates/instalaciones/parametros.html
+msgid "Obligatorio"
+msgstr "Obligatori"
+
+#: instalaciones/views.py:123
+msgid "Parámetros de control guardados."
+msgstr "Paràmetres de control guardats."
+
+#: instalaciones/views.py:152
+#, python-format
+msgid "Control guardado con %(n)s valor(es) fuera de rango."
+msgstr "Control guardat amb %(n)s valor(s) fora de rang."
+
+#: instalaciones/views.py:154
+msgid "Control guardado."
+msgstr "Control guardat."
+
+#: instalaciones/views.py:156
+msgid "Nuevo control"
+msgstr "Nou control"
+
+#: instalaciones/views.py:174
+msgid "Fuera de rango"
+msgstr "Fora de rang"
+
+#: instalaciones/views.py:43
+msgid "Instalación"
+msgstr "Instal·lació"
+
+#: instalaciones/views.py:45
+msgid "Subtipo"
+msgstr "Subtipus"
+
+#: instalaciones/views.py:48
+msgid "Dentro de"
+msgstr "Dins de"
+
+#: instalaciones/views.py:56
+msgid "Nueva instalación"
+msgstr "Nova instal·lació"
+
+#: organizacion/models.py:104
+msgid "departamento"
+msgstr "departament"
+
+#: organizacion/models.py:105
+msgid "departamentos"
+msgstr "departaments"
+
+#: organizacion/models.py:134
+msgid "equipo"
+msgstr "equip"
+
+#: organizacion/models.py:135
+msgid "equipos"
+msgstr "equips"
+
+#: organizacion/models.py:165
+msgid "Todos los elementos deben pertenecer a la misma empresa."
+msgstr "Tots els elements han de pertànyer a la mateixa empresa."
+
+#: organizacion/models.py:17
+msgid "razón social"
+msgstr "raó social"
+
+#: organizacion/models.py:18
+msgid "NIF/CIF"
+msgstr "NIF/CIF"
+
+#: organizacion/models.py:19
+msgid "correo de contacto"
+msgstr "correu de contacte"
+
+#: organizacion/models.py:20
+msgid "teléfono"
+msgstr "telèfon"
+
+#: organizacion/models.py:25
+msgid "empresa"
+msgstr "empresa"
+
+#: organizacion/models.py:26
+msgid "empresas"
+msgstr "empreses"
+
+#: organizacion/models.py:35
+msgid "código"
+msgstr "codi"
+
+#: organizacion/models.py:36
+msgid "activo"
+msgstr "actiu"
+
+#: organizacion/models.py:56
+msgid "dirección"
+msgstr "adreça"
+
+#: organizacion/models.py:57
+msgid "localidad"
+msgstr "localitat"
+
+#: organizacion/models.py:58
+msgid "país"
+msgstr "país"
+
+#: organizacion/models.py:61
+msgid "sede"
+msgstr "seu"
+
+#: organizacion/models.py:62
+msgid "sedes"
+msgstr "seus"
+
+#: organizacion/models.py:76
+msgid "división"
+msgstr "divisió"
+
+#: organizacion/models.py:77
+msgid "divisiones"
+msgstr "divisions"
+
+#: organizacion/views.py:116
+msgid "Empresa creada. Ahora puedes darle sedes y usuarios."
+msgstr "Empresa creada. Ara pots donar-li seus i usuaris."
+
+#: organizacion/views.py:24
+msgid "Elige primero una empresa."
+msgstr "Tria primer una empresa."
+
+#: organizacion/views.py:71
+msgid "Creado correctamente."
+msgstr "Creat correctament."
+
+#: salud/apps.py:7
+msgid "Salud"
+msgstr "Salut"
+
+#: salud/forms.py:39
+msgid "Dar de alta la lesión con esta fecha"
+msgstr "Donar d'alta la lesió amb esta data"
+
+#: salud/forms.py:69
+msgid "Nueva fecha de fin"
+msgstr "Nova data de fi"
+
+#: salud/forms.py:75
+msgid "Motivo de la cancelación"
+msgstr "Motiu de la cancel·lació"
+
+#: salud/models.py:100
+msgid "peso (kg)"
+msgstr "pes (kg)"
+
+#: salud/models.py:106
+msgid "peso"
+msgstr "pes"
+
+#: salud/models.py:107
+msgid "pesos"
+msgstr "pesos"
+
+#: salud/models.py:126
+msgid "mínimo (kg)"
+msgstr "mínim (kg)"
+
+#: salud/models.py:127
+msgid "máximo (kg)"
+msgstr "màxim (kg)"
+
+#: salud/models.py:130
+msgid "umbral de peso"
+msgstr "llindar de pes"
+
+#: salud/models.py:131
+msgid "umbrales de peso"
+msgstr "llindars de pes"
+
+#: salud/models.py:136
+msgid "El mínimo debe ser menor que el máximo."
+msgstr "El mínim ha de ser menor que el màxim."
+
+#: salud/models.py:141
+msgid "Medicamento"
+msgstr "Medicament"
+
+#: salud/models.py:141
+msgid "Suplemento"
+msgstr "Suplement"
+
+#: salud/models.py:143
+msgid "principio activo"
+msgstr "principi actiu"
+
+#: salud/models.py:144
+msgid "presentación"
+msgstr "presentació"
+
+#: salud/models.py:147
+msgid "medicamento o suplemento"
+msgstr "medicament o suplement"
+
+#: salud/models.py:148
+msgid "medicamentos y suplementos"
+msgstr "medicaments i suplements"
+
+#: salud/models.py:157
+msgid "Medicación"
+msgstr "Medicació"
+
+#: salud/models.py:157
+msgid "Suplementación"
+msgstr "Suplementació"
+
+#: salud/models.py:158
+msgid "Oral"
+msgstr "Oral"
+
+#: salud/models.py:158
+msgid "En el alimento"
+msgstr "En l'aliment"
+
+#: salud/models.py:158
+msgid "Intramuscular"
+msgstr "Intramuscular"
+
+#: salud/models.py:159
+msgid "Intravenosa"
+msgstr "Intravenosa"
+
+#: salud/models.py:159
+msgid "Subcutánea"
+msgstr "Subcutània"
+
+#: salud/models.py:159
+msgid "Tópica"
+msgstr "Tòpica"
+
+#: salud/models.py:160
+msgid "Oftálmica"
+msgstr "Oftàlmica"
+
+#: salud/models.py:160
+msgid "Ótica"
+msgstr "Òtica"
+
+#: salud/models.py:160
+msgid "Inhalada"
+msgstr "Inhalada"
+
+#: salud/models.py:161
+msgid "Rectal"
+msgstr "Rectal"
+
+#: salud/models.py:162
+msgid "Comprimido / pastilla"
+msgstr "Comprimit / pastilla"
+
+#: salud/models.py:162
+msgid "Cápsula"
+msgstr "Càpsula"
+
+#: salud/models.py:162
+msgid "Jarabe"
+msgstr "Xarop"
+
+#: salud/models.py:163
+msgid "Suspensión"
+msgstr "Suspensió"
+
+#: salud/models.py:163
+msgid "Inyectable"
+msgstr "Injectable"
+
+#: salud/models.py:163
+msgid "Pomada / crema"
+msgstr "Pomada / crema"
+
+#: salud/models.py:164
+msgid "Gotas"
+msgstr "Gotes"
+
+#: salud/models.py:164
+msgid "Polvo"
+msgstr "Pols"
+
+#: salud/models.py:164
+msgid "Pasta"
+msgstr "Pasta"
+
+#: salud/models.py:165
+msgid "Finalizada"
+msgstr "Finalitzada"
+
+#: salud/models.py:165
+msgid "Cancelada"
+msgstr "Cancel·lada"
+
+#: salud/models.py:169
+msgid "producto"
+msgstr "producte"
+
+#: salud/models.py:170
+msgid "vía"
+msgstr "via"
+
+#: salud/models.py:171
+msgid "forma"
+msgstr "forma"
+
+#: salud/models.py:172
+msgid "dosis"
+msgstr "dosi"
+
+#: salud/models.py:173
+msgid "unidad de dosis"
+msgstr "unitat de dosi"
+
+#: salud/models.py:174
+msgid "veces al día"
+msgstr "vegades al dia"
+
+#: salud/models.py:175
+msgid "cada cuántos días"
+msgstr "cada quants dies"
+
+#: salud/models.py:176
+msgid "con la toma"
+msgstr "amb la presa"
+
+#: salud/models.py:177
+msgid "Toma de la dieta con la que se administra (p. ej. Mañana)."
+msgstr "Presa de la dieta amb què s'administra (p. ex. Matí)."
+
+#: salud/models.py:178
+msgid "inicio"
+msgstr "inici"
+
+#: salud/models.py:179
+msgid "fin"
+msgstr "fi"
+
+#: salud/models.py:179
+msgid "Vacío: sin fecha de fin."
+msgstr "Buit: sense data de fi."
+
+#: salud/models.py:180
+msgid "estado"
+msgstr "estat"
+
+#: salud/models.py:182
+msgid "prescrito por"
+msgstr "prescrit per"
+
+#: salud/models.py:186
+msgid "pauta"
+msgstr "pauta"
+
+#: salud/models.py:187
+msgid "pautas"
+msgstr "pautes"
+
+#: salud/models.py:195
+msgid "La fecha de fin es anterior al inicio."
+msgstr "La data de fi és anterior a l'inici."
+
+#: salud/models.py:198
+msgid "El producto no corresponde al tipo de pauta."
+msgstr "El producte no correspon al tipus de pauta."
+
+#: salud/models.py:202
+#, python-format
+msgid "%(n)s/día"
+msgstr "%(n)s/dia"
+
+#: salud/models.py:204
+#, python-format
+msgid "%(n)s cada %(d)s días"
+msgstr "%(n)s cada %(d)s dies"
+
+#: salud/models.py:34
+msgid "alergias e intolerancias"
+msgstr "al·lèrgies i intoleràncies"
+
+#: salud/models.py:35
+msgid "enfermedades crónicas"
+msgstr "malalties cròniques"
+
+#: salud/models.py:36
+msgid "antecedentes"
+msgstr "antecedents"
+
+#: salud/models.py:37
+msgid "plan de vacunación y desparasitación"
+msgstr "pla de vacunació i desparasitació"
+
+#: salud/models.py:38
+msgid "veterinario responsable"
+msgstr "veterinari responsable"
+
+#: salud/models.py:42
+msgid "ficha médica"
+msgstr "fitxa mèdica"
+
+#: salud/models.py:43
+msgid "fichas médicas"
+msgstr "fitxes mèdiques"
+
+#: salud/models.py:47
+msgid "Revisión veterinaria"
+msgstr "Revisió veterinària"
+
+#: salud/models.py:47
+msgid "Prueba diagnóstica"
+msgstr "Prova diagnòstica"
+
+#: salud/models.py:48
+msgid "Control"
+msgstr "Control"
+
+#: salud/models.py:48
+msgid "Vacunación"
+msgstr "Vacunació"
+
+#: salud/models.py:49
+msgid "Desparasitación"
+msgstr "Desparasitació"
+
+#: salud/models.py:49
+msgid "Cirugía"
+msgstr "Cirurgia"
+
+#: salud/models.py:49
+msgid "Otro"
+msgstr "Altre"
+
+#: salud/models.py:53
+msgid "título"
+msgstr "títol"
+
+#: salud/models.py:55
+msgid "resultado"
+msgstr "resultat"
+
+#: salud/models.py:56
+msgid "veterinario"
+msgstr "veterinari"
+
+#: salud/models.py:62
+msgid "registro de salud"
+msgstr "registre de salut"
+
+#: salud/models.py:63
+msgid "registros de salud"
+msgstr "registres de salut"
+
+#: salud/models.py:68
+msgid "Leve"
+msgstr "Lleu"
+
+#: salud/models.py:68
+msgid "Moderada"
+msgstr "Moderada"
+
+#: salud/models.py:68
+msgid "Grave"
+msgstr "Greu"
+
+#: salud/models.py:71
+msgid "fecha de alta"
+msgstr "data d'alta"
+
+#: salud/models.py:72
+msgid "zona"
+msgstr "zona"
+
+#: salud/models.py:74
+msgid "gravedad"
+msgstr "gravetat"
+
+#: salud/models.py:75
+msgid "causa"
+msgstr "causa"
+
+#: salud/models.py:78
+msgid "lesión"
+msgstr "lesió"
+
+#: salud/models.py:79
+msgid "lesiones"
+msgstr "lesions"
+
+#: salud/models.py:90
+msgid "evolución"
+msgstr "evolució"
+
+#: salud/models.py:91
+msgid "tratamiento"
+msgstr "tractament"
+
+#: salud/templates/salud/accion_pauta.html
+msgid "Prolongar o cambiar la fecha de fin"
+msgstr "Prolongar o canviar la data de fi"
+
+#: salud/templates/salud/accion_pauta.html
+msgid "Cancelar la pauta"
+msgstr "Cancel·lar la pauta"
+
+#: salud/templates/salud/accion_pauta.html
+msgid "Confirmar"
+msgstr "Confirmar"
+
+#: salud/templates/salud/accion_pauta.html
+msgid "Histórico de la pauta"
+msgstr "Històric de la pauta"
+
+#: salud/templates/salud/lesion.html
+msgid "Lesión"
+msgstr "Lesió"
+
+#: salud/templates/salud/lesion.html
+msgid "en seguimiento"
+msgstr "en seguiment"
+
+#: salud/templates/salud/lesion.html
+msgid "Seguimiento"
+msgstr "Seguiment"
+
+#: salud/templates/salud/lesion.html
+msgid "Sin seguimientos."
+msgstr "Sense seguiments."
+
+#: salud/templates/salud/lesion.html
+msgid "Añadir seguimiento"
+msgstr "Afegir seguiment"
+
+#: salud/templates/salud/parciales/pautas.html
+msgid "Forma"
+msgstr "Forma"
+
+#: salud/templates/salud/parciales/pautas.html
+msgid "Prolongar o cambiar fechas"
+msgstr "Prolongar o canviar dates"
+
+#: salud/templates/salud/parciales/pautas.html
+msgid "No hay pautas."
+msgstr "No hi ha pautes."
+
+#: salud/views.py:126
+msgid "La fecha es anterior al inicio de la pauta."
+msgstr "La data és anterior a l'inici de la pauta."
+
+#: salud/views.py:132
+msgid "Pauta prolongada."
+msgstr "Pauta prolongada."
+
+#: salud/views.py:136
+msgid "Pauta cancelada."
+msgstr "Pauta cancel·lada."
+
+#: salud/views.py:139
+msgid "Otro usuario ha cambiado la pauta. Vuelve a intentarlo."
+msgstr "Un altre usuari ha canviat la pauta. Torna-ho a provar."
+
+#: salud/views.py:195
+msgid "Seguimiento añadido."
+msgstr "Seguiment afegit."
+
+#: salud/views.py:204
+msgid "Medicación y suplementación activas"
+msgstr "Medicació i suplementació actives"
+
+#: salud/views.py:213
+msgid "Producto"
+msgstr "Producte"
+
+#: salud/views.py:214
+msgid "Pauta"
+msgstr "Pauta"
+
+#: salud/views.py:215
+msgid "Con la toma"
+msgstr "Amb la presa"
+
+#: salud/views.py:217
+msgid "Fin"
+msgstr "Fi"
+
+#: salud/views.py:236
+msgid "Especie"
+msgstr "Espècie"
+
+#: salud/views.py:237
+msgid "Peso (kg)"
+msgstr "Pes (kg)"
+
+#: salud/views.py:248
+msgid "No se puede borrar: ya tiene administraciones registradas. Cancélala."
+msgstr "No es pot esborrar: ja té administracions registrades. Cancel·la-la."
+
+#: salud/views.py:251
+msgid "Pauta borrada."
+msgstr "Pauta esborrada."
+
+#: salud/views.py:27
+msgid "Registrar peso"
+msgstr "Registrar pes"
+
+#: salud/views.py:32
+msgid "Atención: el peso está por debajo del umbral."
+msgstr "Atenció: el pes està per davall del llindar."
+
+#: salud/views.py:33
+msgid "Atención: el peso está por encima del umbral."
+msgstr "Atenció: el pes està per damunt del llindar."
+
+#: salud/views.py:40
+msgid "Umbral de peso"
+msgstr "Llindar de pes"
+
+#: salud/views.py:47
+msgid "Revisión, prueba o control"
+msgstr "Revisió, prova o control"
+
+#: salud/views.py:54
+msgid "Nueva lesión"
+msgstr "Nova lesió"
+
+#: salud/views.py:69
+msgid "Nueva medicación"
+msgstr "Nova medicació"
+
+#: salud/views.py:69
+msgid "Nueva suplementación"
+msgstr "Nova suplementació"
+
+#: templates/acceso.html
+msgid "Acceso"
+msgstr "Accés"
+
+#: templates/core/inicio.html
+#, python-format
+msgid "Hola, %(nombre)s"
+msgstr "Hola, %(nombre)s"
+
+#: templates/core/inicio.html
+msgid "Elige la empresa en la que vas a trabajar"
+msgstr "Tria l'empresa en què treballaràs"
+
+#: templates/core/inicio.html
+msgid "Individuos activos"
+msgstr "Individus actius"
+
+#: templates/core/inicio.html
+msgid "Hoja diaria de hoy"
+msgstr "Full diari de hui"
+
+#: templates/core/inicio.html
+msgid "Pautas activas"
+msgstr "Pautes actives"
+
+#: templates/core/inicio.html
+msgid "Lesiones en seguimiento"
+msgstr "Lesions en seguiment"
+
+#: templates/core/inicio.html
+msgid "Pesos fuera de umbral (última semana)"
+msgstr "Pesos fora de llindar (última setmana)"
+
+#: templates/core/inicio.html
+msgid "bajo"
+msgstr "baix"
+
+#: templates/core/inicio.html
+msgid "alto"
+msgstr "alt"
+
+#: templates/core/inicio.html
+msgid "Controles con valores fuera de rango"
+msgstr "Controls amb valors fora de rang"
+
+#: templates/core/inicio.html
+msgid "Enriquecimiento de hoy"
+msgstr "Enriquiment de hui"
+
+#: templates/core/inicio.html
+msgid "Individuos por especie"
+msgstr "Individus per espècie"
+
+#: templates/core/inicio.html
+msgid "%(n)s usuario"
+msgid_plural "%(n)s usuarios"
+msgstr[0] "%(n)s usuari"
+msgstr[1] "%(n)s usuaris"
+
+#: templates/core/inicio.html
+msgid "%(n)s administración pendiente hoy"
+msgid_plural "%(n)s administraciones pendientes hoy"
+msgstr[0] "%(n)s administració pendent hui"
+msgstr[1] "%(n)s administracions pendents hui"
+
+#: templates/cuentas/correo_restablecer.html
+#, python-format
+msgid "Hola, %(nombre)s:"
+msgstr "Hola, %(nombre)s:"
+
+#: templates/cuentas/correo_restablecer.html
+msgid ""
+"Para crear o restablecer tu contraseña de GesZoo abre este enlace (caduca en"
+" 2 horas):"
+msgstr ""
+"Per a crear o restablir la teua contrasenya de GesZoo obri este enllaç "
+"(caduca en 2 hores):"
+
+#: templates/cuentas/correo_restablecer.html
+msgid "Crear una contraseña nueva"
+msgstr "Crear una contrasenya nova"
+
+#: templates/cuentas/correo_restablecer.html
+msgid "Si no lo has pedido tú, ignora este correo: tu contraseña no cambiará."
+msgstr ""
+"Si no ho has demanat tu, ignora este correu: la teua contrasenya no "
+"canviarà."
+
+#: templates/cuentas/correo_restablecer_asunto.txt
+msgid "GesZoo · crear o restablecer la contraseña"
+msgstr "GesZoo · crear o restablir la contrasenya"
+
+#: templates/cuentas/login.html
+msgid "Iniciar sesión"
+msgstr "Iniciar la sessió"
+
+#: templates/cuentas/login.html
+msgid "Entrar"
+msgstr "Entrar"
+
+#: templates/cuentas/mfa_configurar.html
+msgid "Activar segundo factor"
+msgstr "Activar el segon factor"
+
+#: templates/cuentas/mfa_configurar.html
+msgid "Activa la verificación en dos pasos"
+msgstr "Activa la verificació en dos passos"
+
+#: templates/cuentas/mfa_configurar.html
+msgid ""
+"Escanea el código con tu aplicación de autenticación (Google Authenticator, "
+"Aegis, 1Password...)."
+msgstr ""
+"Escaneja el codi amb la teua aplicació d'autenticació (Google Authenticator,"
+" Aegis, 1Password...)."
+
+#: templates/cuentas/mfa_configurar.html
+msgid "Escribe el código de 6 dígitos que muestra."
+msgstr "Escriu el codi de 6 dígits que mostra."
+
+#: templates/cuentas/mfa_configurar.html
+msgid "Código QR"
+msgstr "Codi QR"
+
+#: templates/cuentas/mfa_configurar.html
+msgid "Clave manual:"
+msgstr "Clau manual:"
+
+#: templates/cuentas/mfa_configurar.html
+msgid "Activar"
+msgstr "Activar"
+
+#: templates/cuentas/mfa_verificar.html
+msgid "Verificación en dos pasos"
+msgstr "Verificació en dos passos"
+
+#: templates/cuentas/mfa_verificar.html
+msgid "Introduce el código de tu aplicación de autenticación."
+msgstr "Introduïx el codi de la teua aplicació d'autenticació."
+
+#: templates/cuentas/mfa_verificar.html
+msgid "Verificar"
+msgstr "Verificar"
+
+#: templates/cuentas/mfa_verificar.html
+msgid "Cancelar y salir"
+msgstr "Cancel·lar i eixir"
+
+#: templates/cuentas/restablecer_confirmar.html
+msgid "Nueva contraseña"
+msgstr "Nova contrasenya"
+
+#: templates/cuentas/restablecer_confirmar.html
+msgid "Guardar contraseña"
+msgstr "Guardar la contrasenya"
+
+#: templates/cuentas/restablecer_confirmar.html
+msgid "El enlace no es válido o ha caducado. Solicita uno nuevo."
+msgstr "L'enllaç no és vàlid o ha caducat. Sol·licita'n un de nou."
+
+#: templates/cuentas/restablecer_confirmar.html
+msgid "Solicitar enlace"
+msgstr "Sol·licitar un enllaç"
+
+#: templates/cuentas/restablecer_enviado.html
+msgid "Revisa tu correo"
+msgstr "Revisa el teu correu"
+
+#: templates/cuentas/restablecer_enviado.html
+msgid ""
+"Si el correo corresponde a una cuenta activa, recibirás en unos minutos un "
+"enlace para crear una contraseña nueva. Caduca en 2 horas."
+msgstr ""
+"Si el correu correspon a un compte actiu, rebràs en uns minuts un enllaç per"
+" a crear una contrasenya nova. Caduca en 2 hores."
+
+#: templates/cuentas/restablecer_enviado.html
+msgid "Volver"
+msgstr "Tornar"
+
+#: templates/cuentas/restablecer_hecho.html
+msgid "Contraseña cambiada"
+msgstr "Contrasenya canviada"
+
+#: templates/cuentas/restablecer_solicitud.html
+msgid "Contraseña olvidada"
+msgstr "Contrasenya oblidada"
+
+#: templates/cuentas/restablecer_solicitud.html
+msgid "¿Has olvidado la contraseña?"
+msgstr "Has oblidat la contrasenya?"
+
+#: templates/cuentas/restablecer_solicitud.html
+msgid "Escribe tu correo y te enviaremos un enlace para crear una nueva."
+msgstr ""
+"Escriu el teu correu i t'enviarem un enllaç per a crear-ne una de nova."
+
+#: templates/cuentas/restablecer_solicitud.html
+msgid "Correo electrónico"
+msgstr "Correu electrònic"
+
+#: templates/cuentas/restablecer_solicitud.html
+msgid "Enviar enlace"
+msgstr "Enviar l'enllaç"
+
+#: templates/cuentas/restablecer_solicitud.html
+msgid "Volver al inicio de sesión"
+msgstr "Tornar a l'inici de sessió"
+
+#: templates/cuentas/rol.html
+msgid "Nuevo rol"
+msgstr "Nou rol"
+
+#: templates/cuentas/rol.html
+msgid "Permisos del rol"
+msgstr "Permisos del rol"
+
+#: templates/cuentas/rol.html
+msgid "Módulo"
+msgstr "Mòdul"
+
+#: templates/cuentas/usuario.html
+msgid "Nuevo usuario"
+msgstr "Nou usuari"
+
+#: templates/cuentas/usuario.html
+msgid ""
+"Al desactivar el segundo factor se eliminan los dispositivos de "
+"autenticación del usuario."
+msgstr ""
+"En desactivar el segon factor s'eliminen els dispositius d'autenticació de "
+"l'usuari."
+
+#: templates/cuentas/usuario.html
+msgid "No hay roles que puedas asignar."
+msgstr "No hi ha rols que pugues assignar."
+
+#: templates/cuentas/usuario.html
+msgid "Permisos individuales"
+msgstr "Permisos individuals"
+
+#: templates/cuentas/usuario.html
+msgid ""
+"Ajustan los permisos de los roles para este usuario: concede uno que no "
+"tiene o deniega uno que tiene."
+msgstr ""
+"Ajusten els permisos dels rols per a este usuari: concedix-ne un que no té o"
+" denega'n un que té."
+
+#: templates/cuentas/usuario.html
+msgid "quitar"
+msgstr "llevar"
+
+#: templates/cuentas/usuario.html
+msgid "permiso"
+msgstr "permís"
+
+#: templates/cuentas/usuario.html
+msgid "Conceder"
+msgstr "Concedir"
+
+#: templates/cuentas/usuario.html
+msgid "Denegar"
+msgstr "Denegar"
+
+#: templates/cuentas/usuario.html
+msgid "Motivo"
+msgstr "Motiu"
+
+#: templates/cuentas/usuario.html
+msgid "Permisos efectivos"
+msgstr "Permisos efectius"
+
+#: templates/cuentas/usuario.html
+msgid "Ninguno"
+msgstr "Cap"
+
+#: templates/cuentas/usuario.html
+msgid "Cambios"
+msgstr "Canvis"
+
+#: templates/cuentas/usuario.html
+msgid "Sin cambios."
+msgstr "Sense canvis."
+
+#: templates/cuentas/usuario.html
+msgid "Enviar un enlace para (re)crear la contraseña"
+msgstr "Enviar un enllaç per a (re)crear la contrasenya"
+
+#: templates/edicion/activos.html
+msgid "Bloqueos de edición activos"
+msgstr "Bloquejos d'edició actius"
+
+#: templates/edicion/activos.html
+msgid "Recurso"
+msgstr "Recurs"
+
+#: templates/edicion/activos.html
+msgid "Id"
+msgstr "Id"
+
+#: templates/edicion/activos.html
+msgid "Usuario"
+msgstr "Usuari"
+
+#: templates/edicion/activos.html
+msgid "Caduca en (s)"
+msgstr "Caduca en (s)"
+
+#: templates/edicion/activos.html
+msgid "Liberar"
+msgstr "Alliberar"
+
+#: templates/edicion/activos.html
+msgid "No hay bloqueos activos."
+msgstr "No hi ha bloquejos actius."
+
+#: templates/edicion/formulario.html
+msgid "Editar"
+msgstr "Editar"
+
+#: templates/edicion/formulario.html
+msgid ""
+"Has perdido el bloqueo de edición (conexión interrumpida o caducado). No "
+"podrás guardar: cancela y vuelve a abrir el registro."
+msgstr ""
+"Has perdut el bloqueig d'edició (connexió interrompuda o caducat). No podràs"
+" guardar: cancel·la i torna a obrir el registre."
+
+#: templates/edicion/formulario.html
+msgid "Registro bloqueado para ti mientras editas"
+msgstr "Registre bloquejat per a tu mentres edites"
+
+#: templates/edicion/formulario.html
+msgid "Editando"
+msgstr "Editant"
+
+#: templates/edicion/formulario.html
+msgid "Cancelar"
+msgstr "Cancel·lar"
+
+#: templates/errores/404.html
+msgid "No tienes permiso para ver esta página"
+msgstr "No tens permís per a veure esta pàgina"
+
+#: templates/errores/404.html
+msgid "Página no encontrada"
+msgstr "Pàgina no trobada"
+
+#: templates/errores/404.html
+msgid "Ir al inicio"
+msgstr "Anar a l'inici"
+
+#: templates/organizacion/arbol.html
+msgid "Nueva sede"
+msgstr "Nova seu"
+
+#: templates/organizacion/arbol.html
+msgid "inactiva"
+msgstr "inactiva"
+
+#: templates/organizacion/arbol.html
+msgid "División"
+msgstr "Divisió"
+
+#: templates/organizacion/arbol.html
+msgid "Departamento"
+msgstr "Departament"
+
+#: templates/organizacion/arbol.html
+msgid "Sin equipos"
+msgstr "Sense equips"
+
+#: templates/organizacion/arbol.html
+msgid "Sin divisiones"
+msgstr "Sense divisions"
+
+#: templates/organizacion/arbol.html
+msgid "Todavía no hay sedes"
+msgstr "Encara no hi ha seus"
+
+#: templates/organizacion/empresas.html
+msgid "Nueva empresa"
+msgstr "Nova empresa"
+
+#: templates/organizacion/empresas.html
+msgid "Nombre"
+msgstr "Nom"
+
+#: templates/organizacion/empresas.html
+msgid "NIF"
+msgstr "NIF"
+
+#: templates/organizacion/empresas.html
+msgid "Estado"
+msgstr "Estat"
+
+#: templates/organizacion/empresas.html
+msgid "Trabajar en ella"
+msgstr "Treballar-hi"
+
+#: templates/organizacion/empresas.html
+msgid "No hay empresas."
+msgstr "No hi ha empreses."
+
+#: templates/organizacion/nodo_form.html
+msgid "Nuevo"
+msgstr "Nou"
+
+#: templates/organizacion/nodo_form.html
+#, python-format
+msgid "Nueva %(nivel)s"
+msgstr "Alta de: %(nivel)s"
+
+#: templates/organizacion/nodo_form.html
+msgid "Crear"
+msgstr "Crear"
+
+#: templates/parciales/cabecera.html
+msgid "Mi cuenta"
+msgstr "El meu compte"
+
+#: templates/parciales/cabecera.html
+msgid "Administración global"
+msgstr "Administració global"
+
+#: templates/parciales/cabecera.html
+msgid "Segundo factor"
+msgstr "Segon factor"
+
+#: templates/parciales/cabecera.html
+msgid "Salir"
+msgstr "Eixir"
+
+#: templates/parciales/idioma.html
+msgid "Idioma"
+msgstr "Idioma"
+
+#: templates/parciales/menu.html
+msgid "Menú"
+msgstr "Menú"
+
+#: templates/parciales/menu.html
+msgid "Inicio"
+msgstr "Inici"
+
+#: templates/parciales/menu.html
+msgid "Hoja diaria"
+msgstr "Full diari"
+
+#: templates/parciales/menu.html
+msgid "Diario de alimentación"
+msgstr "Diari d'alimentació"
+
+#: templates/parciales/menu.html
+msgid "Pesos"
+msgstr "Pesos"
+
+#: templates/parciales/menu.html
+msgid "Medicación activa"
+msgstr "Medicació activa"
+
+#: templates/parciales/menu.html
+msgid "Actividades y entrenos"
+msgstr "Activitats i entrenaments"
+
+#: templates/parciales/menu.html
+msgid "Enriquecimiento"
+msgstr "Enriquiment"
+
+#: templates/parciales/menu.html
+msgid "Instalaciones"
+msgstr "Instal·lacions"
+
+#: templates/parciales/menu.html
+msgid "Controles"
+msgstr "Controls"
+
+#: templates/parciales/menu.html
+msgid "Almacenes"
+msgstr "Magatzems"
+
+#: templates/parciales/menu.html
+msgid "Alimentos"
+msgstr "Aliments"
+
+#: templates/parciales/menu.html
+msgid "Administración"
+msgstr "Administració"
+
+#: templates/parciales/menu.html
+msgid "Organigrama"
+msgstr "Organigrama"
+
+#: templates/parciales/menu.html
+msgid "Usuarios"
+msgstr "Usuaris"
+
+#: templates/parciales/menu.html
+msgid "Roles"
+msgstr "Rols"
+
+#: templates/parciales/menu.html
+msgid "Empresas"
+msgstr "Empreses"
+
+#: templates/parciales/menu.html
+msgid "Bloqueos activos"
+msgstr "Bloquejos actius"

@@ -27,12 +27,18 @@ rm -f "$V/VERSIONES.txt"
 bajar "@tabler/core@$TABLER" dist/css/tabler.min.css tabler/css/tabler.min.css
 bajar "@tabler/core@$TABLER" dist/js/tabler.min.js tabler/js/tabler.min.js
 bajar "@tabler/icons-webfont@$TABLER_ICONS" dist/tabler-icons.min.css tabler-icons/tabler-icons.min.css
-for f in tabler-icons.woff2 tabler-icons.woff tabler-icons.ttf; do
-  bajar "@tabler/icons-webfont@$TABLER_ICONS" "dist/fonts/$f" "tabler-icons/fonts/$f"
-done
+bajar "@tabler/icons-webfont@$TABLER_ICONS" dist/fonts/tabler-icons.woff2 tabler-icons/fonts/tabler-icons.woff2
 bajar "tabulator-tables@$TABULATOR" dist/js/tabulator.min.js tabulator/js/tabulator.min.js
 bajar "tabulator-tables@$TABULATOR" dist/css/tabulator_bootstrap5.min.css tabulator/css/tabulator_bootstrap5.min.css
 bajar "chart.js@$CHARTJS" dist/chart.umd.min.js chartjs/chart.umd.min.js
-# El CSS de los iconos no debe pedir nada fuera de 'self'.
-grep -q "url(" "$V/tabler-icons/tabler-icons.min.css" && sed -i 's#url("./fonts/#url("fonts/#g' "$V/tabler-icons/tabler-icons.min.css"
+# Los iconos traen un @font-face por categoría: se dejan en uno con la fuente completa.
+python3 - "$V/tabler-icons/tabler-icons.min.css" <<'PY2'
+import re, sys
+p = sys.argv[1]; s = open(p).read()
+cara = '@font-face{font-family:"tabler-icons";font-style:normal;font-weight:400;font-display:block;src:url("fonts/tabler-icons.woff2") format("woff2")}'
+open(p, "w").write(cara + re.sub(r"@font-face\{[^}]*\}", "", s))
+PY2
+echo "Nota: tabler-icons.min.css modificado (un único @font-face con fonts/tabler-icons.woff2)." >> "$V/VERSIONES.txt"
+# Sin .map: se quitan las referencias sourceMappingURL (ManifestStaticFilesStorage las exigiría).
+find "$V" \( -name "*.css" -o -name "*.js" \) -exec sed -i -E 's@/\*# sourceMappingURL=[^*]*\*/@@; s@//# sourceMappingURL=[^ ]+@@' {} +
 echo "Vendorizado. Revisa $V/VERSIONES.txt y commitea app/static/vendor/."

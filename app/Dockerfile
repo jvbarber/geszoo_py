@@ -18,7 +18,9 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 COPY --chown=app:app . .
-RUN chmod +x /app/docker/entrypoint.sh \
+# Compila las traducciones (.po -> .mo) en la imagen: castellano, valencià e inglés.
+RUN DJANGO_SECRET_KEY=compilar GESZOO_TESTS=1 python manage.py compilemessages --verbosity 0 \
+ && chmod +x /app/docker/entrypoint.sh \
  && mkdir -p /app/staticfiles /app/media /app/logs \
  && chown -R app:app /app/staticfiles /app/media /app/logs
 

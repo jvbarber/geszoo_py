@@ -32,33 +32,73 @@ Referencias: `jvbarber/geszoo` (PHP, legado), prototipo Flask de oct. 2026 (sust
   inserción, sin UPDATE/DELETE para el rol de la app). Diarios (alimentación, peso...)
   son registros fechados que no se sobrescriben.
 - **Fotos/ficheros**: no los sirve Caddy; Django los entrega tras comprobar ámbito.
-- **MFA**: TOTP (django-otp) obligatorio para administradores (y para todos con
-  `MFA_OBLIGATORIO_TODOS=true`); exigido también en el WebSocket. Passkeys: pendiente.
-- **Idioma**: castellano, todo con `gettext` para traducir más adelante.
+- **MFA**: TOTP (django-otp) obligatorio **solo para el superadministrador**. Para el
+  resto está desactivado por defecto y lo activa el superadministrador usuario a usuario
+  (`Usuario.mfa_obligatorio`, solo él ve ese interruptor); al desactivarlo se borran sus
+  dispositivos. Exigido también en el WebSocket. Passkeys: pendiente.
+- **Idiomas**: castellano (`es`), valencià (`ca`, como en federacio: los textos de Django
+  salen del catálogo catalán y los de GesZoo de `locale/ca`, en valenciano) e inglés (`en`).
+  Selector en la cabecera y en el acceso; el idioma se guarda en el usuario
+  (`Usuario.idioma`) y en la cookie `gz_idioma`. Fechas dd/mm/aaaa en los tres
+  (`geszoo/formats`). Mantenimiento: `bash scripts/i18n.sh` (makemessages) y
+  `bash scripts/i18n.sh --compilar`; la imagen compila los .mo al construirse.
+- **Datos**: no se importa nada del PHP. `python manage.py generar_demo` crea 5 años de
+  datos FICTICIOS (ver más abajo); en producción exige `--forzar`.
+- **CSP estricta** (`script-src 'self'`, `style-src 'self'`): nada de JS ni `style=` en
+  línea en las plantillas; los comportamientos van por atributos `data-*` en `static/js`.
+
+## Módulos y piezas clave
+
+| App | Contenido |
+| --- | --- |
+| `core` | ModeloVersionado, HistorialCambio, AsignadoOrganizacion, `tablas.TablaRemota` (tablas con orden/filtro/paginación en servidor), vistas de alta genéricas, panel, `generar_demo` |
+| `organizacion` | Empresa → Sede → División → Departamento → Equipo |
+| `cuentas` | Usuario, Rol (global/empresa), Permiso (`catalogo.py`), excepciones, ámbitos, MFA, gestión de usuarios y roles, idioma |
+| `edicion` | Bloqueo lógico (Redis + WebSocket), `VistaEdicionBloqueada`, recursos bloqueables |
+| `individuos` | Ficha (foto servida por Django), identificaciones, equipo principal + compartidos, movimientos, gráficos |
+| `alimentacion` | Alimentos, dietas versionadas con varias tomas, diario, **hoja diaria en vivo** (`/ws/hoja/`), tarea Celery que la genera con 4 días |
+| `salud` | Ficha médica, revisiones, lesiones + seguimiento, peso + umbrales, pautas de medicación/suplementación (prolongar, modificar, cancelar, histórico, administración diaria) |
+| `actividades` | Sesiones de actividad/entrenamiento con individuos y evaluación de conductas |
+| `enriquecimiento` | Actividades por división/equipo (5 tipos), planes, generador de calendario (`generador.py`: proporcional/equitativo/personalizado, round-robin ponderado, sin repetir tipo seguido) |
+| `instalaciones` | Animales / preparación / almacenamiento, parámetros configurables con rangos, controles, gráficos |
+| `almacenes` | Movimientos (entrada, traspaso, salida, merma, ajuste) y stock calculado, sin permitir stock negativo |
+
+## Datos ficticios (`generar_demo`)
+
+2 empresas (Parque Marino Mediterráneo con 2 sedes; Bioparque Montaña Verde), 10 equipos,
+69 individuos de 10 especies, ~1,1 millones de filas en 5 años: ~509.000 registros de
+alimentación, 16.500 pesos, 1.600 registros de salud, 92 lesiones, 165 pautas y 111.000
+administraciones, 23.500 sesiones, 18.600 sesiones de enriquecimiento, 45.700 controles y
+106.000 movimientos de almacén. Tarda unos 2 minutos. Usuarios de prueba (contraseña
+`GesZoo-Demo-2026`): `superadmin@geszoo.demo`, `admin@pmm.demo`, `veterinaria@pmm.demo`,
+`almacen@pmm.demo`, `coordinacion.N@…`, `consulta.N@…`, `cuidador.N@…` (el comando los lista).
 
 ## Estado por lotes
 
 | Lote | Contenido | Estado |
 | --- | --- | --- |
-| 0 | Compose (certs, db, redis×2, migrar, web, tareas, planificador, front), Dockerfile, settings, scripts | hecho, sin ejecutar |
-| 1 | Organigrama, usuarios, roles, permisos, ámbitos, login, contraseña olvidada, MFA | modelos, motor y acceso hechos; **faltan pantallas de usuarios y roles** |
-| 2 | Interfaz Tabler, tablas (Tabulator), bloqueo + versión | base hecha (layout, `data-tabla`, `VistaEdicionBloqueada`) |
-| 3 | Individuos: ficha, foto, especie, identificaciones, equipo principal + compartidos | pendiente |
-| 4 | Alimentos, dietas versionadas con tomas, diario de alimentación, hoja diaria (Celery) | pendiente |
-| 5 | Ficha médica, revisiones, lesiones, medicación/suplementación, peso + umbrales | pendiente |
-| 6 | Actividades/sesiones, entrenamientos, enriquecimiento + generador de calendario | pendiente |
-| 7 | Instalaciones (animales, preparación, almacenamiento) con parámetros configurables | pendiente |
-| 8 | Almacenes y movimientos de alimento, stock | pendiente |
-| 9 | Gráficos (dieta, peso, kcal) y panel | pendiente |
+| 0 | Infraestructura Docker, CA interna, TLS en todos los tramos, scripts | escrito; `docker compose config` validado; **imagen sin construir** (la sesión no tiene Docker) |
+| 1 | Organigrama, usuarios, roles, permisos, ámbitos, acceso, MFA, idiomas | hecho y probado |
+| 2 | Interfaz Tabler, tablas remotas, bloqueo + versión | hecho y probado (tests de WebSocket incluidos) |
+| 3–9 | Individuos, alimentación, salud, actividades, enriquecimiento, instalaciones, almacenes, gráficos, panel | hecho y probado con datos de 5 años |
 | 10 | Despliegue real en el VPS | pendiente |
 
-## Pendiente de verificar (no se pudo ejecutar en la sesión de creación)
+## Cómo se ha probado (sesión de creación)
 
-La sesión no podía instalar paquetes ni arrancar Docker. Antes de desplegar:
-1. `bash scripts/vendorizar_frontend.sh` y commitear `app/static/vendor/`.
-2. `bash scripts/migraciones.sh` y commitear las migraciones iniciales
-   (`core`, `organizacion`, `cuentas`).
-3. `docker compose up -d --build` y `... -e GESZOO_TESTS=1 web python manage.py test`.
+Sin Docker ni red de paquetes: dependencias instaladas desde PyPI con el MCP del usuario
+en un virtualenv (Python 3.13), PostgreSQL 16 y Redis locales. Verificado: `manage.py check`,
+migraciones completas, 17 tests, `collectstatic` con ManifestStaticFilesStorage, recorrido
+de todas las páginas con 7 usuarios de distintos roles/ámbitos (DEBUG off), flujos de
+escritura (bloqueo, conflicto de versión, ámbitos, stock, dietas, pautas, usuarios), y
+render en los tres idiomas. Frontend vendorizado (Tabler 1.7.5, Tabler Icons 3.53.0,
+Tabulator 6.7.1, Chart.js 4.6.2; SHA-256 en `app/static/vendor/VERSIONES.txt`).
+Sin probar aún: la imagen Docker, TLS interno real, Daphne y Celery en marcha, y el
+aspecto en navegador.
+
+## Pendiente
+- Construir y arrancar en Docker; desplegar en el VPS (`scripts/deploy.sh`, `scripts/edge_geszoo.sh`).
+- Passkeys (además de TOTP) para el superadministrador.
+- Revisión visual en móvil y escritorio.
 
 ## Legado PHP: ideas a conservar
 
