@@ -45,18 +45,29 @@
     return new Tabulator(contenedor, { ...opcionesComunes, data: filas, columns: columnas });
   };
 
-  const tablaRemota = (el) => new Tabulator(el, {
-    ...opcionesComunes,
-    ajaxURL: el.dataset.url,
-    pagination: true,
-    paginationMode: "remote",
-    sortMode: "remote",
-    filterMode: "remote",
-    autoColumns: false,
-    columns: JSON.parse(el.dataset.columnas || "[]"),
-  });
+  const tablaRemota = (el) => {
+    const columnas = JSON.parse(document.getElementById(el.dataset.columnasId)?.textContent || "[]");
+    return new Tabulator(el, {
+      ...opcionesComunes,
+      ajaxURL: el.dataset.url,
+      ajaxConfig: "GET",
+      pagination: true,
+      paginationMode: "remote",
+      paginationSize: Number(el.dataset.tam || 25),
+      sortMode: "remote",
+      filterMode: "remote",
+      headerFilterLiveFilterDelay: 500,
+      columns: columnas,
+    });
+  };
 
   document.addEventListener("DOMContentLoaded", () => {
+    // Selectores que envían su formulario al cambiar (sin JS en línea: lo prohíbe la CSP).
+    document.querySelectorAll("select[data-autoenvio]").forEach((s) =>
+      s.addEventListener("change", () => s.form?.submit()));
+    document.querySelectorAll("a[data-volver]").forEach((a) => a.addEventListener("click", (e) => {
+      if (history.length > 1) { e.preventDefault(); history.back(); }
+    }));
     if (!window.Tabulator) return;
     document.querySelectorAll("table[data-tabla]").forEach(tablaHtml);
     document.querySelectorAll("div[data-tabla-remota]").forEach(tablaRemota);

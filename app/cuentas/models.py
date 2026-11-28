@@ -132,6 +132,7 @@ class Usuario(AbstractBaseUser, PermissionsMixin):
     def olvidar_permisos(self):
         self._permisos_cache = None
         self._ambitos_cache = None
+        self._ancestros_cache = None
 
     def tiene(self, codigo):
         return codigo in self.permisos_efectivos()

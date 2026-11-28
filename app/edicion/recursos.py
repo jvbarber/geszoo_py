@@ -23,6 +23,7 @@ class Recurso:
     # Modelos sin organigrama completo (sedes, roles, la propia empresa...): se filtran
     # solo por empresa con este campo («empresa_id», o «pk» para Empresa).
     campo_empresa: str | None = None
+    ascendente: bool = False
 
     def queryset(self, usuario, empresa=None):
         qs = self.modelo.objects.all()
@@ -30,7 +31,7 @@ class Recurso:
             if usuario.es_admin_global:
                 return qs.filter(**{self.campo_empresa: empresa.pk}) if empresa is not None else qs
             return qs.filter(**{self.campo_empresa: usuario.empresa_id})
-        return ambito.filtrar(qs, usuario, self.prefijo, self.compartidos, empresa)
+        return ambito.filtrar(qs, usuario, self.prefijo, self.compartidos, empresa, ascendente=self.ascendente)
 
 
 def registrar(nombre, modelo, modulo, **opciones):

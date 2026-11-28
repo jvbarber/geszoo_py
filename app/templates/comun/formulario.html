@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block migas %}{% if miga %}<div class="page-pretitle">{{ miga }}</div>{% endif %}{% endblock %}
+{% block cabecera %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<div class="card"><form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+  <div class="card-body">
+    {% for e in form.non_field_errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+    {% for campo in form.hidden_fields %}{{ campo }}{% endfor %}
+    <div class="row">{% for campo in form.visible_fields %}<div class="col-12 {% if campo.field.widget.input_type == 'textarea' or campo.field.widget.attrs.rows %}{% else %}col-md-6{% endif %}">{% include "parciales/campo.html" with campo=campo %}</div>{% endfor %}</div>
+    {% block extra_form %}{% endblock %}
+  </div>
+  <div class="card-footer d-flex gap-2 justify-content-end">
+    <a class="btn" href="{{ url_cancelar|default:'/' }}"{% if not url_cancelar %} data-volver{% endif %}>{% translate "Cancelar" %}</a>
+    <button class="btn btn-primary" type="submit">{% translate "Guardar" %}</button>
+  </div>
+</form></div>
+{% endblock %}

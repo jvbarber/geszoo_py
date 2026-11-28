@@ -9,3 +9,11 @@
   .page-title { font-size: 1.1rem; }
   .card-footer .btn { flex: 1 1 auto; }
 }
+/* Calendario de enriquecimiento: un color por tipo */
+.calendario td { width: 14.28%; min-width: 6.5rem; vertical-align: top; }
+.tipo-motriz { background: rgba(32,107,196,.12) !important; color: #1a569d !important; }
+.tipo-sensorial { background: rgba(174,62,201,.12) !important; color: #8b32a1 !important; }
+.tipo-alimentacion { background: rgba(247,103,7,.12) !important; color: #c55206 !important; }
+.tipo-estructural { background: rgba(12,166,120,.12) !important; color: #0a8560 !important; }
+.tipo-cognitivo { background: rgba(214,51,108,.12) !important; color: #ab2956 !important; }
+.celda-consumo { width: 8.5rem; }

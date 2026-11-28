@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Stock de alimento" %}{% endblock %}
+{% block cabecera %}{% translate "Stock de alimento" %}{% endblock %}
+{% block acciones %}
+<a class="btn" href="{% url 'almacenes:movimientos' %}"><i class="ti ti-arrows-exchange me-1"></i>{% translate "Movimientos" %}</a>
+{% if "almacenes.crear" in permisos %}<a class="btn btn-primary" href="{% url 'almacenes:nuevo' %}"><i class="ti ti-plus me-1"></i>{% translate "Movimiento" %}</a>{% endif %}
+{% endblock %}
+{% block contenido %}
+<div class="row row-cards">
+{% for f in filas %}
+  <div class="col-12 col-md-6 col-xl-4"><div class="card">
+    <div class="card-header"><h3 class="card-title"><a href="{{ f.almacen.get_absolute_url }}">{{ f.almacen.nombre }}</a></h3>
+      <div class="card-actions text-secondary small">{{ f.almacen.get_subtipo_display }} · {{ f.total|floatformat:0 }} kg</div></div>
+    <table class="table table-sm card-table">{% for nombre, kg in f.stock %}<tr><td>{{ nombre }}</td><td class="text-end">{{ kg|floatformat:1 }} kg</td></tr>{% empty %}<tr><td class="text-secondary">{% translate "Vacío" %}</td></tr>{% endfor %}</table>
+  </div></div>
+{% empty %}<div class="col-12"><div class="empty"><p class="empty-title">{% translate "No hay almacenes en tu ámbito." %}</p></div></div>{% endfor %}
+</div>
+{% endblock %}

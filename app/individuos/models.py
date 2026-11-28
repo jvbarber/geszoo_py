@@ -90,7 +90,7 @@ class Individuo(AsignadoOrganizacion, ModeloVersionado):
         super().clean()
         if self.fecha_nacimiento and self.fecha_nacimiento > timezone.localdate():
             raise ValidationError({"fecha_nacimiento": _("La fecha no puede ser futura.")})
-        if self.instalacion_id and self.instalacion.empresa_id != self.empresa_id:
+        if self.instalacion_id and self.empresa_id and self.instalacion.empresa_id != self.empresa_id:
             raise ValidationError({"instalacion": _("La instalación es de otra empresa.")})
 
     @property

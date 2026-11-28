@@ -27,7 +27,33 @@ def ve_toda_la_empresa(usuario):
     return usuario.es_admin_empresa or any(n == "empresa" for n, _ in ambitos(usuario))
 
 
-def condicion(usuario, prefijo="", compartidos=None, empresa=None):
+def _ancestros(usuario):
+    """Nodos superiores de cada ámbito del usuario: [(nivel_superior, id, nivel_hijo)]."""
+    cache = getattr(usuario, "_ancestros_cache", None)
+    if cache is not None:
+        return cache
+    from organizacion.models import Departamento, Division, Equipo
+
+    cache = []
+    for nivel, nodo_id in ambitos(usuario):
+        if nivel == "equipo":
+            fila = Equipo.objects.filter(pk=nodo_id).values("sede_id", "division_id", "departamento_id").first()
+            if fila:
+                cache += [("sede", fila["sede_id"], "division"), ("division", fila["division_id"], "departamento"),
+                          ("departamento", fila["departamento_id"], "equipo")]
+        elif nivel == "departamento":
+            fila = Departamento.objects.filter(pk=nodo_id).values("sede_id", "division_id").first()
+            if fila:
+                cache += [("sede", fila["sede_id"], "division"), ("division", fila["division_id"], "departamento")]
+        elif nivel == "division":
+            fila = Division.objects.filter(pk=nodo_id).values("sede_id").first()
+            if fila:
+                cache.append(("sede", fila["sede_id"], "division"))
+    usuario._ancestros_cache = cache
+    return cache
+
+
+def condicion(usuario, prefijo="", compartidos=None, empresa=None, ascendente=False):
     """Q que limita al ámbito del usuario.
 
     prefijo: ruta hasta los campos de organigrama (p. ej. «individuo__» para registros
@@ -36,6 +62,9 @@ def condicion(usuario, prefijo="", compartidos=None, empresa=None):
     compartidos: nombre del M2M a Equipo con acceso adicional (p. ej. equipos compartidos
              de un individuo), relativo a prefijo.
     empresa: empresa activa (obligatoria para el administrador global).
+    ascendente: incluye también los registros colgados de un nivel SUPERIOR al del
+             usuario (p. ej. la cocina o los almacenes de su sede, compartidos por todos
+             sus equipos). Solo para recursos comunes, nunca para individuos.
     """
     if usuario.es_admin_global:
         return Q(**{f"{prefijo}empresa": empresa}) if empresa is not None else Q()
@@ -48,6 +77,9 @@ def condicion(usuario, prefijo="", compartidos=None, empresa=None):
     if compartidos:
         # Un equipo que comparte un individuo da acceso a él aunque no sea el principal.
         q |= Q(**{f"{prefijo}{compartidos}__in": _equipos_en_ambito(usuario)})
+    if ascendente:
+        for nivel, nodo_id, hijo in _ancestros(usuario):
+            q |= Q(**{f"{prefijo}{nivel}_id": nodo_id, f"{prefijo}{hijo}__isnull": True})
     return q_empresa & q
 
 
@@ -60,8 +92,8 @@ def _equipos_en_ambito(usuario):
     return Equipo.objects.filter(q, empresa_id=usuario.empresa_id).values("pk")
 
 
-def filtrar(queryset, usuario, prefijo="", compartidos=None, empresa=None):
-    qs = queryset.filter(condicion(usuario, prefijo, compartidos, empresa))
+def filtrar(queryset, usuario, prefijo="", compartidos=None, empresa=None, ascendente=False):
+    qs = queryset.filter(condicion(usuario, prefijo, compartidos, empresa, ascendente))
     return qs.distinct() if compartidos else qs
 
 

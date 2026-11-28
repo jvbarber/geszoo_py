@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block titulo %}{% translate "Nueva dieta" %}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'individuos:ficha' ind.pk %}#dieta">{{ ind }}</a></div>{% endblock %}
+{% block cabecera %}{% translate "Nueva dieta" %}{% endblock %}
+{% block contenido %}
+<form method="post" novalidate>{% csrf_token %}
+<div class="card mb-3"><div class="card-body">
+  {% for e in form.non_field_errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+  <div class="row">
+    <div class="col-12 col-md-4">{% include "parciales/campo.html" with campo=form.fecha_inicio %}</div>
+    <div class="col-12 col-md-8">{% include "parciales/campo.html" with campo=form.motivo %}</div>
+    <div class="col-12">{% include "parciales/campo.html" with campo=form.notas %}</div>
+  </div>
+  <p class="text-secondary small mb-0">{% if vigente %}{% blocktranslate with f=vigente.fecha_inicio|date:"SHORT_DATE_FORMAT" %}Se parte de la dieta vigente (desde {{ f }}); al guardar se cerrará el día anterior al inicio de la nueva.{% endblocktranslate %}{% else %}{% translate "El individuo no tiene dieta vigente." %}{% endif %}
+  {% translate "Puede haber una o varias tomas al día: escribe el mismo nombre de toma en todos sus alimentos." %}</p>
+</div></div>
+<div class="card">
+  <div class="card-header"><h3 class="card-title">{% translate "Alimentos por toma" %}</h3></div>
+  {{ lineas.management_form }}
+  {% for e in lineas.non_form_errors %}<div class="alert alert-danger m-3">{{ e }}</div>{% endfor %}
+  <div class="table-responsive"><table class="table table-vcenter card-table" id="lineas">
+    <thead><tr><th>{% translate "Toma" %}</th><th>{% translate "Hora" %}</th><th>{% translate "Alimento" %}</th><th>{% translate "Cantidad" %}</th><th>{% translate "Unidad" %}</th><th>{% translate "Quitar" %}</th></tr></thead>
+    <tbody>
+    {% for f in lineas.forms %}
+      <tr class="linea">{% for campo in f.visible_fields %}<td>{{ campo }}{% for e in campo.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <template id="linea-vacia"><tr class="linea">{% for campo in lineas.empty_form.visible_fields %}<td>{{ campo }}</td>{% endfor %}</tr></template>
+  <div class="card-footer d-flex flex-wrap gap-2">
+    <button type="button" class="btn" id="anadir-linea"><i class="ti ti-plus me-1"></i>{% translate "Añadir alimento" %}</button>
+    <span class="ms-auto"></span>
+    <a class="btn" href="{% url 'individuos:ficha' ind.pk %}#dieta">{% translate "Cancelar" %}</a>
+    <button class="btn btn-primary">{% translate "Guardar dieta" %}</button>
+  </div>
+</div>
+</form>
+{% endblock %}
+{% block js %}<script src="{% static 'js/formsets.js' %}"></script>{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Parámetros de control" %}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{{ inst.get_absolute_url }}">{{ inst }}</a></div>{% endblock %}
+{% block cabecera %}{% translate "Qué se controla en esta instalación" %}{% endblock %}
+{% block contenido %}
+<form method="post">{% csrf_token %}{{ formset.management_form }}
+<div class="card">
+  {% for e in formset.non_form_errors %}<div class="alert alert-danger m-3">{{ e }}</div>{% endfor %}
+  <div class="table-responsive"><table class="table card-table table-vcenter">
+    <thead><tr><th>{% translate "Parámetro" %}</th><th>{% translate "Mínimo" %}</th><th>{% translate "Máximo" %}</th><th>{% translate "Obligatorio" %}</th><th>{% translate "Quitar" %}</th></tr></thead>
+    <tbody>{% for f in formset %}<tr>{% for h in f.hidden_fields %}{{ h }}{% endfor %}
+      <td>{{ f.parametro }}{{ f.parametro.errors }}</td><td>{{ f.minimo }}</td><td>{{ f.maximo }}</td><td>{{ f.obligatorio }}</td><td>{% if f.instance.pk %}{{ f.DELETE }}{% endif %}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <div class="card-footer d-flex justify-content-end gap-2"><a class="btn" href="{{ inst.get_absolute_url }}">{% translate "Cancelar" %}</a><button class="btn btn-primary">{% translate "Guardar" %}</button></div>
+</div>
+</form>
+{% endblock %}

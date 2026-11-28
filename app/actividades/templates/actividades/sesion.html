@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{{ sesion }}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'actividades:lista' %}">{% translate "Actividades y entrenamientos" %}</a> · {{ sesion.equipo }}</div>{% endblock %}
+{% block cabecera %}{{ sesion.tipo }} · {{ sesion.fecha|date:"SHORT_DATE_FORMAT" }}{% if sesion.hora %} {{ sesion.hora|time:"H:i" }}{% endif %}{% endblock %}
+{% block contenido %}
+<div class="card mb-3"><div class="card-body">
+  <div class="datagrid">
+    <div class="datagrid-item"><div class="datagrid-title">{% translate "Categoría" %}</div><div class="datagrid-content">{{ sesion.tipo.get_categoria_display }}</div></div>
+    <div class="datagrid-item"><div class="datagrid-title">{% translate "Duración" %}</div><div class="datagrid-content">{{ sesion.duracion_min|default:"—" }} min</div></div>
+    <div class="datagrid-item"><div class="datagrid-title">{% translate "Responsable" %}</div><div class="datagrid-content">{{ sesion.responsable|default:"—" }}</div></div>
+  </div>
+  {% if sesion.descripcion %}<p class="mt-3 mb-0">{{ sesion.descripcion|linebreaksbr }}</p>{% endif %}
+</div></div>
+<div class="row row-cards">
+{% for p in participaciones %}
+  <div class="col-12 col-lg-6"><div class="card">
+    <div class="card-header"><h3 class="card-title"><a href="{% url 'individuos:ficha' p.individuo_id %}">{{ p.individuo.nombre }}</a></h3></div>
+    <div class="card-body">
+      {% if puede_editar %}
+      <form method="post" action="{% url 'actividades:evaluar' sesion.pk p.pk %}" class="row g-2 align-items-end mb-3">{% csrf_token %}
+        <div class="col-4"><label class="form-label">{% translate "Valoración" %}</label>
+          <select name="valoracion" class="form-select">{% for v in "12345" %}<option value="{{ v }}"{% if p.valoracion|stringformat:"s" == v %} selected{% endif %}>{{ v }}</option>{% endfor %}<option value=""{% if not p.valoracion %} selected{% endif %}>—</option></select></div>
+        <div class="col-6"><label class="form-label">{% translate "Notas" %}</label><input name="notas" class="form-control" value="{{ p.notas }}" maxlength="250"></div>
+        <div class="col-2"><button class="btn btn-outline-primary w-100" aria-label="{% translate 'Guardar' %}"><i class="ti ti-device-floppy"></i></button></div>
+      </form>
+      {% else %}<p>{% translate "Valoración" %}: {{ p.valoracion|default:"—" }} {{ p.notas }}</p>{% endif %}
+      {% if sesion.es_entrenamiento %}
+        <h4>{% translate "Conductas" %}</h4>
+        <table class="table table-sm"><tbody>{% for e in p.evaluaciones.all %}<tr><td>{{ e.conducta }}</td><td>{{ e.get_nivel_display }}</td><td class="text-secondary">{{ e.notas }}</td></tr>{% empty %}<tr><td class="text-secondary">{% translate "Sin evaluar." %}</td></tr>{% endfor %}</tbody></table>
+        {% for clave, f in formularios.items %}{% if clave == p.pk %}
+        <form method="post" action="{% url 'actividades:evaluar' sesion.pk p.pk %}" class="row g-2 align-items-end">{% csrf_token %}
+          <div class="col-12 col-sm-5">{{ f.conducta }}</div><div class="col-8 col-sm-5">{{ f.nivel }}</div>
+          <div class="col-4 col-sm-2"><button class="btn btn-primary w-100" aria-label="{% translate 'Evaluar' %}"><i class="ti ti-plus"></i></button></div>
+        </form>
+        {% endif %}{% endfor %}
+      {% endif %}
+    </div>
+  </div></div>
+{% endfor %}
+</div>
+{% endblock %}

@@ -175,15 +175,18 @@ class AsignadoOrganizacion(models.Model):
         self.empresa_id = nodo.empresa_id
 
     def clean(self):
+        # En la validación de un formulario los niveles aún no se han copiado del nodo.
+        if hasattr(self, "antes_de_validar"):
+            self.antes_de_validar()
         super().clean()
         # Coherencia: cada nivel debe colgar del superior y de la misma empresa.
         cadena = [("sede", "empresa_id"), ("division", "sede_id"), ("departamento", "division_id"),
                   ("equipo", "departamento_id")]
         superior_id = self.empresa_id
         for campo, fk_padre in cadena:
-            valor = getattr(self, campo)
-            if valor is None:
+            if not getattr(self, f"{campo}_id", None):
                 break
+            valor = getattr(self, campo)
             if getattr(valor, fk_padre) != superior_id:
                 raise ValidationError({campo: _("No pertenece al nivel superior seleccionado.")})
             superior_id = valor.pk

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block migas %}{% if miga %}<div class="page-pretitle">{{ miga }}</div>{% endif %}{% endblock %}
+{% block cabecera %}{{ titulo }}{% endblock %}
+{% block acciones %}
+{% for a in acciones_extra %}<a class="btn" href="{{ a.url }}"><i class="ti {{ a.icono|default:'ti-arrow-right' }} me-1"></i>{{ a.texto }}</a>{% endfor %}
+{% if url_nuevo %}<a class="btn btn-primary" href="{{ url_nuevo }}"><i class="ti ti-plus me-1"></i>{% translate "Nuevo" %}</a>{% endif %}
+{% endblock %}
+{% block contenido %}
+{% block antes_tabla %}{% endblock %}
+<div class="card">
+  <div class="card-body p-0">
+    {% include "comun/tabla_remota.html" with id_tabla="tabla" %}
+  </div>
+</div>
+{% endblock %}

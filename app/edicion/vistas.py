@@ -52,6 +52,9 @@ class VistaEdicionBloqueada(View):
     def antes_de_guardar(self, request, objeto, form):
         """Último ajuste del objeto antes de guardar (p. ej. asignar_nodo)."""
 
+    def despues_de_guardar(self, request, objeto, form):
+        """Tras guardar con éxito (p. ej. registrar movimientos en el histórico)."""
+
     def contexto_extra(self, request, objeto):
         return {}
 
@@ -100,6 +103,7 @@ class VistaEdicionBloqueada(View):
             except ValidationError as exc:
                 form.add_error(None, exc)
             else:
+                self.despues_de_guardar(request, obj, form)
                 bloqueos.liberar(self.recurso, objeto.pk, token)
                 messages.success(request, _("Cambios guardados."))
                 return redirect(self.url_detalle(obj))
