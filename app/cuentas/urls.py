@@ -8,6 +8,7 @@ app_name = "cuentas"
 urlpatterns = [
     path("login/", views.entrar, name="login"),
     path("salir/", views.salir, name="logout"),
+    path("idioma/", views.cambiar_idioma, name="idioma"),
     path("mfa/", views.mfa_verificar, name="mfa_verificar"),
     path("mfa/configurar/", views.mfa_configurar, name="mfa_configurar"),
     path("contrasena/olvidada/", views.RestablecerSolicitud.as_view(), name="restablecer"),

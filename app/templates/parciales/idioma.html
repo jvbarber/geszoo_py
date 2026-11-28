@@ -1,0 +1,9 @@
+{% load i18n %}{% get_available_languages as idiomas %}{% get_current_language as actual %}
+<form method="post" action="{% url 'cuentas:idioma' %}" class="d-inline-flex">{% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <div class="btn-group btn-group-sm" role="group" aria-label="{% translate 'Idioma' %}">
+    {% for codigo, nombre in idiomas %}
+    <button type="submit" name="idioma" value="{{ codigo }}" class="btn {% if codigo == actual %}btn-primary{% else %}btn-outline-secondary{% endif %}" lang="{{ codigo }}" title="{{ nombre }}">{% if codigo == "ca" %}VA{% else %}{{ codigo|upper }}{% endif %}</button>
+    {% endfor %}
+  </div>
+</form>

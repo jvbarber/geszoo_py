@@ -56,7 +56,12 @@ class Usuario(AbstractBaseUser, PermissionsMixin):
     es_admin_empresa = models.BooleanField(_("administrador de la empresa"), default=False)
     is_active = models.BooleanField(_("activo"), default=True)
     is_staff = models.BooleanField(_("acceso a la administración técnica"), default=False)
-    mfa_obligatorio = models.BooleanField(_("segundo factor obligatorio"), default=False)
+    mfa_obligatorio = models.BooleanField(
+        _("segundo factor obligatorio"), default=False,
+        help_text=_("Solo el superadministrador puede activarlo o desactivarlo."),
+    )
+    idioma = models.CharField(_("idioma"), max_length=5, choices=[("es", "Castellano"), ("ca", "Valencià"),
+                                                                  ("en", "English")], default="es")
     roles = models.ManyToManyField("Rol", through="AsignacionRol", through_fields=("usuario", "rol"),
                                    related_name="usuarios", blank=True)
     date_joined = models.DateTimeField(_("alta"), default=timezone.now)
@@ -99,10 +104,8 @@ class Usuario(AbstractBaseUser, PermissionsMixin):
     # --- Permisos -------------------------------------------------------------
     @property
     def requiere_mfa(self):
-        from django.conf import settings
-
-        return bool(self.es_admin_global or self.es_admin_empresa or self.mfa_obligatorio
-                    or settings.MFA_OBLIGATORIO_TODOS)
+        """Solo el superadministrador lo tiene siempre; al resto se lo activa él."""
+        return bool(self.es_admin_global or self.mfa_obligatorio)
 
     def permisos_efectivos(self):
         """Conjunto de códigos «modulo.accion». Se cachea en el objeto (una petición)."""

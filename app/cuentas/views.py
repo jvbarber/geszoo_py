@@ -76,6 +76,9 @@ def entrar(request):
                 _seguridad().delete(f"fallos:email:{email}")
                 login(request, usuario)
                 registrar("login", request, usuario=usuario)
+                from django.utils import translation
+
+                translation.activate(usuario.idioma)
                 if tiene_dispositivo(usuario):
                     return redirect(f"{reverse_lazy('cuentas:mfa_verificar')}?next={quote(str(_destino(request)))}")
                 if usuario.requiere_mfa:
@@ -135,7 +138,11 @@ def _qr_svg(uri):
 @login_required
 @never_cache
 def mfa_configurar(request):
-    """Alta del TOTP. Si el usuario ya tiene uno confirmado debe verificar antes."""
+    """Alta del TOTP. Solo para quien lo tiene obligatorio (superadministrador o usuario
+    al que él se lo ha activado). Si ya tiene uno confirmado debe verificar antes."""
+    if not request.user.requiere_mfa:
+        messages.info(request, _("El segundo factor no está activado para tu usuario."))
+        return redirect("core:inicio")
     if tiene_dispositivo(request.user) and not request.user.is_verified():
         return redirect("cuentas:mfa_verificar")
     dispositivo = TOTPDevice.objects.filter(user=request.user, confirmed=False).first()
@@ -186,3 +193,22 @@ class RestablecerConfirmar(auth_views.PasswordResetConfirmView):
     def form_valid(self, form):
         registrar("restablecer_hecho", self.request, usuario=form.user)
         return super().form_valid(form)
+
+
+@require_POST
+def cambiar_idioma(request):
+    """Selector de idioma: lo guarda en el usuario (si ha entrado) y en la cookie."""
+    from django.utils import translation
+
+    idioma = request.POST.get("idioma", "")
+    if idioma not in dict(settings.LANGUAGES):
+        idioma = settings.LANGUAGE_CODE
+    if request.user.is_authenticated and request.user.idioma != idioma:
+        type(request.user).objects.filter(pk=request.user.pk).update(idioma=idioma)
+    translation.activate(idioma)
+    respuesta = redirect(_destino(request))
+    respuesta.set_cookie(
+        settings.LANGUAGE_COOKIE_NAME, idioma, max_age=settings.LANGUAGE_COOKIE_AGE,
+        secure=settings.LANGUAGE_COOKIE_SECURE, samesite=settings.LANGUAGE_COOKIE_SAMESITE, httponly=True,
+    )
+    return respuesta

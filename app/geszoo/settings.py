@@ -5,6 +5,7 @@ Los valores sensibles llegan por variables de entorno (.env). Estructura y decis
 alineadas con federacio_py (TLS en todos los tramos internos, roles de BD con el mínimo
 privilegio, Redis TLS, sesiones en Redis, CSP estricta sin CDNs).
 """
+import importlib.util
 import os
 import ssl
 from pathlib import Path
@@ -58,7 +59,6 @@ CSRF_TRUSTED_ORIGINS = list(dict.fromkeys(env_list("DJANGO_CSRF_TRUSTED_ORIGINS"
 WS_ORIGENES_PERMITIDOS = list(ALLOWED_HOSTS)
 
 INSTALLED_APPS = [
-    "daphne",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -74,7 +74,19 @@ INSTALLED_APPS = [
     "organizacion",
     "cuentas",
     "edicion",
+    "instalaciones",
+    "individuos",
+    "alimentacion",
+    "salud",
+    "actividades",
+    "enriquecimiento",
+    "almacenes",
 ]
+
+# Daphne (runserver ASGI) solo si está instalado: en la imagen siempre; en un entorno de
+# pruebas mínimo puede faltar y no hace falta para los tests.
+if importlib.util.find_spec("daphne"):
+    INSTALLED_APPS.insert(0, "daphne")
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -86,6 +98,7 @@ MIDDLEWARE = [
     "django_otp.middleware.OTPMiddleware",
     "cuentas.middleware.MFARequeridoMiddleware",
     "cuentas.middleware.EmpresaActivaMiddleware",
+    "cuentas.middleware.IdiomaUsuarioMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -101,6 +114,7 @@ TEMPLATES = [
         "OPTIONS": {
             "context_processors": [
                 "django.template.context_processors.request",
+                "django.template.context_processors.i18n",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "core.context_processors.app",
@@ -224,9 +238,9 @@ PASSWORD_RESET_TIMEOUT = int(env("PASSWORD_RESET_HORAS", "2")) * 3600
 # Intentos de login: tras LOGIN_MAX_FALLOS en LOGIN_BLOQUEO_MINUTOS se bloquea la cuenta/IP.
 LOGIN_MAX_FALLOS = int(env("LOGIN_MAX_FALLOS", "5"))
 LOGIN_BLOQUEO_MINUTOS = int(env("LOGIN_BLOQUEO_MINUTOS", "15"))
-# MFA: obligatorio para administradores (global y de empresa); opcional para el resto,
-# salvo MFA_OBLIGATORIO_TODOS=true.
-MFA_OBLIGATORIO_TODOS = env_bool("MFA_OBLIGATORIO_TODOS", False)
+# MFA: obligatorio solo para el superadministrador (administrador global). Para el resto
+# está desactivado por defecto y lo activa el superadministrador usuario a usuario
+# (Usuario.mfa_obligatorio).
 OTP_TOTP_ISSUER = "GesZoo"
 
 # --- Bloqueo lógico de edición ------------------------------------------------
@@ -245,9 +259,18 @@ DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "GesZoo <no-reply@polsatecles.com
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
 # --- Internacionalización -----------------------------------------------------
+# Castellano, valenciano e inglés. El valenciano usa el código «ca»: así los textos
+# propios de Django (validaciones, fechas...) salen del catálogo catalán que trae Django
+# y los de GesZoo de locale/ca, redactados en valenciano (igual que federacio).
 LANGUAGE_CODE = "es"
-LANGUAGES = [("es", _("Castellano"))]
+LANGUAGES = [("es", "Castellano"), ("ca", "Valencià"), ("en", "English")]
 LOCALE_PATHS = [BASE_DIR / "locale"]
+LANGUAGE_COOKIE_NAME = "gz_idioma"
+LANGUAGE_COOKIE_AGE = 365 * 24 * 3600
+LANGUAGE_COOKIE_SECURE = env_bool("COOKIES_SEGURAS", True)
+LANGUAGE_COOKIE_SAMESITE = "Lax"
+# Formato europeo (dd/mm/aaaa, 24 h) también en inglés.
+FORMAT_MODULE_PATH = ["geszoo.formats"]
 TIME_ZONE = "Europe/Madrid"
 USE_I18N = True
 USE_TZ = True

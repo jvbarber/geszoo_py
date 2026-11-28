@@ -60,3 +60,19 @@ class EmpresaActivaMiddleware:
             else:
                 request.empresa = usuario.empresa
         return self.get_response(request)
+
+
+class IdiomaUsuarioMiddleware:
+    """Aplica el idioma guardado en el usuario (prevalece sobre el del navegador)."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        from django.utils import translation
+
+        usuario = getattr(request, "user", None)
+        if usuario is not None and usuario.is_authenticated and usuario.idioma:
+            translation.activate(usuario.idioma)
+            request.LANGUAGE_CODE = usuario.idioma
+        return self.get_response(request)
