@@ -40,6 +40,8 @@ fi
 echo "==> Construyendo e iniciando ..."
 "${COMPOSE[@]}" build --pull
 "${COMPOSE[@]}" up -d --remove-orphans
+# El Caddyfile va montado como fichero: si solo cambia él, «up» no recrea el contenedor.
+"${COMPOSE[@]}" restart front >/dev/null
 
 echo "==> Esperando a que web esté sano ..."
 for _ in $(seq 1 60); do
