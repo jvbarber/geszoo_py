@@ -1,0 +1,14 @@
+{% comment %}Campo de formulario con estilos de Tabler. Uso: {% include "parciales/campo.html" with campo=form.nombre %}{% endcomment %}
+<div class="mb-3">
+  {% if campo.field.widget.input_type == "checkbox" %}
+  <label class="form-check">
+    <input type="checkbox" name="{{ campo.html_name }}" id="{{ campo.id_for_label }}" class="form-check-input{% if campo.errors %} is-invalid{% endif %}" {% if campo.value %}checked{% endif %}>
+    <span class="form-check-label">{{ campo.label }}</span>
+  </label>
+  {% else %}
+  <label class="form-label{% if campo.field.required %} required{% endif %}" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+  {{ campo }}
+  {% endif %}
+  {% if campo.help_text %}<small class="form-hint">{{ campo.help_text }}</small>{% endif %}
+  {% for e in campo.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+</div>

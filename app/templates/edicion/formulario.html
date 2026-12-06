@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block cabecera %}{% translate "Editar" %} · {{ titulo }}{% endblock %}
+{% block contenido %}
+<div id="bloqueo" data-modo="editor" data-recurso="{{ recurso }}" data-pk="{{ objeto.pk }}" data-token="{{ bloqueo_token }}"
+     data-txt-perdido="{% translate 'Has perdido el bloqueo de edición (conexión interrumpida o caducado). No podrás guardar: cancela y vuelve a abrir el registro.' %}"></div>
+<div id="bloqueo-perdido" class="alert alert-danger d-none" role="alert"></div>
+<div class="card">
+  <form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+    <input type="hidden" name="bloqueo_token" value="{{ bloqueo_token }}">
+    <div class="card-header">
+      <span id="bloqueo-conexion" class="badge bg-green-lt" title="{% translate 'Registro bloqueado para ti mientras editas' %}">
+        <i class="ti ti-lock me-1"></i>{% translate "Editando" %}
+      </span>
+    </div>
+    <div class="card-body">
+      {% for e in form.non_field_errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+      {% for campo in form.hidden_fields %}{{ campo }}{% endfor %}
+      <div class="row">
+      {% for campo in form.visible_fields %}
+        <div class="col-12 col-md-6">{% include "parciales/campo.html" with campo=campo %}</div>
+      {% endfor %}
+      </div>
+      {% block extra_form %}{% endblock %}
+    </div>
+    <div class="card-footer d-flex flex-wrap gap-2 justify-content-end">
+      <button type="submit" name="cancelar" value="1" class="btn" formnovalidate>{% translate "Cancelar" %}</button>
+      <button type="submit" class="btn btn-primary" data-guardar>{% translate "Guardar" %}</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+{% block js %}{% load static %}<script src="{% static 'js/bloqueo.js' %}"></script>{% endblock %}

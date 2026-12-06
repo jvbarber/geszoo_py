@@ -1,0 +1,26 @@
+{% load i18n %}
+<header class="navbar navbar-expand-md d-print-none">
+  <div class="container-xl">
+    <div class="navbar-nav flex-row order-md-last ms-auto align-items-center gap-3">
+      {% include "parciales/idioma.html" %}
+      <div class="nav-item dropdown">
+        <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="{% translate 'Mi cuenta' %}">
+          <span class="avatar avatar-sm"><i class="ti ti-user"></i></span>
+          <div class="d-none d-xl-block ps-2">
+            <div>{{ user.nombre_mostrar }}</div>
+            <div class="mt-1 small text-secondary">{% if empresa_activa %}{{ empresa_activa }}{% elif user.es_admin_global %}{% translate "Administración global" %}{% endif %}</div>
+          </div>
+        </a>
+        <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+          {% if user.requiere_mfa %}
+          <a href="{% url 'cuentas:mfa_configurar' %}" class="dropdown-item"><i class="ti ti-shield-lock me-2"></i>{% translate "Segundo factor" %}</a>
+          <div class="dropdown-divider"></div>
+          {% endif %}
+          <form method="post" action="{% url 'cuentas:logout' %}">{% csrf_token %}
+            <button class="dropdown-item" type="submit"><i class="ti ti-logout me-2"></i>{% translate "Salir" %}</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

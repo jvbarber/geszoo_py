@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Empresas" %}{% endblock %}
+{% block cabecera %}{% translate "Empresas" %}{% endblock %}
+{% block acciones %}<a class="btn btn-primary" href="{% url 'organizacion:crear_empresa' %}"><i class="ti ti-plus me-1"></i>{% translate "Nueva empresa" %}</a>{% endblock %}
+{% block contenido %}
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table" data-tabla>
+      <thead><tr><th>{% translate "Nombre" %}</th><th>{% translate "NIF" %}</th><th>{% translate "Estado" %}</th><th data-sin-filtro></th></tr></thead>
+      <tbody>
+      {% for e in empresas %}
+        <tr>
+          <td>{{ e.nombre }}</td><td>{{ e.nif }}</td>
+          <td>{% if e.activa %}<span class="badge bg-green-lt">{% translate "activa" %}</span>{% else %}<span class="badge bg-secondary-lt">{% translate "inactiva" %}</span>{% endif %}</td>
+          <td class="text-end">
+            <form method="post" action="{% url 'organizacion:elegir_empresa' %}" class="d-inline">{% csrf_token %}
+              <input type="hidden" name="empresa" value="{{ e.pk }}"><button class="btn btn-sm btn-primary">{% translate "Trabajar en ella" %}</button>
+            </form>
+            <a class="btn btn-sm" href="{% url 'organizacion:editar_empresa' e.pk %}"><i class="ti ti-pencil"></i></a>
+          </td>
+        </tr>
+      {% empty %}<tr><td colspan="4" class="text-secondary">{% translate "No hay empresas." %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

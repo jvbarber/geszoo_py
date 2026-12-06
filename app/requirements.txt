@@ -1,0 +1,16 @@
+# GesZoo · dependencias (versiones verificadas en PyPI el 2026-11-28).
+# Python 3.14 (como comptafila y compta). Django 6.1 aún no soporta 3.15.
+Django>=6.1.3,<6.2
+channels>=4.3.2,<5
+channels-redis>=4.3,<5
+daphne>=4.2,<5
+twisted[tls]>=25.5            # endpoint TLS de Daphne (Caddy -> Daphne cifrado)
+celery[redis]>=5.7,<5.8
+psycopg[binary,pool]>=3.3,<3.4
+redis>=8.1,<9
+argon2-cffi>=25.1
+tzdata>=2025.2
+cryptography>=50
+django-otp>=1.7
+qrcode>=8.2
+pillow>=13,<14                # fotos de individuos

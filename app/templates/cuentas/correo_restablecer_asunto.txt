@@ -1,0 +1,1 @@
+{% load i18n %}{% translate "GesZoo · crear o restablecer la contraseña" %}

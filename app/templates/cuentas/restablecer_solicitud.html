@@ -1,0 +1,14 @@
+{% extends "acceso.html" %}{% load i18n %}
+{% block titulo %}{% translate "Contraseña olvidada" %}{% endblock %}
+{% block contenido %}
+<h2 class="h2 text-center mb-3">{% translate "¿Has olvidado la contraseña?" %}</h2>
+<p class="text-secondary">{% translate "Escribe tu correo y te enviaremos un enlace para crear una nueva." %}</p>
+<form method="post" novalidate>{% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label required" for="id_email">{% translate "Correo electrónico" %}</label>
+    <input type="email" name="email" id="id_email" class="form-control" autocomplete="email" required autofocus>
+  </div>
+  <div class="form-footer"><button type="submit" class="btn btn-primary w-100">{% translate "Enviar enlace" %}</button></div>
+</form>
+{% endblock %}
+{% block pie %}<div class="text-center mt-3"><a href="{% url 'cuentas:login' %}">{% translate "Volver al inicio de sesión" %}</a></div>{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{{ pauta.producto }}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'individuos:ficha' pauta.individuo_id %}#medicacion">{{ pauta.individuo }}</a></div>{% endblock %}
+{% block cabecera %}{% if accion == "prolongar" %}{% translate "Prolongar o cambiar la fecha de fin" %}{% else %}{% translate "Cancelar la pauta" %}{% endif %}{% endblock %}
+{% block contenido %}
+<div class="row g-3">
+  <div class="col-12 col-lg-6"><div class="card"><form method="post">{% csrf_token %}
+    <div class="card-body">
+      <p><strong>{{ pauta.producto }}</strong> · {{ pauta.pauta_texto }}<br><span class="text-secondary">{{ pauta.fecha_inicio|date:"SHORT_DATE_FORMAT" }} → {{ pauta.fecha_fin|date:"SHORT_DATE_FORMAT"|default:"—" }}</span></p>
+      {% for e in form.non_field_errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+      {% for campo in form %}{% include "parciales/campo.html" with campo=campo %}{% endfor %}
+    </div>
+    <div class="card-footer d-flex gap-2 justify-content-end">
+      <a class="btn" href="{% url 'individuos:ficha' pauta.individuo_id %}#medicacion">{% translate "Volver" %}</a>
+      <button class="btn {% if accion == 'cancelar' %}btn-danger{% else %}btn-primary{% endif %}">{% translate "Confirmar" %}</button>
+    </div>
+  </form></div></div>
+  <div class="col-12 col-lg-6"><div class="card"><div class="card-header"><h3 class="card-title">{% translate "Histórico de la pauta" %}</h3></div>
+    <div class="list-group list-group-flush">{% for c in cambios %}<div class="list-group-item"><strong>{{ c.accion }}</strong> · {{ c.fecha|date:"SHORT_DATETIME_FORMAT" }} · {{ c.usuario|default:"—" }}<div class="small text-secondary">{% for k, v in c.detalle.items %}{{ k }}: {{ v }}{% if not forloop.last %} · {% endif %}{% endfor %}</div></div>{% endfor %}</div>
+  </div></div>
+</div>
+{% endblock %}

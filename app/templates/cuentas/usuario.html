@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% if obj %}{{ obj }}{% else %}{% translate "Nuevo usuario" %}{% endif %}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'cuentas:usuarios' %}">{% translate "Usuarios" %}</a></div>{% endblock %}
+{% block cabecera %}{% if obj %}{{ obj.nombre_mostrar }}{% else %}{% translate "Nuevo usuario" %}{% endif %}{% endblock %}
+{% block contenido %}
+<form method="post" novalidate>{% csrf_token %}
+<div class="row g-3">
+  <div class="col-12 col-lg-7">
+    <div class="card"><div class="card-body">
+      {% for e in form.non_field_errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+      <div class="row">
+        {% for campo in form.visible_fields %}{% if campo.name != "roles_elegidos" and campo.name != "ambitos_elegidos" %}
+        <div class="col-12 col-md-6">{% include "parciales/campo.html" with campo=campo %}</div>{% endif %}{% endfor %}
+      </div>
+      {% if form.mfa_obligatorio %}<p class="small text-secondary">{% translate "Al desactivar el segundo factor se eliminan los dispositivos de autenticación del usuario." %}</p>{% endif %}
+      {% include "parciales/campo.html" with campo=form.ambitos_elegidos %}
+    </div></div>
+    <div class="card mt-3"><div class="card-header"><h3 class="card-title">{% translate "Roles" %}</h3></div><div class="card-body">
+      {% for e in form.roles_elegidos.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+      <div class="row">{% for opcion in form.roles_elegidos %}<div class="col-12 col-sm-6"><label class="form-check">{{ opcion.tag }}<span class="form-check-label">{{ opcion.choice_label }}</span></label></div>{% empty %}<p class="text-secondary">{% translate "No hay roles que puedas asignar." %}</p>{% endfor %}</div>
+    </div></div>
+  </div>
+  <div class="col-12 col-lg-5">
+    {% if obj and "roles.editar" in permisos %}
+    <div class="card"><div class="card-header"><h3 class="card-title">{% translate "Permisos individuales" %}</h3></div>
+      <div class="card-body">
+        <p class="small text-secondary">{% translate "Ajustan los permisos de los roles para este usuario: concede uno que no tiene o deniega uno que tiene." %}</p>
+        <table class="table table-sm">{% for e in excepciones %}<tr><td>{{ e.permiso }}</td><td><span class="badge {% if e.tipo == 'conceder' %}bg-green-lt{% else %}bg-red-lt{% endif %}">{{ e.get_tipo_display }}</span></td><td><label class="form-check mb-0"><input type="checkbox" class="form-check-input" name="excepcion_borrar" value="{{ e.permiso.codigo }}"><span class="form-check-label">{% translate "quitar" %}</span></label></td></tr>{% endfor %}</table>
+        <div class="row g-2">
+          <div class="col-12"><select name="excepcion_permiso" class="form-select"><option value="">— {% translate "permiso" %} —</option>{% for p in permisos_catalogo %}<option value="{{ p.codigo }}">{{ p }}</option>{% endfor %}</select></div>
+          <div class="col-5"><select name="excepcion_tipo" class="form-select"><option value="conceder">{% translate "Conceder" %}</option><option value="denegar">{% translate "Denegar" %}</option></select></div>
+          <div class="col-7"><input name="excepcion_motivo" class="form-control" placeholder="{% translate 'Motivo' %}" maxlength="250"></div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    {% if obj %}
+    <div class="card mt-3"><div class="card-header"><h3 class="card-title">{% translate "Permisos efectivos" %}</h3></div>
+      <div class="card-body small">{% for c in efectivos %}<span class="badge bg-secondary-lt me-1 mb-1">{{ c }}</span>{% empty %}<span class="text-secondary">{% translate "Ninguno" %}</span>{% endfor %}</div></div>
+    <div class="card mt-3"><div class="card-header"><h3 class="card-title">{% translate "Cambios" %}</h3></div>
+      <div class="list-group list-group-flush small">{% for c in cambios %}<div class="list-group-item">{{ c.fecha|date:"SHORT_DATETIME_FORMAT" }} · <strong>{{ c.accion }}</strong> · {{ c.autor|default:"—" }}</div>{% empty %}<div class="list-group-item text-secondary">{% translate "Sin cambios." %}</div>{% endfor %}</div></div>
+    {% endif %}
+  </div>
+</div>
+<div class="d-flex flex-wrap gap-2 justify-content-end mt-3">
+  {% if obj %}<label class="form-check me-auto"><input type="checkbox" class="form-check-input" name="enviar_enlace" value="1"><span class="form-check-label">{% translate "Enviar un enlace para (re)crear la contraseña" %}</span></label>{% endif %}
+  <a class="btn" href="{% url 'cuentas:usuarios' %}">{% translate "Cancelar" %}</a>
+  <button class="btn btn-primary">{% translate "Guardar" %}</button>
+</div>
+</form>
+{% endblock %}

@@ -1,0 +1,220 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block titulo %}{{ ind.nombre }}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'individuos:lista' %}">{% translate "Individuos" %}</a> · {{ ind.equipo.ruta }}</div>{% endblock %}
+{% block cabecera %}{{ ind.nombre }} <span class="text-secondary fs-4">· {{ ind.especie }}</span>
+  {% if ind.estado != "activo" %}<span class="badge bg-secondary-lt ms-2">{{ ind.get_estado_display }}</span>{% endif %}{% endblock %}
+{% block acciones %}
+{% if "individuos.editar" in permisos %}<a class="btn btn-primary" data-requiere-libre href="{% url 'individuos:editar' ind.pk %}"><i class="ti ti-pencil me-1"></i>{% translate "Editar" %}</a>{% endif %}
+{% endblock %}
+{% block contenido %}
+{% include "parciales/bloqueo_lector.html" with recurso="individuo" pk=ind.pk %}
+{% for a in alertas %}<div class="alert alert-warning"><i class="ti ti-alert-triangle me-1"></i>{{ a }}</div>{% endfor %}
+
+<div class="card">
+  <div class="card-header overflow-auto">
+    <ul class="nav nav-tabs card-header-tabs flex-nowrap" data-bs-toggle="tabs" role="tablist">
+      <li class="nav-item"><a href="#resumen" class="nav-link active" data-bs-toggle="tab">{% translate "Ficha" %}</a></li>
+      {% if "dietas.ver" in permisos %}<li class="nav-item"><a href="#dieta" class="nav-link" data-bs-toggle="tab">{% translate "Dieta" %}</a></li>{% endif %}
+      {% if "alimentacion.ver" in permisos %}<li class="nav-item"><a href="#alimentacion" class="nav-link" data-bs-toggle="tab">{% translate "Alimentación" %}</a></li>{% endif %}
+      {% if "peso.ver" in permisos %}<li class="nav-item"><a href="#peso" class="nav-link" data-bs-toggle="tab">{% translate "Peso" %}</a></li>{% endif %}
+      {% if "fichas_medicas.ver" in permisos %}<li class="nav-item"><a href="#salud" class="nav-link" data-bs-toggle="tab">{% translate "Salud" %}</a></li>{% endif %}
+      {% if "medicacion.ver" in permisos %}<li class="nav-item"><a href="#medicacion" class="nav-link" data-bs-toggle="tab">{% translate "Medicación y suplementos" %}</a></li>{% endif %}
+      {% if participaciones is not None %}<li class="nav-item"><a href="#actividades" class="nav-link" data-bs-toggle="tab">{% translate "Actividades" %}</a></li>{% endif %}
+      <li class="nav-item"><a href="#historial" class="nav-link" data-bs-toggle="tab">{% translate "Historial" %}</a></li>
+    </ul>
+  </div>
+  <div class="card-body">
+    <div class="tab-content">
+
+      {# ---------------- Ficha ---------------- #}
+      <div class="tab-pane active show" id="resumen">
+        <div class="row g-4">
+          <div class="col-12 col-md-4 col-lg-3 text-center">
+            {% if ind.foto %}<img src="{% url 'individuos:foto' ind.pk %}" class="img-fluid rounded" alt="{{ ind.nombre }}">
+            {% else %}<div class="avatar avatar-xl rounded"><i class="ti ti-paw fs-1"></i></div>{% endif %}
+          </div>
+          <div class="col-12 col-md-8 col-lg-9">
+            <div class="datagrid">
+              <div class="datagrid-item"><div class="datagrid-title">{% translate "Especie" %}</div><div class="datagrid-content">{{ ind.especie }}<div class="small text-secondary fst-italic">{{ ind.especie.nombre_cientifico }}</div></div></div>
+              <div class="datagrid-item"><div class="datagrid-title">{% translate "Sexo" %}</div><div class="datagrid-content">{{ ind.get_sexo_display }}</div></div>
+              <div class="datagrid-item"><div class="datagrid-title">{% translate "Nacimiento" %}</div><div class="datagrid-content">{{ ind.fecha_nacimiento|date:"SHORT_DATE_FORMAT"|default:"—" }}{% if ind.nacimiento_aproximado %} ({% translate "aprox." %}){% endif %}{% if ind.edad is not None %} · {% blocktranslate count n=ind.edad %}{{ n }} año{% plural %}{{ n }} años{% endblocktranslate %}{% endif %}</div></div>
+              <div class="datagrid-item"><div class="datagrid-title">{% translate "Lugar de nacimiento" %}</div><div class="datagrid-content">{{ ind.lugar_nacimiento|default:"—" }}</div></div>
+              <div class="datagrid-item"><div class="datagrid-title">{% translate "Origen" %}</div><div class="datagrid-content">{{ ind.get_origen_display }}</div></div>
+              <div class="datagrid-item"><div class="datagrid-title">{% translate "Equipo principal" %}</div><div class="datagrid-content">{{ ind.equipo }}</div></div>
+              <div class="datagrid-item"><div class="datagrid-title">{% translate "Equipos con acceso" %}</div><div class="datagrid-content">{% for e in ind.equipos_compartidos.all %}<span class="badge bg-azure-lt me-1">{{ e }}</span>{% empty %}—{% endfor %}</div></div>
+              <div class="datagrid-item"><div class="datagrid-title">{% translate "Instalación" %}</div><div class="datagrid-content">{% if ind.instalacion %}<a href="{{ ind.instalacion.get_absolute_url }}">{{ ind.instalacion }}</a>{% else %}—{% endif %}</div></div>
+              {% if ultimo_peso %}<div class="datagrid-item"><div class="datagrid-title">{% translate "Último peso" %}</div><div class="datagrid-content">{{ ultimo_peso.peso_kg|floatformat:"-3" }} kg · {{ ultimo_peso.fecha|date:"SHORT_DATE_FORMAT" }}</div></div>{% endif %}
+            </div>
+            {% if ind.notas %}<p class="mt-3 text-secondary">{{ ind.notas|linebreaksbr }}</p>{% endif %}
+            <h4 class="mt-4">{% translate "Identificaciones" %}</h4>
+            <div class="table-responsive"><table class="table table-sm">
+              <thead><tr><th>{% translate "Tipo" %}</th><th>{% translate "Identificación" %}</th><th>{% translate "Fecha" %}</th><th></th></tr></thead>
+              <tbody>{% for i in identificaciones %}<tr><td>{{ i.tipo }}</td><td><code>{{ i.valor }}</code></td><td>{{ i.fecha|date:"SHORT_DATE_FORMAT" }}</td>
+                <td class="text-end">{% if form_identificacion %}<form method="post" action="{% url 'individuos:borrar_identificacion' ind.pk i.pk %}">{% csrf_token %}<button class="btn btn-sm btn-ghost-danger" aria-label="{% translate 'Borrar' %}"><i class="ti ti-trash"></i></button></form>{% endif %}</td></tr>
+              {% empty %}<tr><td colspan="4" class="text-secondary">{% translate "Sin identificaciones." %}</td></tr>{% endfor %}</tbody>
+            </table></div>
+            {% if form_identificacion %}
+            <form method="post" action="{% url 'individuos:nueva_identificacion' ind.pk %}" class="row g-2 align-items-end">{% csrf_token %}
+              <div class="col-12 col-sm-3">{{ form_identificacion.tipo }}</div>
+              <div class="col-12 col-sm-4">{{ form_identificacion.valor }}</div>
+              <div class="col-8 col-sm-3">{{ form_identificacion.fecha }}</div>
+              <div class="col-4 col-sm-2"><button class="btn btn-outline-primary w-100"><i class="ti ti-plus"></i></button></div>
+            </form>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      {# ---------------- Dieta ---------------- #}
+      {% if "dietas.ver" in permisos %}
+      <div class="tab-pane" id="dieta">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <h3 class="mb-0 me-auto">{% translate "Dieta vigente" %}{% if dieta %} <span class="text-secondary fs-5">· {% translate "desde" %} {{ dieta.fecha_inicio|date:"SHORT_DATE_FORMAT" }}</span>{% endif %}</h3>
+          {% if "dietas.crear" in permisos %}<a class="btn btn-primary" href="{% url 'alimentacion:nueva_dieta' ind.pk %}"><i class="ti ti-plus me-1"></i>{% translate "Nueva dieta" %}</a>{% endif %}
+        </div>
+        {% if dieta %}
+        <div class="row g-3">
+          <div class="col-12 col-lg-7">
+            {% for toma in dieta.tomas.all %}
+            <h4 class="mb-1">{{ toma.nombre }} {% if toma.hora %}<span class="text-secondary">· {{ toma.hora|time:"H:i" }}</span>{% endif %}</h4>
+            <table class="table table-sm mb-3"><tbody>
+              {% for l in toma.lineas.all %}<tr><td>{{ l.alimento }}</td><td class="text-end">{{ l.cantidad|floatformat:"-3" }} {{ l.unidad }}</td><td class="text-end text-secondary">{{ l.kcal|floatformat:0 }} kcal</td></tr>{% endfor %}
+            </tbody></table>
+            {% endfor %}
+            <p class="fw-bold">{% translate "Total" %}: {{ dieta.total_gramos|floatformat:0 }} g · {{ dieta.total_kcal|floatformat:0 }} kcal/{% translate "día" %}</p>
+          </div>
+          <div class="col-12 col-lg-5"><canvas id="grafico-dieta" height="260" aria-label="{% translate 'Composición de la dieta' %}"></canvas></div>
+        </div>
+        {% else %}<p class="text-secondary">{% translate "No tiene dieta pautada." %}</p>{% endif %}
+        <h4 class="mt-4">{% translate "Evolución de la dieta (kcal pautadas)" %}</h4>
+        <canvas id="grafico-historial-dietas" height="110"></canvas>
+        <h4 class="mt-4">{% translate "Historial de dietas" %}</h4>
+        <div class="table-responsive"><table class="table table-sm" data-tabla>
+          <thead><tr><th>{% translate "Desde" %}</th><th>{% translate "Hasta" %}</th><th data-orden="number">kcal</th><th>{% translate "Motivo" %}</th></tr></thead>
+          <tbody>{% for d in dietas %}<tr><td>{{ d.fecha_inicio|date:"Y-m-d" }}</td><td>{{ d.fecha_fin|date:"Y-m-d"|default:"—" }}</td><td>{{ d.total_kcal|floatformat:0 }}</td><td>{{ d.motivo }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+      {% endif %}
+
+      {# ---------------- Alimentación ---------------- #}
+      {% if "alimentacion.ver" in permisos %}
+      <div class="tab-pane" id="alimentacion">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+          <h3 class="mb-0 me-auto">{% translate "Kcal consumidas y pautadas" %}</h3>
+          <div class="btn-group btn-group-sm" role="group" data-rango-graficos>
+            <button class="btn btn-outline-secondary" data-dias="30">30 d</button>
+            <button class="btn btn-outline-secondary" data-dias="90">90 d</button>
+            <button class="btn btn-primary" data-dias="365">1 a</button>
+            <button class="btn btn-outline-secondary" data-dias="1825">5 a</button>
+          </div>
+        </div>
+        <canvas id="grafico-kcal" height="120"></canvas>
+        <p class="mt-3"><a href="{% url 'alimentacion:diario' %}?individuo={{ ind.pk }}">{% translate "Ver el diario de alimentación completo" %} →</a></p>
+      </div>
+      {% endif %}
+
+      {# ---------------- Peso ---------------- #}
+      {% if "peso.ver" in permisos %}
+      <div class="tab-pane" id="peso">
+        <div class="d-flex flex-wrap gap-2 mb-2">
+          <h3 class="mb-0 me-auto">{% translate "Control de peso" %}{% if umbral %} <span class="text-secondary fs-5">· {% translate "umbral" %} {{ umbral.minimo_kg|floatformat:"-2" }}–{{ umbral.maximo_kg|floatformat:"-2" }} kg</span>{% endif %}</h3>
+          {% if "peso.crear" in permisos %}<a class="btn btn-primary" href="{% url 'salud:nuevo_peso' ind.pk %}"><i class="ti ti-scale me-1"></i>{% translate "Registrar peso" %}</a>
+          <a class="btn" href="{% url 'salud:nuevo_umbral' ind.pk %}">{% translate "Umbral" %}</a>{% endif %}
+        </div>
+        <canvas id="grafico-peso" height="120"></canvas>
+        <div class="table-responsive mt-3"><table class="table table-sm">
+          <thead><tr><th>{% translate "Fecha" %}</th><th class="text-end">kg</th><th>{% translate "Notas" %}</th></tr></thead>
+          <tbody>{% for p in pesos %}<tr><td>{{ p.fecha|date:"SHORT_DATE_FORMAT" }}</td><td class="text-end">{{ p.peso_kg|floatformat:"-3" }}</td><td>{{ p.notas }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+      {% endif %}
+
+      {# ---------------- Salud ---------------- #}
+      {% if "fichas_medicas.ver" in permisos %}
+      <div class="tab-pane" id="salud">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <h3 class="mb-0 me-auto">{% translate "Ficha médica" %}</h3>
+          {% if "fichas_medicas.editar" in permisos %}<a class="btn" href="{% url 'salud:ficha_medica' ind.pk %}"><i class="ti ti-pencil me-1"></i>{% translate "Editar ficha médica" %}</a>{% endif %}
+          {% if "fichas_medicas.crear" in permisos %}<a class="btn btn-primary" href="{% url 'salud:nuevo_registro' ind.pk %}"><i class="ti ti-stethoscope me-1"></i>{% translate "Revisión / prueba" %}</a>
+          <a class="btn btn-outline-danger" href="{% url 'salud:nueva_lesion' ind.pk %}"><i class="ti ti-bandage me-1"></i>{% translate "Lesión" %}</a>{% endif %}
+        </div>
+        {% if ficha_medica %}
+        <div class="datagrid mb-4">
+          <div class="datagrid-item"><div class="datagrid-title">{% translate "Veterinario responsable" %}</div><div class="datagrid-content">{{ ficha_medica.veterinario|default:"—" }}</div></div>
+          <div class="datagrid-item"><div class="datagrid-title">{% translate "Alergias e intolerancias" %}</div><div class="datagrid-content">{{ ficha_medica.alergias|default:"—" }}</div></div>
+          <div class="datagrid-item"><div class="datagrid-title">{% translate "Enfermedades crónicas" %}</div><div class="datagrid-content">{{ ficha_medica.enfermedades_cronicas|default:"—" }}</div></div>
+          <div class="datagrid-item"><div class="datagrid-title">{% translate "Vacunación y desparasitación" %}</div><div class="datagrid-content">{{ ficha_medica.vacunacion|default:"—" }}</div></div>
+        </div>
+        {% endif %}
+        <h4>{% translate "Lesiones" %}</h4>
+        <div class="table-responsive"><table class="table table-sm">
+          <thead><tr><th>{% translate "Fecha" %}</th><th>{% translate "Zona" %}</th><th>{% translate "Descripción" %}</th><th>{% translate "Gravedad" %}</th><th>{% translate "Alta" %}</th></tr></thead>
+          <tbody>{% for l in lesiones %}<tr class="{% if l.abierta %}table-warning{% endif %}"><td><a href="{% url 'salud:lesion' l.pk %}">{{ l.fecha_inicio|date:"SHORT_DATE_FORMAT" }}</a></td><td>{{ l.zona }}</td><td>{{ l.descripcion }}</td><td>{{ l.get_gravedad_display }}</td><td>{{ l.fecha_fin|date:"SHORT_DATE_FORMAT"|default:_("en seguimiento") }}</td></tr>
+          {% empty %}<tr><td colspan="5" class="text-secondary">{% translate "Sin lesiones registradas." %}</td></tr>{% endfor %}</tbody>
+        </table></div>
+        <h4 class="mt-3">{% translate "Revisiones, pruebas y controles" %}</h4>
+        <div class="table-responsive"><table class="table table-sm" data-tabla>
+          <thead><tr><th>{% translate "Fecha" %}</th><th>{% translate "Tipo" %}</th><th>{% translate "Título" %}</th><th>{% translate "Resultado" %}</th></tr></thead>
+          <tbody>{% for r in registros_salud %}<tr><td>{{ r.fecha|date:"Y-m-d" }}</td><td>{{ r.get_tipo_display }}</td><td>{{ r.titulo }}</td><td>{{ r.resultado }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+      {% endif %}
+
+      {# ---------------- Medicación ---------------- #}
+      {% if "medicacion.ver" in permisos %}
+      <div class="tab-pane" id="medicacion">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <h3 class="mb-0 me-auto">{% translate "Pautas activas" %}</h3>
+          {% if "medicacion.crear" in permisos %}
+          <a class="btn btn-primary" href="{% url 'salud:nueva_pauta' ind.pk 'medicacion' %}"><i class="ti ti-pill me-1"></i>{% translate "Medicación" %}</a>
+          <a class="btn btn-outline-primary" href="{% url 'salud:nueva_pauta' ind.pk 'suplementacion' %}"><i class="ti ti-leaf me-1"></i>{% translate "Suplementación" %}</a>
+          {% endif %}
+        </div>
+        {% include "salud/parciales/pautas.html" with pautas=pautas_activas acciones=True %}
+        <h4 class="mt-4">{% translate "Historial de pautas" %}</h4>
+        {% include "salud/parciales/pautas.html" with pautas=pautas_historial acciones=False %}
+      </div>
+      {% endif %}
+
+      {# ---------------- Actividades ---------------- #}
+      {% if participaciones is not None %}
+      <div class="tab-pane" id="actividades">
+        <h3>{% translate "Últimas sesiones" %}</h3>
+        <div class="table-responsive"><table class="table table-sm">
+          <thead><tr><th>{% translate "Fecha" %}</th><th>{% translate "Tipo" %}</th><th>{% translate "Valoración" %}</th><th>{% translate "Conductas evaluadas" %}</th></tr></thead>
+          <tbody>{% for p in participaciones %}<tr><td><a href="{% url 'actividades:sesion' p.sesion_id %}">{{ p.sesion.fecha|date:"SHORT_DATE_FORMAT" }}</a></td><td>{{ p.sesion.tipo }}</td><td>{{ p.valoracion|default:"—" }}</td>
+            <td>{% for e in p.evaluaciones.all %}<span class="badge bg-blue-lt me-1">{{ e.conducta }}: {{ e.nivel }}</span>{% endfor %}</td></tr>
+          {% empty %}<tr><td colspan="4" class="text-secondary">{% translate "Sin sesiones." %}</td></tr>{% endfor %}</tbody>
+        </table></div>
+        <a href="{% url 'actividades:lista' %}?individuo={{ ind.pk }}">{% translate "Ver todas las sesiones" %} →</a>
+      </div>
+      {% endif %}
+
+      {# ---------------- Historial ---------------- #}
+      <div class="tab-pane" id="historial">
+        <h3>{% translate "Movimientos" %}</h3>
+        <div class="table-responsive"><table class="table table-sm">
+          <thead><tr><th>{% translate "Fecha" %}</th><th>{% translate "Tipo" %}</th><th>{% translate "Desde" %}</th><th>{% translate "Hacia" %}</th><th>{% translate "Usuario" %}</th></tr></thead>
+          <tbody>{% for m in movimientos %}<tr><td>{{ m.fecha|date:"SHORT_DATE_FORMAT" }}</td><td>{{ m.get_tipo_display }}</td><td>{{ m.desde }}</td><td>{{ m.hacia }}</td><td>{{ m.usuario|default:"—" }}</td></tr>{% endfor %}</tbody>
+        </table></div>
+        <h3 class="mt-3">{% translate "Cambios en la ficha" %}</h3>
+        <div class="table-responsive"><table class="table table-sm">
+          <thead><tr><th>{% translate "Fecha" %}</th><th>{% translate "Versión" %}</th><th>{% translate "Acción" %}</th><th>{% translate "Usuario" %}</th></tr></thead>
+          <tbody>{% for c in cambios %}<tr><td>{{ c.fecha|date:"SHORT_DATETIME_FORMAT" }}</td><td>{{ c.version }}</td><td>{{ c.accion }}</td><td>{{ c.usuario|default:"—" }}</td></tr>
+          {% empty %}<tr><td colspan="4" class="text-secondary">{% translate "Sin cambios registrados." %}</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="graficos-individuo" data-url="{% url 'individuos:graficos' ind.pk %}"
+     data-txt-peso="{% translate 'Peso (kg)' %}" data-txt-minimo="{% translate 'Mínimo' %}" data-txt-maximo="{% translate 'Máximo' %}"
+     data-txt-consumidas="{% translate 'Kcal consumidas' %}" data-txt-pautadas="{% translate 'Kcal pautadas' %}"
+     data-txt-kcal-dieta="{% translate 'Kcal/día de la dieta' %}"></div>
+{% endblock %}
+{% block js %}
+<script src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script>
+<script src="{% static 'js/graficos.js' %}"></script>
+<script src="{% static 'js/bloqueo.js' %}"></script>
+<script src="{% static 'js/pestanas.js' %}"></script>
+{% endblock %}

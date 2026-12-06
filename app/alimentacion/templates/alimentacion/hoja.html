@@ -1,0 +1,79 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block titulo %}{% translate "Hoja diaria" %}{% endblock %}
+{% block migas %}<div class="page-pretitle">{% translate "Alimentación" %}</div>{% endblock %}
+{% block cabecera %}{% translate "Hoja diaria" %}{% if equipo %} · {{ equipo }}{% endif %} <span class="text-secondary">· {{ fecha|date:"l j/n/Y" }}</span>{% endblock %}
+{% block contenido %}
+<form method="get" class="row g-2 mb-3 align-items-end">
+  <div class="col-12 col-sm-5"><label class="form-label" for="f-equipo">{% translate "Equipo" %}</label>
+    <select name="equipo" id="f-equipo" class="form-select" data-autoenvio>{% for e in equipos %}<option value="{{ e.pk }}"{% if e.pk == equipo.pk %} selected{% endif %}>{{ e.ruta }}</option>{% endfor %}</select></div>
+  <div class="col-7 col-sm-4"><label class="form-label" for="f-fecha">{% translate "Fecha" %}</label><input type="date" class="form-control" name="fecha" id="f-fecha" value="{{ fecha|date:'Y-m-d' }}"></div>
+  <div class="col-5 col-sm-3 btn-list">
+    <a class="btn btn-icon" href="?equipo={{ equipo.pk }}&fecha={{ anterior|date:'Y-m-d' }}" aria-label="{% translate 'Día anterior' %}"><i class="ti ti-chevron-left"></i></a>
+    <button class="btn btn-primary">{% translate "Ver" %}</button>
+    <a class="btn btn-icon" href="?equipo={{ equipo.pk }}&fecha={{ siguiente|date:'Y-m-d' }}" aria-label="{% translate 'Día siguiente' %}"><i class="ti ti-chevron-right"></i></a>
+  </div>
+</form>
+{% if equipo %}
+<div id="hoja" data-ws="/ws/hoja/{{ equipo.pk }}/{{ fecha|date:'Ymd' }}/" data-url="{% url 'alimentacion:anotar' %}"
+     data-txt-error="{% translate 'No se ha podido guardar. Revisa la conexión.' %}"></div>
+<div class="row row-cards">
+{% for f in filas %}
+  <div class="col-12 col-xl-6">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title"><a href="{% url 'individuos:ficha' f.individuo.pk %}">{{ f.individuo.nombre }}</a> <span class="text-secondary fs-5">· {{ f.individuo.especie }}</span></h3>
+        <div class="card-actions small text-secondary">{{ f.kcal|floatformat:0 }} / {{ f.pautado_kcal|floatformat:0 }} kcal</div>
+      </div>
+      <div class="card-body p-2 p-sm-3">
+      {% for nombre, toma in f.tomas.items %}
+        <div class="d-flex align-items-center mb-1">
+          <strong class="me-auto">{{ nombre }}{% if toma.hora %} · {{ toma.hora|time:"H:i" }}{% endif %}</strong>
+          {% if puede_anotar %}<form method="post" action="{% url 'alimentacion:completar' %}">{% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            {% for l in toma.lineas %}<input type="hidden" name="id" value="{{ l.pk }}">{% endfor %}
+            <button class="btn btn-sm btn-ghost-success" title="{% translate 'Anotar todo lo pautado como consumido' %}"><i class="ti ti-checks me-1"></i>{% translate "Todo" %}</button>
+          </form>{% endif %}
+        </div>
+        <table class="table table-sm mb-3"><tbody>
+        {% for l in toma.lineas %}
+          <tr>
+            <td>{{ l.alimento }}</td>
+            <td class="text-end text-secondary text-nowrap">{{ l.pautado_g|floatformat:0 }} g</td>
+            <td class="celda-consumo">
+              <div class="input-group input-group-sm">
+                <input type="text" inputmode="decimal" class="form-control text-end" data-consumo="{{ l.pk }}" value="{{ l.consumido_g|default_if_none:''|floatformat:'-1' }}" {% if not puede_anotar %}disabled{% endif %} aria-label="{% translate 'Consumido (g)' %}">
+                <span class="input-group-text">g</span>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody></table>
+      {% endfor %}
+      {% if f.pautas %}
+        <strong><i class="ti ti-pill me-1"></i>{% translate "Medicación y suplementos" %}</strong>
+        <table class="table table-sm mb-0"><tbody>
+        {% for a in f.pautas %}
+          <tr>
+            <td>{{ a.pauta.producto }}<div class="small text-secondary">{{ a.pauta.pauta_texto }}{% if a.toma %} · {{ a.toma }}{% endif %}{% if a.pauta.veces_dia > 1 %} · {{ a.numero }}/{{ a.pauta.veces_dia }}{% endif %}</div></td>
+            <td class="text-end text-nowrap">
+              <div class="btn-group btn-group-sm" role="group" data-administracion="{{ a.pk }}">
+                <button type="button" class="btn {% if a.administrada %}btn-success{% else %}btn-outline-success{% endif %}" data-valor="si" {% if not puede_administrar %}disabled{% endif %}>{% translate "Dada" %}</button>
+                <button type="button" class="btn {% if a.administrada is False %}btn-danger{% else %}btn-outline-danger{% endif %}" data-valor="no" {% if not puede_administrar %}disabled{% endif %}>{% translate "No" %}</button>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody></table>
+      {% endif %}
+      </div>
+    </div>
+  </div>
+{% empty %}
+  <div class="col-12"><div class="empty"><p class="empty-title">{% translate "No hay nada pautado para este día." %}</p></div></div>
+{% endfor %}
+</div>
+{% else %}
+<div class="empty"><p class="empty-title">{% translate "No tienes ningún equipo asignado." %}</p></div>
+{% endif %}
+{% endblock %}
+{% block js %}<script src="{% static 'js/hoja.js' %}"></script>{% endblock %}

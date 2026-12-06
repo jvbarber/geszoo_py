@@ -1,0 +1,49 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{{ plan }}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'enriquecimiento:planes' %}">{% translate "Planes de enriquecimiento" %}</a> · {{ plan.equipo|default:plan.division }}</div>{% endblock %}
+{% block cabecera %}{{ plan.nombre }}{% endblock %}
+{% block acciones %}
+{% if puede_editar %}<form method="post" action="{% url 'enriquecimiento:regenerar' plan.pk %}">{% csrf_token %}<button class="btn" title="{% translate 'Rehace las fechas futuras no anotadas' %}"><i class="ti ti-refresh me-1"></i>{% translate "Regenerar calendario" %}</button></form>{% endif %}
+{% endblock %}
+{% block contenido %}
+<div class="row g-3 mb-3">
+  <div class="col-12 col-lg-8"><div class="card"><div class="card-body">
+    <p class="mb-1">{{ plan.fecha_inicio|date:"SHORT_DATE_FORMAT" }} → {{ plan.fecha_fin|date:"SHORT_DATE_FORMAT" }} · {{ plan.get_modo_display }} · {% blocktranslate count n=plan.por_dia %}{{ n }} actividad al día{% plural %}{{ n }} actividades al día{% endblocktranslate %}</p>
+    <div>{% for i in plan.individuos.all %}<span class="badge bg-secondary-lt me-1">{{ i.nombre }}</span>{% endfor %}</div>
+  </div></div></div>
+  <div class="col-12 col-lg-4"><div class="card"><div class="card-body p-2">
+    <table class="table table-sm mb-0"><thead><tr><th>{% translate "Tipo" %}</th><th class="text-end">{% translate "Plan" %}</th><th class="text-end">{% translate "Hechas" %}</th></tr></thead>
+      <tbody>{% for tipo, n in resumen %}<tr><td>{{ tipo }}</td><td class="text-end">{{ n.0 }}</td><td class="text-end">{{ n.1 }}</td></tr>{% endfor %}</tbody></table>
+  </div></div></div>
+</div>
+<div class="card">
+  <div class="card-header d-flex">
+    <a class="btn btn-icon" href="?anio={{ anterior.year }}&mes={{ anterior.month }}" aria-label="{% translate 'Mes anterior' %}"><i class="ti ti-chevron-left"></i></a>
+    <h3 class="card-title mx-auto text-capitalize">{{ mes|date:"F Y" }}</h3>
+    <a class="btn btn-icon" href="?anio={{ siguiente.year }}&mes={{ siguiente.month }}" aria-label="{% translate 'Mes siguiente' %}"><i class="ti ti-chevron-right"></i></a>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-bordered calendario mb-0">
+      <thead><tr>{% for d in semanas.0 %}<th class="text-center text-capitalize">{{ d.fecha|date:"D" }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for semana in semanas %}<tr>
+        {% for d in semana %}<td class="{% if d.fuera %}bg-body-tertiary text-secondary{% endif %}{% if d.hoy %} border-primary border-2{% endif %}">
+          <div class="small fw-bold">{{ d.fecha.day }}</div>
+          {% for s in d.sesiones %}
+            <div class="badge w-100 text-wrap text-start mb-1 tipo-{{ s.actividad.tipo }}">{{ s.actividad.nombre }}
+              {% if s.realizada %}<i class="ti ti-check text-success"></i>{% elif s.realizada is False %}<i class="ti ti-x text-danger"></i>{% endif %}
+            </div>
+            {% if puede_editar and not d.fuera and s.realizada is None %}
+            <form method="post" action="{% url 'enriquecimiento:marcar' s.pk %}" class="d-flex gap-1 mb-1">{% csrf_token %}
+              <button name="realizada" value="si" class="btn btn-sm btn-outline-success py-0 px-1" aria-label="{% translate 'Hecha' %}"><i class="ti ti-check"></i></button>
+              <button name="realizada" value="no" class="btn btn-sm btn-outline-danger py-0 px-1" aria-label="{% translate 'No hecha' %}"><i class="ti ti-x"></i></button>
+            </form>
+            {% endif %}
+          {% endfor %}
+        </td>{% endfor %}
+      </tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

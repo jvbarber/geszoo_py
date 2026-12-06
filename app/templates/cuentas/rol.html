@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% if obj %}{{ obj }}{% else %}{% translate "Nuevo rol" %}{% endif %}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'cuentas:roles' %}">{% translate "Roles" %}</a></div>{% endblock %}
+{% block cabecera %}{% if obj %}{{ obj }}{% else %}{% translate "Nuevo rol" %}{% endif %}{% endblock %}
+{% block contenido %}
+<form method="post" novalidate>{% csrf_token %}
+<div class="card mb-3"><div class="card-body"><div class="row">
+  <div class="col-12 col-md-6">{% include "parciales/campo.html" with campo=form.nombre %}</div>
+  <div class="col-12 col-md-6">{% include "parciales/campo.html" with campo=form.activo %}</div>
+  <div class="col-12">{% include "parciales/campo.html" with campo=form.descripcion %}</div>
+</div></div></div>
+<div class="card">
+  <div class="card-header"><h3 class="card-title">{% translate "Permisos del rol" %}</h3></div>
+  <div class="table-responsive"><table class="table card-table table-vcenter text-center">
+    <thead><tr><th class="text-start">{% translate "Módulo" %}</th>{% for a in acciones %}<th>{{ a }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for fila in matriz %}<tr><td class="text-start">{{ fila.nombre }}</td>
+      {% for c in fila.celdas %}<td>{% if c.existe %}<input type="checkbox" class="form-check-input" name="permisos" value="{{ c.codigo }}" aria-label="{{ fila.nombre }} · {{ c.accion }}"{% if c.marcado %} checked{% endif %}{% if not c.editable %} disabled{% endif %}>{% endif %}</td>{% endfor %}
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  <div class="card-footer d-flex justify-content-end gap-2"><a class="btn" href="{% url 'cuentas:roles' %}">{% translate "Cancelar" %}</a><button class="btn btn-primary">{% translate "Guardar" %}</button></div>
+</div>
+</form>
+{% endblock %}

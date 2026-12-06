@@ -1,0 +1,6 @@
+{% comment %}Tabla Tabulator con datos, orden y filtro en el servidor.
+Variables: id_tabla, columnas (lista de definiciones), url_datos, tam_pagina.{% endcomment %}
+{% with id_tabla|add:"-columnas" as id_columnas %}
+{{ columnas|json_script:id_columnas }}
+<div id="{{ id_tabla }}" data-tabla-remota data-url="{{ url_datos }}" data-columnas-id="{{ id_columnas }}" data-tam="{{ tam_pagina|default:25 }}"></div>
+{% endwith %}

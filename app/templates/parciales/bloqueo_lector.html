@@ -1,0 +1,6 @@
+{% load i18n %}{% comment %}Para fichas de consulta: avisa en tiempo real si alguien edita el registro.
+Uso: {% include "parciales/bloqueo_lector.html" with recurso="individuo" pk=objeto.pk %}{% endcomment %}
+<div id="bloqueo" data-modo="lector" data-recurso="{{ recurso }}" data-pk="{{ pk }}"></div>
+<div id="bloqueo-aviso" class="alert alert-warning d-none" role="status">
+  <i class="ti ti-lock me-1"></i>{% translate "Este registro se está modificando en este momento. Puedes consultarlo, pero no editarlo hasta que quede libre." %}
+</div>

@@ -1,0 +1,40 @@
+{% load i18n %}
+{% with p=permisos %}
+<aside class="navbar navbar-vertical navbar-expand-lg" data-bs-theme="dark">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu-lateral"
+            aria-controls="menu-lateral" aria-expanded="false" aria-label="{% translate 'Menú' %}">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <a href="{% url 'core:inicio' %}" class="navbar-brand navbar-brand-autodark"><i class="ti ti-paw me-2"></i>{{ APP_NOMBRE }}</a>
+    <div class="collapse navbar-collapse" id="menu-lateral">
+      <ul class="navbar-nav pt-lg-3">
+        <li class="nav-item"><a class="nav-link" href="{% url 'core:inicio' %}"><span class="nav-link-icon"><i class="ti ti-home"></i></span><span class="nav-link-title">{% translate "Inicio" %}</span></a></li>
+        {% if "individuos.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'individuos:lista' %}"><span class="nav-link-icon"><i class="ti ti-paw"></i></span><span class="nav-link-title">{% translate "Individuos" %}</span></a></li>{% endif %}
+        {% if "alimentacion.ver" in p %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'alimentacion:hoja' %}"><span class="nav-link-icon"><i class="ti ti-clipboard-list"></i></span><span class="nav-link-title">{% translate "Hoja diaria" %}</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'alimentacion:diario' %}"><span class="nav-link-icon"><i class="ti ti-fish"></i></span><span class="nav-link-title">{% translate "Diario de alimentación" %}</span></a></li>
+        {% endif %}
+        {% if "peso.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'salud:pesos' %}"><span class="nav-link-icon"><i class="ti ti-scale"></i></span><span class="nav-link-title">{% translate "Pesos" %}</span></a></li>{% endif %}
+        {% if "medicacion.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'salud:pautas' %}"><span class="nav-link-icon"><i class="ti ti-pill"></i></span><span class="nav-link-title">{% translate "Medicación activa" %}</span></a></li>{% endif %}
+        {% if "actividades.ver" in p or "entrenamientos.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'actividades:lista' %}"><span class="nav-link-icon"><i class="ti ti-target"></i></span><span class="nav-link-title">{% translate "Actividades y entrenos" %}</span></a></li>{% endif %}
+        {% if "enriquecimiento.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'enriquecimiento:planes' %}"><span class="nav-link-icon"><i class="ti ti-puzzle"></i></span><span class="nav-link-title">{% translate "Enriquecimiento" %}</span></a></li>{% endif %}
+        {% if "ubicaciones.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'instalaciones:lista' %}"><span class="nav-link-icon"><i class="ti ti-building-cottage"></i></span><span class="nav-link-title">{% translate "Instalaciones" %}</span></a></li>{% endif %}
+        {% if "controles.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'instalaciones:controles' %}"><span class="nav-link-icon"><i class="ti ti-temperature"></i></span><span class="nav-link-title">{% translate "Controles" %}</span></a></li>{% endif %}
+        {% if "almacenes.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'almacenes:resumen' %}"><span class="nav-link-icon"><i class="ti ti-building-warehouse"></i></span><span class="nav-link-title">{% translate "Almacenes" %}</span></a></li>{% endif %}
+        {% if "catalogos.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'alimentacion:alimentos' %}"><span class="nav-link-icon"><i class="ti ti-apple"></i></span><span class="nav-link-title">{% translate "Alimentos" %}</span></a></li>{% endif %}
+        {% if "organizacion.ver" in p or "usuarios.ver" in p or user.es_admin_global %}
+        <li class="nav-item mt-3"><span class="nav-link disabled text-uppercase small">{% translate "Administración" %}</span></li>
+        {% if "organizacion.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'organizacion:arbol' %}"><span class="nav-link-icon"><i class="ti ti-sitemap"></i></span><span class="nav-link-title">{% translate "Organigrama" %}</span></a></li>{% endif %}
+        {% if "usuarios.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'cuentas:usuarios' %}"><span class="nav-link-icon"><i class="ti ti-users"></i></span><span class="nav-link-title">{% translate "Usuarios" %}</span></a></li>{% endif %}
+        {% if "roles.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'cuentas:roles' %}"><span class="nav-link-icon"><i class="ti ti-id-badge"></i></span><span class="nav-link-title">{% translate "Roles" %}</span></a></li>{% endif %}
+        {% if user.es_admin_global %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'organizacion:empresas' %}"><span class="nav-link-icon"><i class="ti ti-building"></i></span><span class="nav-link-title">{% translate "Empresas" %}</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'edicion:activos' %}"><span class="nav-link-icon"><i class="ti ti-lock"></i></span><span class="nav-link-title">{% translate "Bloqueos activos" %}</span></a></li>
+        {% endif %}
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</aside>
+{% endwith %}

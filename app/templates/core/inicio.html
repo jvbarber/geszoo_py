@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Inicio" %}{% endblock %}
+{% block migas %}<div class="page-pretitle text-capitalize">{{ hoy|date:"l j F Y" }}</div>{% endblock %}
+{% block cabecera %}{% blocktranslate with nombre=user.nombre %}Hola, {{ nombre }}{% endblocktranslate %}{% endblock %}
+{% block contenido %}
+{% if empresas is not None %}
+<div class="card"><div class="card-header"><h3 class="card-title">{% translate "Elige la empresa en la que vas a trabajar" %}</h3></div>
+  <div class="list-group list-group-flush">{% for e in empresas %}
+    <form method="post" action="{% url 'organizacion:elegir_empresa' %}" class="list-group-item d-flex align-items-center">{% csrf_token %}
+      <input type="hidden" name="empresa" value="{{ e.pk }}"><input type="hidden" name="next" value="/">
+      <span class="me-auto">{{ e.nombre }} <span class="text-secondary small">· {% blocktranslate count n=e.n %}{{ n }} usuario{% plural %}{{ n }} usuarios{% endblocktranslate %}</span></span>
+      <button class="btn btn-sm btn-primary">{% translate "Entrar" %}</button>
+    </form>{% endfor %}</div></div>
+{% else %}
+<div class="row row-deck row-cards">
+  {% if n_individuos is not None %}<div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="subheader">{% translate "Individuos activos" %}</div><div class="h1 mb-0">{{ n_individuos }}</div></div></div></div>{% endif %}
+  {% if hoja_total is not None %}<div class="col-6 col-lg-3"><a class="card card-link" href="{% url 'alimentacion:hoja' %}"><div class="card-body"><div class="subheader">{% translate "Hoja diaria de hoy" %}</div><div class="h1 mb-1">{{ hoja_pct }} %</div>
+    <progress class="progress progress-sm" value="{{ hoja_pct }}" max="100" aria-label="{% translate 'Hoja diaria de hoy' %}">{{ hoja_pct }} %</progress><div class="small text-secondary mt-1">{{ hoja_hecho }} / {{ hoja_total }}</div></div></a></div>{% endif %}
+  {% if n_pautas is not None %}<div class="col-6 col-lg-3"><a class="card card-link" href="{% url 'salud:pautas' %}"><div class="card-body"><div class="subheader">{% translate "Pautas activas" %}</div><div class="h1 mb-0">{{ n_pautas }}</div><div class="small text-secondary">{% blocktranslate count n=administraciones_pendientes %}{{ n }} administración pendiente hoy{% plural %}{{ n }} administraciones pendientes hoy{% endblocktranslate %}</div></div></a></div>{% endif %}
+  {% if lesiones is not None %}<div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="subheader">{% translate "Lesiones en seguimiento" %}</div><div class="h1 mb-0">{{ lesiones|length }}</div></div></div></div>{% endif %}
+
+  {% if alertas_peso %}<div class="col-12 col-lg-6"><div class="card"><div class="card-header"><h3 class="card-title"><i class="ti ti-scale me-1 text-warning"></i>{% translate "Pesos fuera de umbral (última semana)" %}</h3></div>
+    <div class="list-group list-group-flush">{% for p, tipo in alertas_peso %}<a class="list-group-item list-group-item-action" href="{% url 'individuos:ficha' p.individuo_id %}#peso">{{ p.individuo.nombre }} · {{ p.peso_kg|floatformat:"-2" }} kg <span class="badge {% if tipo == 'bajo' %}bg-orange-lt{% else %}bg-red-lt{% endif %}">{% if tipo == "bajo" %}{% translate "bajo" %}{% else %}{% translate "alto" %}{% endif %}</span></a>{% endfor %}</div></div></div>{% endif %}
+  {% if controles_alerta %}<div class="col-12 col-lg-6"><div class="card"><div class="card-header"><h3 class="card-title"><i class="ti ti-alert-triangle me-1 text-danger"></i>{% translate "Controles con valores fuera de rango" %}</h3></div>
+    <div class="list-group list-group-flush">{% for c in controles_alerta %}<a class="list-group-item list-group-item-action" href="{{ c.instalacion.get_absolute_url }}">{{ c.instalacion }} · {{ c.fecha_hora|date:"SHORT_DATETIME_FORMAT" }} <span class="badge bg-red-lt">{{ c.incidencias }}</span></a>{% endfor %}</div></div></div>{% endif %}
+  {% if lesiones %}<div class="col-12 col-lg-6"><div class="card"><div class="card-header"><h3 class="card-title"><i class="ti ti-bandage me-1"></i>{% translate "Lesiones en seguimiento" %}</h3></div>
+    <div class="list-group list-group-flush">{% for l in lesiones %}<a class="list-group-item list-group-item-action" href="{% url 'salud:lesion' l.pk %}">{{ l.individuo.nombre }} · {{ l.zona }} <span class="text-secondary">· {{ l.fecha_inicio|date:"SHORT_DATE_FORMAT" }}</span></a>{% endfor %}</div></div></div>{% endif %}
+  {% if enriquecimiento_hoy %}<div class="col-12 col-lg-6"><div class="card"><div class="card-header"><h3 class="card-title"><i class="ti ti-puzzle me-1"></i>{% translate "Enriquecimiento de hoy" %}</h3></div>
+    <div class="list-group list-group-flush">{% for s in enriquecimiento_hoy %}<a class="list-group-item list-group-item-action" href="{{ s.plan.get_absolute_url }}"><span class="badge tipo-{{ s.actividad.tipo }} me-1">{{ s.actividad.get_tipo_display }}</span>{{ s.actividad.nombre }} <span class="text-secondary small">· {{ s.plan.equipo|default:s.plan.division }}</span></a>{% endfor %}</div></div></div>{% endif %}
+  {% if por_especie %}<div class="col-12 col-lg-6"><div class="card"><div class="card-header"><h3 class="card-title">{% translate "Individuos por especie" %}</h3></div>
+    <table class="table card-table table-sm">{% for f in por_especie %}<tr><td>{{ f.especie__nombre }}</td><td class="text-end">{{ f.n }}</td></tr>{% endfor %}</table></div></div>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

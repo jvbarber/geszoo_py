@@ -1,0 +1,47 @@
+{% load static i18n %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'es' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block titulo %}{{ APP_NOMBRE }}{% endblock %} · {{ APP_NOMBRE }}</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'vendor/tabler/css/tabler.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/tabler-icons/tabler-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/tabulator/css/tabulator_bootstrap5.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/geszoo.css' %}">
+  {% block css %}{% endblock %}
+</head>
+<body class="layout-fluid">
+<div class="page">
+  {% if user.is_authenticated %}{% include "parciales/menu.html" %}{% endif %}
+  <div class="page-wrapper">
+    {% if user.is_authenticated %}{% include "parciales/cabecera.html" %}{% endif %}
+    <div class="page-header d-print-none">
+      <div class="container-xl">
+        <div class="row g-2 align-items-center">
+          <div class="col">
+            {% block migas %}{% endblock %}
+            <h2 class="page-title">{% block cabecera %}{% endblock %}</h2>
+          </div>
+          <div class="col-auto ms-auto d-print-none">{% block acciones %}{% endblock %}</div>
+        </div>
+      </div>
+    </div>
+    <div class="page-body">
+      <div class="container-xl">
+        {% include "parciales/mensajes.html" %}
+        {% block contenido %}{% endblock %}
+      </div>
+    </div>
+    <footer class="footer footer-transparent d-print-none">
+      <div class="container-xl text-secondary small">{{ APP_NOMBRE }}</div>
+    </footer>
+  </div>
+</div>
+<script src="{% static 'vendor/tabler/js/tabler.min.js' %}"></script>
+<script src="{% static 'vendor/tabulator/js/tabulator.min.js' %}"></script>
+<script src="{% static 'js/app.js' %}"></script>
+{% block js %}{% endblock %}
+</body>
+</html>

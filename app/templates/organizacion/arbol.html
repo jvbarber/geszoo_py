@@ -1,0 +1,61 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Organigrama" %}{% endblock %}
+{% block cabecera %}{% translate "Organigrama" %} · {{ empresa }}{% endblock %}
+{% block acciones %}
+{% if "organizacion.crear" in permisos %}
+<a class="btn btn-primary" href="{% url 'organizacion:crear' 'sede' empresa.pk %}"><i class="ti ti-plus me-1"></i>{% translate "Nueva sede" %}</a>
+{% endif %}
+{% endblock %}
+{% block contenido %}
+<div class="row row-cards">
+{% for sede in sedes %}
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title"><i class="ti ti-map-pin me-2"></i>{{ sede }}{% if not sede.activo %} <span class="badge bg-secondary-lt ms-2">{% translate "inactiva" %}</span>{% endif %}</h3>
+        <div class="card-actions btn-list">
+          {% if "organizacion.editar" in permisos %}<a class="btn btn-sm" href="{% url 'organizacion:editar' 'sede' sede.pk %}"><i class="ti ti-pencil"></i></a>{% endif %}
+          {% if "organizacion.crear" in permisos %}<a class="btn btn-sm" href="{% url 'organizacion:crear' 'division' sede.pk %}"><i class="ti ti-plus me-1"></i>{% translate "División" %}</a>{% endif %}
+        </div>
+      </div>
+      <div class="list-group list-group-flush">
+      {% for div in sede.divisiones.all %}
+        <div class="list-group-item">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <strong><i class="ti ti-folders me-1"></i>{{ div }}</strong>
+            <span class="ms-auto btn-list">
+              {% if "organizacion.editar" in permisos %}<a class="btn btn-sm btn-ghost-secondary" href="{% url 'organizacion:editar' 'division' div.pk %}"><i class="ti ti-pencil"></i></a>{% endif %}
+              {% if "organizacion.crear" in permisos %}<a class="btn btn-sm btn-ghost-primary" href="{% url 'organizacion:crear' 'departamento' div.pk %}"><i class="ti ti-plus"></i> {% translate "Departamento" %}</a>{% endif %}
+            </span>
+          </div>
+          {% for dep in div.departamentos.all %}
+          <div class="ms-3 ms-md-4 mt-2 border-start ps-3">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span><i class="ti ti-folder me-1"></i>{{ dep }}</span>
+              <span class="ms-auto btn-list">
+                {% if "organizacion.editar" in permisos %}<a class="btn btn-sm btn-ghost-secondary" href="{% url 'organizacion:editar' 'departamento' dep.pk %}"><i class="ti ti-pencil"></i></a>{% endif %}
+                {% if "organizacion.crear" in permisos %}<a class="btn btn-sm btn-ghost-primary" href="{% url 'organizacion:crear' 'equipo' dep.pk %}"><i class="ti ti-plus"></i> {% translate "Equipo" %}</a>{% endif %}
+              </span>
+            </div>
+            <div class="mt-1 d-flex flex-wrap gap-2">
+            {% for eq in dep.equipos.all %}
+              <span class="badge bg-green-lt">
+                <i class="ti ti-users me-1"></i>{{ eq }}
+                {% if "organizacion.editar" in permisos %}<a class="ms-1 text-reset" href="{% url 'organizacion:editar' 'equipo' eq.pk %}" aria-label="{% translate 'Editar' %}"><i class="ti ti-pencil"></i></a>{% endif %}
+              </span>
+            {% empty %}<span class="text-secondary small">{% translate "Sin equipos" %}</span>{% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% empty %}
+        <div class="list-group-item text-secondary">{% translate "Sin divisiones" %}</div>
+      {% endfor %}
+      </div>
+    </div>
+  </div>
+{% empty %}
+  <div class="col-12"><div class="empty"><p class="empty-title">{% translate "Todavía no hay sedes" %}</p></div></div>
+{% endfor %}
+</div>
+{% endblock %}

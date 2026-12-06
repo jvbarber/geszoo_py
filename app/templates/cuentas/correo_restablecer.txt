@@ -1,0 +1,7 @@
+{% load i18n %}{% blocktranslate with nombre=user.nombre %}Hola, {{ nombre }}:{% endblocktranslate %}
+
+{% translate "Para crear o restablecer tu contraseña de GesZoo abre este enlace (caduca en 2 horas):" %}
+
+{{ protocol }}://{{ domain }}{% url 'cuentas:restablecer_confirmar' uidb64=uid token=token %}
+
+{% translate "Si no lo has pedido tú, ignora este correo: tu contraseña no cambiará." %}

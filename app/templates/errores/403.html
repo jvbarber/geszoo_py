@@ -1,0 +1,8 @@
+{% extends "acceso.html" %}{% load i18n %}
+{% block contenido %}
+<div class="empty">
+  <div class="empty-header">403</div>
+  <p class="empty-title">{% if "403" == "403" %}{% translate "No tienes permiso para ver esta página" %}{% else %}{% translate "Página no encontrada" %}{% endif %}</p>
+  <div class="empty-action"><a href="/" class="btn btn-primary">{% translate "Ir al inicio" %}</a></div>
+</div>
+{% endblock %}

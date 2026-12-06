@@ -31,11 +31,14 @@ navegador ─HTTPS─> edge Caddy ─HTTPS─> front (Caddy app) ─HTTPS─> we
 ## Puesta en marcha
 
 ```bash
-bash scripts/vendorizar_frontend.sh      # una vez, con internet: Tabler, Tabulator, Chart.js
 bash scripts/preparar_env.sh             # .env con secretos aleatorios
-bash scripts/migraciones.sh              # genera migraciones (commitearlas)
 docker compose up -d --build             # desarrollo: https://localhost:8443 (CA interna)
+docker compose exec web python manage.py generar_demo   # 5 años de datos FICTICIOS
 ```
+
+Interfaz en castellano, valencià e inglés. Segundo factor (TOTP) obligatorio solo para el
+superadministrador; él lo puede activar para cualquier otro usuario.
+El frontend ya está vendorizado; para actualizarlo: `bash scripts/vendorizar_frontend.sh`.
 
 VPS (usuario `geszoo`, repo en `/opt/geszoo`):
 

@@ -1,0 +1,56 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block titulo %}{{ inst }}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'instalaciones:lista' %}">{% translate "Instalaciones" %}</a> · {{ inst.sede }}{% if inst.equipo %} · {{ inst.equipo }}{% endif %}</div>{% endblock %}
+{% block cabecera %}{{ inst.nombre }} <span class="badge bg-azure-lt ms-1">{{ inst.get_tipo_display }}</span>{% endblock %}
+{% block acciones %}
+{% if "controles.crear" in permisos and config %}<a class="btn btn-primary" href="{% url 'instalaciones:nuevo_control' inst.pk %}"><i class="ti ti-clipboard-check me-1"></i>{% translate "Nuevo control" %}</a>{% endif %}
+{% if "ubicaciones.editar" in permisos %}<a class="btn" data-requiere-libre href="{% url 'instalaciones:editar' inst.pk %}"><i class="ti ti-pencil"></i></a>
+<a class="btn" href="{% url 'instalaciones:parametros' inst.pk %}"><i class="ti ti-adjustments me-1"></i>{% translate "Parámetros" %}</a>{% endif %}
+{% endblock %}
+{% block contenido %}
+{% include "parciales/bloqueo_lector.html" with recurso="instalacion" pk=inst.pk %}
+<div class="row g-3">
+  <div class="col-12 col-lg-4">
+    <div class="card mb-3"><div class="card-body">
+      <div class="datagrid">
+        <div class="datagrid-item"><div class="datagrid-title">{% translate "Subtipo" %}</div><div class="datagrid-content">{{ inst.get_subtipo_display }}</div></div>
+        {% if inst.superior %}<div class="datagrid-item"><div class="datagrid-title">{% translate "Dentro de" %}</div><div class="datagrid-content"><a href="{{ inst.superior.get_absolute_url }}">{{ inst.superior }}</a></div></div>{% endif %}
+        {% if inst.capacidad_kg %}<div class="datagrid-item"><div class="datagrid-title">{% translate "Capacidad" %}</div><div class="datagrid-content">{{ inst.capacidad_kg|floatformat:0 }} kg</div></div>{% endif %}
+      </div>
+      {% if inst.descripcion %}<p class="mt-3 mb-0">{{ inst.descripcion|linebreaksbr }}</p>{% endif %}
+    </div></div>
+    <div class="card mb-3"><div class="card-header"><h3 class="card-title">{% translate "Se controla" %}</h3></div>
+      <div class="list-group list-group-flush">{% for c in config %}<div class="list-group-item d-flex"><span class="me-auto">{{ c.parametro }}</span><span class="text-secondary">{% if c.minimo is not None or c.maximo is not None %}{{ c.minimo|default_if_none:"…"|floatformat:"-2" }} – {{ c.maximo|default_if_none:"…"|floatformat:"-2" }}{% endif %}</span></div>{% empty %}<div class="list-group-item text-secondary">{% translate "Sin parámetros configurados." %}</div>{% endfor %}</div>
+    </div>
+    {% if individuos %}<div class="card mb-3"><div class="card-header"><h3 class="card-title">{% translate "Individuos" %}</h3></div>
+      <div class="list-group list-group-flush">{% for i in individuos %}<a class="list-group-item list-group-item-action" href="{{ i.get_absolute_url }}">{{ i.nombre }} <span class="text-secondary">· {{ i.especie }}</span></a>{% endfor %}</div></div>{% endif %}
+    {% if stock is not None %}<div class="card mb-3"><div class="card-header"><h3 class="card-title">{% translate "Stock" %}</h3></div>
+      <table class="table table-sm card-table">{% for nombre, kg in stock %}<tr><td>{{ nombre }}</td><td class="text-end">{{ kg|floatformat:1 }} kg</td></tr>{% empty %}<tr><td class="text-secondary">{% translate "Vacío" %}</td></tr>{% endfor %}</table></div>{% endif %}
+  </div>
+  <div class="col-12 col-lg-8">
+    {% if numericos and "controles.ver" in permisos %}
+    <div class="card mb-3"><div class="card-body">
+      <div class="d-flex flex-wrap gap-2 mb-2">
+        <select class="form-select w-auto" id="param-grafico">{% for c in numericos %}<option value="{% url 'instalaciones:grafico' inst.pk c.parametro_id %}">{{ c.parametro }}</option>{% endfor %}</select>
+        <select class="form-select w-auto" id="dias-grafico"><option value="30">30 d</option><option value="90" selected>90 d</option><option value="365">1 a</option><option value="1825">5 a</option></select>
+      </div>
+      <canvas id="grafico-instalacion" height="120" data-txt-minimo="{% translate 'Mínimo' %}" data-txt-maximo="{% translate 'Máximo' %}"></canvas>
+    </div></div>
+    {% endif %}
+    <div class="card"><div class="card-header"><h3 class="card-title">{% translate "Últimos controles" %}</h3><div class="card-actions"><a href="{% url 'instalaciones:controles' %}">{% translate "Todos" %} →</a></div></div>
+      <div class="table-responsive"><table class="table table-sm card-table">
+        <thead><tr><th>{% translate "Fecha" %}</th><th>{% translate "Valores" %}</th><th>{% translate "Usuario" %}</th></tr></thead>
+        <tbody>{% for c in controles %}<tr><td class="text-nowrap">{{ c.fecha_hora|date:"SHORT_DATETIME_FORMAT" }}</td>
+          <td>{% for v in c.valores.all %}<span class="badge {% if v.fuera_de_rango %}bg-red-lt{% else %}bg-secondary-lt{% endif %} me-1 mb-1">{{ v.parametro.nombre }}: {% if v.valor_si_no is not None %}{% if v.valor_si_no %}{% translate "sí" %}{% else %}{% translate "no" %}{% endif %}{% elif v.valor_numero is not None %}{{ v.valor_numero|floatformat:"-2" }}{% else %}{{ v.valor_texto }}{% endif %}</span>{% endfor %}</td>
+          <td>{{ c.usuario|default:"—" }}</td></tr>
+        {% empty %}<tr><td colspan="3" class="text-secondary">{% translate "Sin controles." %}</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block js %}
+<script src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script>
+<script src="{% static 'js/instalacion.js' %}"></script>
+<script src="{% static 'js/bloqueo.js' %}"></script>
+{% endblock %}
