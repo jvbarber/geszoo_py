@@ -79,6 +79,7 @@ INSTALLED_APPS = [
     "alimentacion",
     "salud",
     "actividades",
+    "diario",
     "enriquecimiento",
     "almacenes",
 ]

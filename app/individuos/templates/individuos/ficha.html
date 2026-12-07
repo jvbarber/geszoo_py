@@ -1,26 +1,51 @@
-{% extends "base.html" %}{% load i18n static %}
+{% extends "base.html" %}{% load i18n static geszoo %}
 {% block titulo %}{{ ind.nombre }}{% endblock %}
-{% block migas %}<div class="page-pretitle"><a href="{% url 'individuos:lista' %}">{% translate "Individuos" %}</a> · {{ ind.equipo.ruta }}</div>{% endblock %}
-{% block cabecera %}{{ ind.nombre }} <span class="text-secondary fs-4">· {{ ind.especie }}</span>
-  {% if ind.estado != "activo" %}<span class="badge bg-secondary-lt ms-2">{{ ind.get_estado_display }}</span>{% endif %}{% endblock %}
-{% block acciones %}
-{% if "individuos.editar" in permisos %}<a class="btn btn-primary" data-requiere-libre href="{% url 'individuos:editar' ind.pk %}"><i class="ti ti-pencil me-1"></i>{% translate "Editar" %}</a>{% endif %}
-{% endblock %}
+{% block cabecera_pagina %}{% endblock %}
 {% block contenido %}
 {% include "parciales/bloqueo_lector.html" with recurso="individuo" pk=ind.pk %}
+<div class="gz-hero mt-3 mb-3">
+  <div class="d-flex flex-column flex-md-row gap-3 align-items-md-center">
+    <div class="d-flex gap-3 align-items-center flex-fill min-w-0">
+      {% avatar ind "xl" %}
+      <div class="min-w-0">
+        <div class="small"><a class="text-secondary" href="{% url 'individuos:lista' %}"><i class="ti ti-arrow-left"></i> {% translate "Individuos" %}</a></div>
+        <h1 class="text-truncate">{{ ind.nombre }}</h1>
+        <div><span class="fw-bold">{{ ind.especie }}</span>{% if ind.especie.nombre_cientifico %} · <span class="gz-cientifico">{{ ind.especie.nombre_cientifico }}</span>{% endif %}</div>
+        <div class="gz-chips d-flex flex-wrap gap-1 mt-2">
+          <span class="gz-chip"><i class="ti ti-users-group"></i>{{ ind.equipo.nombre }}</span>
+          <span class="gz-chip">{{ ind.get_sexo_display }}</span>
+          {% if ind.edad is not None %}<span class="gz-chip">{% blocktranslate count n=ind.edad %}{{ n }} año{% plural %}{{ n }} años{% endblocktranslate %}</span>{% endif %}
+          {% if ind.instalacion %}<span class="gz-chip"><i class="ti ti-building-cottage"></i>{{ ind.instalacion.nombre }}</span>{% endif %}
+          {% if ind.estado != "activo" %}<span class="gz-chip aviso">{{ ind.get_estado_display }}</span>{% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="btn-list flex-nowrap">
+      {% if "diario.crear" in permisos and ind.estado == "activo" %}<a class="btn btn-primary" href="{% url 'diario:nueva' ind.pk %}"><i class="ti ti-target-arrow me-1"></i>{% translate "Registrar sesión" %}</a>{% endif %}
+      {% if "peso.crear" in permisos %}<a class="btn" href="{% url 'salud:nuevo_peso' ind.pk %}"><i class="ti ti-scale me-1"></i>{% translate "Peso" %}</a>{% endif %}
+      {% if "individuos.editar" in permisos %}<a class="btn btn-icon" data-requiere-libre href="{% url 'individuos:editar' ind.pk %}" title="{% translate 'Editar' %}" aria-label="{% translate 'Editar' %}"><i class="ti ti-pencil"></i></a>{% endif %}
+    </div>
+  </div>
+  <div class="row g-2 mt-2">
+    {% if "peso.ver" in permisos %}<div class="col-6 col-md-3"><div class="gz-dato"><div class="gz-dato-titulo">{% translate "Último peso" %}</div><div class="gz-dato-valor">{% if ultimo_peso %}{{ ultimo_peso.peso_kg|floatformat:"-2" }} kg{% else %}—{% endif %}</div>{% if ultimo_peso %}<div class="small text-secondary">{{ ultimo_peso.fecha|date:"SHORT_DATE_FORMAT" }}</div>{% endif %}</div></div>{% endif %}
+    {% if "dietas.ver" in permisos %}<div class="col-6 col-md-3"><div class="gz-dato"><div class="gz-dato-titulo">{% translate "Dieta" %}</div><div class="gz-dato-valor">{% if dieta %}{{ dieta.total_kcal|floatformat:0 }} kcal{% else %}—{% endif %}</div>{% if dieta %}<div class="small text-secondary">{{ dieta.total_gramos|floatformat:0 }} g/{% translate "día" %}</div>{% endif %}</div></div>{% endif %}
+    {% if sesiones_7d is not None %}<div class="col-6 col-md-3"><div class="gz-dato"><div class="gz-dato-titulo">{% translate "Sesiones (7 días)" %}</div><div class="gz-dato-valor">{{ sesiones_7d }}</div></div></div>{% endif %}
+    {% if pautas_activas is not None %}<div class="col-6 col-md-3"><div class="gz-dato"><div class="gz-dato-titulo">{% translate "Medicación activa" %}</div><div class="gz-dato-valor">{{ pautas_activas|length }}</div></div></div>{% endif %}
+  </div>
+</div>
 {% for a in alertas %}<div class="alert alert-warning"><i class="ti ti-alert-triangle me-1"></i>{{ a }}</div>{% endfor %}
 
 <div class="card">
   <div class="card-header overflow-auto">
     <ul class="nav nav-tabs card-header-tabs flex-nowrap" data-bs-toggle="tabs" role="tablist">
-      <li class="nav-item"><a href="#resumen" class="nav-link active" data-bs-toggle="tab">{% translate "Ficha" %}</a></li>
-      {% if "dietas.ver" in permisos %}<li class="nav-item"><a href="#dieta" class="nav-link" data-bs-toggle="tab">{% translate "Dieta" %}</a></li>{% endif %}
-      {% if "alimentacion.ver" in permisos %}<li class="nav-item"><a href="#alimentacion" class="nav-link" data-bs-toggle="tab">{% translate "Alimentación" %}</a></li>{% endif %}
-      {% if "peso.ver" in permisos %}<li class="nav-item"><a href="#peso" class="nav-link" data-bs-toggle="tab">{% translate "Peso" %}</a></li>{% endif %}
-      {% if "fichas_medicas.ver" in permisos %}<li class="nav-item"><a href="#salud" class="nav-link" data-bs-toggle="tab">{% translate "Salud" %}</a></li>{% endif %}
-      {% if "medicacion.ver" in permisos %}<li class="nav-item"><a href="#medicacion" class="nav-link" data-bs-toggle="tab">{% translate "Medicación y suplementos" %}</a></li>{% endif %}
-      {% if participaciones is not None %}<li class="nav-item"><a href="#actividades" class="nav-link" data-bs-toggle="tab">{% translate "Actividades" %}</a></li>{% endif %}
-      <li class="nav-item"><a href="#historial" class="nav-link" data-bs-toggle="tab">{% translate "Historial" %}</a></li>
+      <li class="nav-item"><a href="#resumen" class="nav-link active" data-bs-toggle="tab"><i class="ti ti-id me-1"></i>{% translate "Ficha" %}</a></li>
+      {% if sesiones_diario is not None %}<li class="nav-item"><a href="#diario" class="nav-link" data-bs-toggle="tab"><i class="ti ti-target-arrow me-1"></i>{% translate "Diario" %}</a></li>{% endif %}
+      {% if "dietas.ver" in permisos %}<li class="nav-item"><a href="#dieta" class="nav-link" data-bs-toggle="tab"><i class="ti ti-salad me-1"></i>{% translate "Dieta" %}</a></li>{% endif %}
+      {% if "alimentacion.ver" in permisos %}<li class="nav-item"><a href="#alimentacion" class="nav-link" data-bs-toggle="tab"><i class="ti ti-tools-kitchen-2 me-1"></i>{% translate "Alimentación" %}</a></li>{% endif %}
+      {% if "peso.ver" in permisos %}<li class="nav-item"><a href="#peso" class="nav-link" data-bs-toggle="tab"><i class="ti ti-scale me-1"></i>{% translate "Peso" %}</a></li>{% endif %}
+      {% if "fichas_medicas.ver" in permisos %}<li class="nav-item"><a href="#salud" class="nav-link" data-bs-toggle="tab"><i class="ti ti-stethoscope me-1"></i>{% translate "Salud" %}</a></li>{% endif %}
+      {% if "medicacion.ver" in permisos %}<li class="nav-item"><a href="#medicacion" class="nav-link" data-bs-toggle="tab"><i class="ti ti-pill me-1"></i>{% translate "Medicación y suplementos" %}</a></li>{% endif %}
+      <li class="nav-item"><a href="#historial" class="nav-link" data-bs-toggle="tab"><i class="ti ti-history me-1"></i>{% translate "Historial" %}</a></li>
     </ul>
   </div>
   <div class="card-body">
@@ -30,8 +55,8 @@
       <div class="tab-pane active show" id="resumen">
         <div class="row g-4">
           <div class="col-12 col-md-4 col-lg-3 text-center">
-            {% if ind.foto %}<img src="{% url 'individuos:foto' ind.pk %}" class="img-fluid rounded" alt="{{ ind.nombre }}">
-            {% else %}<div class="avatar avatar-xl rounded"><i class="ti ti-paw fs-1"></i></div>{% endif %}
+            {% if ind.foto %}<img src="{% url 'individuos:foto' ind.pk %}" class="img-fluid rounded-4 shadow-sm" alt="{{ ind.nombre }}">
+            {% else %}<div class="empty p-3"><div class="empty-icon"><i class="ti {% icono_grupo ind %}"></i></div><p class="empty-subtitle text-secondary">{% translate "Sin foto" %}</p></div>{% endif %}
           </div>
           <div class="col-12 col-md-8 col-lg-9">
             <div class="datagrid">
@@ -176,17 +201,35 @@
       </div>
       {% endif %}
 
-      {# ---------------- Actividades ---------------- #}
-      {% if participaciones is not None %}
-      <div class="tab-pane" id="actividades">
-        <h3>{% translate "Últimas sesiones" %}</h3>
-        <div class="table-responsive"><table class="table table-sm">
-          <thead><tr><th>{% translate "Fecha" %}</th><th>{% translate "Tipo" %}</th><th>{% translate "Valoración" %}</th><th>{% translate "Conductas evaluadas" %}</th></tr></thead>
-          <tbody>{% for p in participaciones %}<tr><td><a href="{% url 'actividades:sesion' p.sesion_id %}">{{ p.sesion.fecha|date:"SHORT_DATE_FORMAT" }}</a></td><td>{{ p.sesion.tipo }}</td><td>{{ p.valoracion|default:"—" }}</td>
-            <td>{% for e in p.evaluaciones.all %}<span class="badge bg-blue-lt me-1">{{ e.conducta }}: {{ e.nivel }}</span>{% endfor %}</td></tr>
-          {% empty %}<tr><td colspan="4" class="text-secondary">{% translate "Sin sesiones." %}</td></tr>{% endfor %}</tbody>
-        </table></div>
-        <a href="{% url 'actividades:lista' %}?individuo={{ ind.pk }}">{% translate "Ver todas las sesiones" %} →</a>
+      {# ---------------- Diario ---------------- #}
+      {% if sesiones_diario is not None %}
+      <div class="tab-pane" id="diario">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+          <h3 class="mb-0 me-auto">{% translate "Evolución de los comportamientos" %}</h3>
+          <div class="btn-group btn-group-sm" role="group" data-rango-diario>
+            <button class="btn btn-outline-secondary" data-dias="90">90 d</button>
+            <button class="btn btn-primary" data-dias="365">1 a</button>
+            <button class="btn btn-outline-secondary" data-dias="1825">5 a</button>
+          </div>
+        </div>
+        <div id="diario-graficos" data-url="{% url 'diario:graficos' ind.pk %}" data-txt-sesiones="{% translate 'Sesiones por semana' %}" data-txt-vacio="{% translate 'Aún no hay comportamientos valorados en este periodo.' %}">
+          <canvas id="grafico-diario-sesiones" height="70"></canvas>
+          <div id="graficos-bloques" class="row g-3 mt-1"></div>
+        </div>
+        <div class="d-flex align-items-center mt-4 mb-2"><h3 class="mb-0 me-auto">{% translate "Últimas sesiones" %}</h3>
+          <a href="{% url 'diario:historial' %}?individuo={{ ind.pk }}" class="btn btn-sm">{% translate "Ver todas" %} <i class="ti ti-arrow-right ms-1"></i></a></div>
+        <div class="d-flex flex-column gap-2">
+          {% for s in sesiones_diario %}
+          <a class="gz-sesion-chip" href="{% url 'diario:sesion' s.pk %}">
+            <span class="text-secondary small text-nowrap">{{ s.fecha|date:"SHORT_DATE_FORMAT" }}</span>
+            <span class="gz-hora">{{ s.hora_inicio|time:"H:i" }}</span>
+            <span class="small text-secondary">{{ s.duracion_min|minutos }}</span>
+            <span class="d-none d-md-flex flex-wrap gap-1">{% for v in s.valores.all|slice:":4" %}<span class="badge bg-teal-lt">{{ v.comportamiento.nombre }}: {{ v.valor|floatformat:"-2" }}</span>{% endfor %}</span>
+            <span class="d-flex gap-1 ms-auto">{% for p in s.participantes.all %}{% avatar_persona p.personal.nombre_completo "xs" %}{% endfor %}</span>
+          </a>
+          {% empty %}<div class="text-secondary">{% translate "Sin sesiones registradas." %}</div>
+          {% endfor %}
+        </div>
       </div>
       {% endif %}
 
@@ -215,6 +258,7 @@
 {% block js %}
 <script src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script>
 <script src="{% static 'js/graficos.js' %}"></script>
+<script src="{% static 'js/diario_graficos.js' %}"></script>
 <script src="{% static 'js/bloqueo.js' %}"></script>
 <script src="{% static 'js/pestanas.js' %}"></script>
 {% endblock %}

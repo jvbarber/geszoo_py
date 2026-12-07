@@ -52,13 +52,14 @@ Referencias: `jvbarber/geszoo` (PHP, legado), prototipo Flask de oct. 2026 (sust
 | App | Contenido |
 | --- | --- |
 | `core` | ModeloVersionado, HistorialCambio, AsignadoOrganizacion, `tablas.TablaRemota` (tablas con orden/filtro/paginación en servidor), vistas de alta genéricas, panel, `generar_demo` |
-| `organizacion` | Empresa → Sede → División → Departamento → Equipo |
+| `organizacion` | Empresa → Sede → División → Departamento → Equipo; **Personal** por equipo (ficha con o sin usuario de la app) |
 | `cuentas` | Usuario, Rol (global/empresa), Permiso (`catalogo.py`), excepciones, ámbitos, MFA, gestión de usuarios y roles, idioma |
 | `edicion` | Bloqueo lógico (Redis + WebSocket), `VistaEdicionBloqueada`, recursos bloqueables |
 | `individuos` | Ficha (foto servida por Django), identificaciones, equipo principal + compartidos, movimientos, gráficos |
 | `alimentacion` | Alimentos, dietas versionadas con varias tomas, diario, **hoja diaria en vivo** (`/ws/hoja/`), tarea Celery que la genera con 4 días |
 | `salud` | Ficha médica, revisiones, lesiones + seguimiento, peso + umbrales, pautas de medicación/suplementación (prolongar, modificar, cancelar, histórico, administración diaria) |
-| `actividades` | Sesiones de actividad/entrenamiento con individuos y evaluación de conductas |
+| `diario` | **Diario de entrenos/actividades** como en el PHP: sesiones por individuo y día (hora de inicio, duración, comentario con formato saneado en `core/html_seguro.py`, entrenadores obligatorios del personal del equipo con mínimo ≥1 y máximo, «guardar y seguir con el siguiente individuo»). Bloques global/control/social/individual/salud/alimentación con comportamientos valorados con un número (mín./máx./incremento). Configuración heredada departamento → equipo → individuo (`configuracion.resolver`), editable con `diario_config.*` (supervisores y por encima). Gráficos semanales por bloque en la ficha |
+| `actividades` | Retirada: sustituida por `diario` (la app queda solo por su migración 0003 que borra las tablas) |
 | `enriquecimiento` | Actividades por división/equipo (5 tipos), planes, generador de calendario (`generador.py`: proporcional/equitativo/personalizado, round-robin ponderado, sin repetir tipo seguido) |
 | `instalaciones` | Animales / preparación / almacenamiento, parámetros configurables con rangos, controles, gráficos |
 | `almacenes` | Movimientos (entrada, traspaso, salida, merma, ajuste) y stock calculado, sin permitir stock negativo |
@@ -68,10 +69,10 @@ Referencias: `jvbarber/geszoo` (PHP, legado), prototipo Flask de oct. 2026 (sust
 2 empresas (Parque Marino Mediterráneo con 2 sedes; Bioparque Montaña Verde), 10 equipos,
 69 individuos de 10 especies, ~1,1 millones de filas en 5 años: ~509.000 registros de
 alimentación, 16.500 pesos, 1.600 registros de salud, 92 lesiones, 165 pautas y 111.000
-administraciones, 23.500 sesiones, 18.600 sesiones de enriquecimiento, 45.700 controles y
+administraciones, ~87.000 sesiones del diario (390.000 valoraciones de comportamientos, 185.000 participaciones de entrenadores), 42 fichas de personal, configuración del diario por departamento con excepciones por equipo e individuo, 18.600 sesiones de enriquecimiento, 45.700 controles y
 106.000 movimientos de almacén. Tarda unos 2 minutos. Usuarios de prueba (contraseña
 `GesZoo-Demo-2026`): `superadmin@geszoo.demo`, `admin@pmm.demo`, `veterinaria@pmm.demo`,
-`almacen@pmm.demo`, `coordinacion.N@…`, `consulta.N@…`, `cuidador.N@…` (el comando los lista).
+`almacen@pmm.demo`, `coordinacion.N@…`, `supervision.N@…` (rol Supervisor/a: configura el diario de su departamento), `consulta.N@…`, `cuidador.N@…` (el comando los lista; los N cambian al regenerar).
 
 ## Estado por lotes
 
@@ -81,7 +82,8 @@ administraciones, 23.500 sesiones, 18.600 sesiones de enriquecimiento, 45.700 co
 | 1 | Organigrama, usuarios, roles, permisos, ámbitos, acceso, MFA, idiomas | hecho y probado |
 | 2 | Interfaz Tabler, tablas remotas, bloqueo + versión | hecho y probado (tests de WebSocket incluidos) |
 | 3–9 | Individuos, alimentación, salud, actividades, enriquecimiento, instalaciones, almacenes, gráficos, panel | hecho y probado con datos de 5 años |
-| 10 | Despliegue real en el VPS | pendiente |
+| 10 | Despliegue real en el VPS | Caddy interno funcionando; falta el registro DNS A de geszoo.polsatecles.com |
+| 11 | Diario de entrenos como el PHP + personal por equipo + rediseño visual (tema verde azulado, menú agrupado, barra inferior en móvil, panel «Hoy», tarjetas de individuos, ficha con cabecera e indicadores, editor de texto con formato) | hecho; 24 tests, recorridos de lectura y escritura, capturas con Playwright en escritorio y móvil |
 
 ## Cómo se ha probado (sesión de creación)
 
@@ -98,7 +100,7 @@ aspecto en navegador.
 ## Pendiente
 - Construir y arrancar en Docker; desplegar en el VPS (`scripts/deploy.sh`, `scripts/edge_geszoo.sh`).
 - Passkeys (además de TOTP) para el superadministrador.
-- Revisión visual en móvil y escritorio.
+- Revisar con usuarios reales el diario (bloques y comportamientos de cada departamento).
 
 ## Legado PHP: ideas a conservar
 

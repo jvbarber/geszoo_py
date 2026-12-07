@@ -139,3 +139,63 @@ def elegir_empresa(request):
         get_object_or_404(Empresa, pk=empresa_id)
     request.session["empresa_activa"] = int(empresa_id) if empresa_id else None
     return redirect(request.POST.get("next") or "organizacion:arbol")
+
+
+# --- Personal de los equipos ----------------------------------------------------------
+from core.tablas import Columna, TablaRemota  # noqa: E402
+from django.utils.translation import gettext_lazy  # noqa: E402
+
+from .forms import PersonalForm  # noqa: E402
+from .models import Personal  # noqa: E402
+
+
+class ListaPersonal(TablaRemota):
+    modelo = Personal
+    modulo = "personal"
+    titulo = gettext_lazy("Personal")
+    orden_defecto = ("nombre", "apellidos")
+    url_nuevo = "organizacion:nuevo_personal"
+    columnas = [
+        Columna("nombre", gettext_lazy("Nombre"), prioridad=0, valor=lambda o: o.nombre_completo,
+                enlace=lambda o: reverse("organizacion:personal", args=[o.pk])),
+        Columna("puesto", gettext_lazy("Puesto")),
+        Columna("equipos__nombre", gettext_lazy("Equipos"), orden=False, prioridad=0,
+                valor=lambda o: ", ".join(e.nombre for e in o.equipos.all())),
+        Columna("usuario__email", gettext_lazy("Usuario")),
+        Columna("activo", gettext_lazy("Activo"), "bool"),
+    ]
+
+    def base(self, request):
+        from diario.servicios import visibles_personal
+
+        return visibles_personal(request.user, request.empresa).prefetch_related("equipos").select_related("usuario")
+
+
+@login_required
+def personal(request, pk=None):
+    from diario.servicios import visibles_personal
+
+    if not request.user.puede("personal", "editar" if pk else "crear"):
+        raise PermissionDenied
+    obj = get_object_or_404(visibles_personal(request.user, request.empresa), pk=pk) if pk else None
+    empresa = obj.empresa if obj else _empresa_de_trabajo(request)
+    form = PersonalForm(request.POST or None, instance=obj, usuario=request.user, empresa=empresa)
+    if request.method == "POST" and form.is_valid():
+        p = form.save(commit=False)
+        p.empresa = empresa
+        try:
+            p.guardar_versionado(form.cleaned_data.get("version_leida") if obj else None, usuario=request.user)
+        except Exception as exc:  # ConflictoVersion
+            from core.models import ConflictoVersion
+
+            if not isinstance(exc, ConflictoVersion):
+                raise
+            form.add_error(None, _("Otro usuario ha guardado cambios en este registro mientras lo editabas. "
+                                   "Cancela y vuelve a abrirlo para ver los datos actuales."))
+        else:
+            form.save_m2m()
+            messages.success(request, _("Guardado correctamente."))
+            return redirect("organizacion:lista_personal")
+    return render(request, "comun/formulario.html", {
+        "form": form, "titulo": obj.nombre_completo if obj else _("Nueva persona"),
+        "url_cancelar": reverse("organizacion:lista_personal")})

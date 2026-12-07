@@ -35,6 +35,24 @@ def inicio(request):
         ctx["n_individuos"] = individuos.count()
         ctx["por_especie"] = (individuos.values("especie__nombre").annotate(n=Count("pk", distinct=True))
                               .order_by("-n")[:8])
+    if u.puede("diario", "ver"):
+        from diario.models import SesionDiario
+        from individuos.models import Individuo as Ind
+        from organizacion.models import Equipo
+
+        equipos = ambito.nodos_permitidos(u, Equipo, empresa).select_related("departamento")[:12]
+        progreso = []
+        for e in equipos:
+            ids = set(Ind.objects.filter(equipo=e, estado="activo").values_list("pk", flat=True))
+            if not ids:
+                continue
+            hechos = set(SesionDiario.objects.filter(fecha=hoy, individuo_id__in=ids)
+                         .values_list("individuo_id", flat=True))
+            progreso.append({"equipo": e, "total": len(ids), "hechos": len(hechos),
+                             "pct": round(100 * len(hechos) / len(ids))})
+        ctx["diario_equipos"] = progreso
+        ctx["sesiones_hoy"] = ambito.filtrar(SesionDiario.objects.filter(fecha=hoy), u,
+                                             compartidos="individuo__equipos_compartidos", empresa=empresa).count()
     if u.puede("alimentacion", "ver"):
         from alimentacion.models import RegistroAlimentacion
 

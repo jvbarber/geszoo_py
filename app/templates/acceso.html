@@ -3,16 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e2f2c">
   <title>{% block titulo %}{% translate "Acceso" %}{% endblock %} · GesZoo</title>
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
   <link rel="stylesheet" href="{% static 'vendor/tabler/css/tabler.min.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/tabler-icons/tabler-icons.min.css' %}">
   <link rel="stylesheet" href="{% static 'css/geszoo.css' %}">
 </head>
-<body class="d-flex flex-column">
+<body class="d-flex flex-column gz-acceso">
 <div class="page page-center">
   <div class="container container-tight py-4">
-    <div class="text-center mb-4"><span class="navbar-brand fs-2"><i class="ti ti-paw me-2"></i>GesZoo</span></div>
+    <div class="text-center mb-4">
+      <span class="gz-marca d-inline-flex align-items-center"><span class="gz-kpi-icono gz-tono-verde me-2"><i class="ti ti-paw"></i></span>GesZoo</span>
+      <div class="text-secondary mt-1">{% translate "Gestión de animales, entrenos y cuidados" %}</div>
+    </div>
     <div class="card card-md"><div class="card-body">
       {% include "parciales/mensajes.html" %}
       {% block contenido %}{% endblock %}

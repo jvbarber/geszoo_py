@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e2f2c">
   <meta name="csrf-token" content="{{ csrf_token }}">
   <title>{% block titulo %}{{ APP_NOMBRE }}{% endblock %} · {{ APP_NOMBRE }}</title>
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
@@ -17,6 +18,7 @@
   {% if user.is_authenticated %}{% include "parciales/menu.html" %}{% endif %}
   <div class="page-wrapper">
     {% if user.is_authenticated %}{% include "parciales/cabecera.html" %}{% endif %}
+    {% block cabecera_pagina %}
     <div class="page-header d-print-none">
       <div class="container-xl">
         <div class="row g-2 align-items-center">
@@ -24,21 +26,20 @@
             {% block migas %}{% endblock %}
             <h2 class="page-title">{% block cabecera %}{% endblock %}</h2>
           </div>
-          <div class="col-auto ms-auto d-print-none">{% block acciones %}{% endblock %}</div>
+          <div class="col-12 col-md-auto ms-auto d-print-none"><div class="btn-list">{% block acciones %}{% endblock %}</div></div>
         </div>
       </div>
     </div>
+    {% endblock %}
     <div class="page-body">
       <div class="container-xl">
         {% include "parciales/mensajes.html" %}
         {% block contenido %}{% endblock %}
       </div>
     </div>
-    <footer class="footer footer-transparent d-print-none">
-      <div class="container-xl text-secondary small">{{ APP_NOMBRE }}</div>
-    </footer>
   </div>
 </div>
+{% if user.is_authenticated %}{% include "parciales/barra_inferior.html" %}{% endif %}
 <script src="{% static 'vendor/tabler/js/tabler.min.js' %}"></script>
 <script src="{% static 'vendor/tabulator/js/tabulator.min.js' %}"></script>
 <script src="{% static 'js/app.js' %}"></script>

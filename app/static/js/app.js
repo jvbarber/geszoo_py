@@ -8,13 +8,18 @@
 (() => {
   "use strict";
 
+  function idioma() {
+    const l = (document.documentElement.lang || "es").slice(0, 2);
+    return ["es", "ca", "en"].includes(l) ? l : "es";
+  }
+
   const opcionesComunes = {
     layout: "fitDataStretch",
     responsiveLayout: "collapse",
     pagination: true,
     paginationSize: 25,
     paginationSizeSelector: [10, 25, 50, 100],
-    placeholder: "Sin resultados",
+    placeholder: { es: "Sin resultados", ca: "Sense resultats", en: "No results" }[idioma()] || "Sin resultados",
     langs: {
       es: {
         pagination: {
@@ -24,8 +29,24 @@
         },
         headerFilters: { default: "filtrar..." },
       },
+      ca: {
+        pagination: {
+          first: "«", first_title: "Primera", last: "»", last_title: "Última",
+          prev: "‹", prev_title: "Anterior", next: "›", next_title: "Següent",
+          page_size: "Files", counter: { showing: "Mostrant", of: "de", rows: "files", pages: "pàgines" },
+        },
+        headerFilters: { default: "filtra..." },
+      },
+      en: {
+        pagination: {
+          first: "«", first_title: "First", last: "»", last_title: "Last",
+          prev: "‹", prev_title: "Previous", next: "›", next_title: "Next",
+          page_size: "Rows", counter: { showing: "Showing", of: "of", rows: "rows", pages: "pages" },
+        },
+        headerFilters: { default: "filter..." },
+      },
     },
-    locale: "es",
+    locale: idioma(),
   };
 
   const tablaHtml = (tabla) => {
@@ -63,8 +84,17 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     // Selectores que envían su formulario al cambiar (sin JS en línea: lo prohíbe la CSP).
-    document.querySelectorAll("select[data-autoenvio]").forEach((s) =>
+    document.querySelectorAll("[data-autoenvio]").forEach((s) =>
       s.addEventListener("change", () => s.form?.submit()));
+    // Formularios destructivos: piden confirmación antes de enviarse.
+    document.querySelectorAll("form[data-confirmar]").forEach((f) => f.addEventListener("submit", (e) => {
+      if (!window.confirm(f.dataset.confirmar)) e.preventDefault();
+    }));
+    // Tarjetas enteras clicables (data-href) sin JS en línea.
+    document.querySelectorAll("[data-href]").forEach((el) => el.addEventListener("click", (e) => {
+      if (e.target.closest("a, button, input, select, label")) return;
+      location.href = el.dataset.href;
+    }));
     document.querySelectorAll("a[data-volver]").forEach((a) => a.addEventListener("click", (e) => {
       if (history.length > 1) { e.preventDefault(); history.back(); }
     }));

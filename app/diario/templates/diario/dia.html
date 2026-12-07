@@ -1,0 +1,75 @@
+{% extends "base.html" %}{% load i18n geszoo %}
+{% block titulo %}{% translate "Diario de entrenos" %}{% endblock %}
+{% block migas %}<div class="page-pretitle">{{ equipo.departamento|default:"" }}</div>{% endblock %}
+{% block cabecera %}{% translate "Diario de entrenos" %}{% endblock %}
+{% block acciones %}
+  <a href="{% url 'diario:historial' %}" class="btn"><i class="ti ti-history me-1"></i>{% translate "Historial" %}</a>
+{% endblock %}
+{% block contenido %}
+<div class="card mb-3">
+  <div class="card-body">
+    <form method="get" class="row g-2 align-items-center">
+      <div class="col-12 col-md-auto">
+        <div class="btn-group w-100" role="group" aria-label="{% translate 'Día' %}">
+          <a class="btn btn-icon" href="?equipo={{ equipo.pk }}&fecha={{ anterior|date:'Y-m-d' }}" aria-label="{% translate 'Día anterior' %}"><i class="ti ti-chevron-left"></i></a>
+          <input type="date" name="fecha" value="{{ fecha|date:'Y-m-d' }}" class="form-control rounded-0 text-center fw-bold" data-autoenvio aria-label="{% translate 'Fecha' %}">
+          <a class="btn btn-icon" href="?equipo={{ equipo.pk }}&fecha={{ siguiente|date:'Y-m-d' }}" aria-label="{% translate 'Día siguiente' %}"><i class="ti ti-chevron-right"></i></a>
+        </div>
+      </div>
+      {% if fecha != hoy %}<div class="col-auto"><a class="btn btn-ghost-primary" href="?equipo={{ equipo.pk }}">{% translate "Hoy" %}</a></div>{% endif %}
+      <div class="col-12 col-md">
+        <select name="equipo" class="form-select" data-autoenvio aria-label="{% translate 'Equipo' %}">
+          {% for e in equipos %}<option value="{{ e.pk }}"{% if e.pk == equipo.pk %} selected{% endif %}>{{ e.nombre }} · {{ e.departamento }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="d-flex justify-content-between small fw-bold mb-1">
+          <span>{{ fecha|date:"l j F" }}</span><span class="text-secondary">{% blocktranslate %}{{ hechos }} de {{ total }} con sesión{% endblocktranslate %}</span>
+        </div>
+        <progress class="gz-progreso" max="100" value="{{ pct }}">{{ pct }} %</progress>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if not equipo %}
+  <div class="empty"><div class="empty-icon"><i class="ti ti-users-group"></i></div><p class="empty-title">{% translate "No tienes equipos asignados" %}</p></div>
+{% elif not tarjetas %}
+  <div class="empty"><div class="empty-icon"><i class="ti ti-paw"></i></div><p class="empty-title">{% translate "Este equipo no tiene individuos activos" %}</p></div>
+{% else %}
+<div class="row row-cards">
+  {% for t in tarjetas %}{% with ind=t.individuo %}
+  <div class="col-12 col-sm-6 col-xl-4">
+    <div class="card gz-dia-animal{% if t.sesiones %} hecho{% endif %} h-100">
+      <div class="card-body d-flex flex-column">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <a href="{% url 'individuos:ficha' ind.pk %}">{% avatar ind "md" %}</a>
+          <div class="flex-fill min-w-0">
+            <a href="{% url 'individuos:ficha' ind.pk %}" class="fw-bold text-reset d-block text-truncate">{{ ind.nombre }}</a>
+            <div class="text-secondary small text-truncate">{{ ind.especie }}</div>
+          </div>
+          {% if t.sesiones %}<span class="gz-chip ok"><i class="ti ti-check"></i>{{ t.sesiones|length }} · {{ t.minutos|minutos }}</span>
+          {% else %}<span class="gz-chip">{% translate "Sin sesión" %}</span>{% endif %}
+        </div>
+        <div class="gz-sesiones mb-3">
+          {% for s in t.sesiones %}
+          <a class="gz-sesion-chip" href="{% url 'diario:sesion' s.pk %}">
+            <span class="gz-num">#{{ s.numero }}</span>
+            <span class="gz-hora">{{ s.hora_inicio|time:"H:i" }}</span>
+            <span class="text-secondary small">{{ s.duracion_min|minutos }}</span>
+            <span class="d-flex gap-1 ms-auto">{% for p in s.participantes.all %}{% avatar_persona p.personal.nombre_completo "xs" %}{% endfor %}</span>
+            {% if s.n_valores %}<span class="badge bg-teal-lt" title="{% translate 'Comportamientos valorados' %}"><i class="ti ti-target-arrow"></i> {{ s.n_valores }}</span>{% endif %}
+          </a>
+          {% endfor %}
+        </div>
+        {% if puede_crear %}
+        <a class="btn {% if t.sesiones %}btn-outline-primary{% else %}btn-primary{% endif %} w-100 mt-auto"
+           href="{% url 'diario:nueva' ind.pk %}?fecha={{ fecha|date:'Y-m-d' }}"><i class="ti ti-plus me-1"></i>{% translate "Registrar sesión" %}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endwith %}{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

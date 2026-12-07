@@ -163,3 +163,38 @@ def validar_misma_empresa(empresa_id, *nodos):
     for nodo in nodos:
         if nodo is not None and getattr(nodo, "empresa_id", getattr(nodo, "pk", None)) != empresa_id:
             raise ValidationError(_("Todos los elementos deben pertenecer a la misma empresa."))
+
+
+class Personal(ModeloVersionado):
+    """Persona que trabaja con los animales (cuidador, entrenador, veterinario, becario...).
+    Puede tener usuario de la aplicación o no. Pertenece a uno o varios equipos: de ahí
+    salen los entrenadores que se pueden anotar en el diario de cada individuo."""
+
+    empresa = models.ForeignKey(Empresa, on_delete=models.PROTECT, related_name="personal", verbose_name=_("empresa"))
+    nombre = models.CharField(_("nombre"), max_length=100)
+    apellidos = models.CharField(_("apellidos"), max_length=150, blank=True)
+    puesto = models.CharField(_("puesto"), max_length=100, blank=True)
+    email = models.EmailField(_("correo"), blank=True)
+    telefono = models.CharField(_("teléfono"), max_length=30, blank=True)
+    usuario = models.OneToOneField("cuentas.Usuario", on_delete=models.SET_NULL, null=True, blank=True,
+                                   related_name="personal", verbose_name=_("usuario de la aplicación"))
+    equipos = models.ManyToManyField(Equipo, related_name="personal", verbose_name=_("equipos"))
+    activo = models.BooleanField(_("activo"), default=True)
+    notas = models.TextField(_("notas"), blank=True)
+
+    class Meta:
+        verbose_name = _("persona")
+        verbose_name_plural = _("personal")
+        ordering = ["nombre", "apellidos"]
+
+    def __str__(self):
+        return self.nombre_completo
+
+    @property
+    def nombre_completo(self):
+        return f"{self.nombre} {self.apellidos}".strip()
+
+    @property
+    def iniciales(self):
+        partes = [p for p in (self.nombre + " " + self.apellidos).split() if p]
+        return "".join(p[0] for p in partes[:2]).upper()

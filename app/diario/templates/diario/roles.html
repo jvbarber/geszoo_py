@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Roles de entrenador" %}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'diario:configuracion' %}"><i class="ti ti-arrow-left"></i> {% translate "Configurar el diario" %}</a></div>{% endblock %}
+{% block cabecera %}{% translate "Roles de entrenador" %}{% endblock %}
+{% block contenido %}
+<div class="row g-3">
+  <div class="col-12 col-lg-7">
+    <div class="card">
+      <div class="list-group list-group-flush">
+        {% for r in roles %}
+        <div class="list-group-item d-flex align-items-center gap-2">
+          <i class="ti ti-id-badge-2 text-primary"></i><strong>{{ r.nombre }}</strong>
+          {% if r.por_defecto %}<span class="gz-chip ok">{% translate "Por defecto" %}</span>{% endif %}
+          {% if not r.activo %}<span class="gz-chip">{% translate "Inactivo" %}</span>{% endif %}
+          {% if not r.empresa_id %}<span class="gz-chip ms-auto">{% translate "Común" %}</span>{% endif %}
+        </div>
+        {% empty %}<div class="list-group-item text-secondary">{% translate "Aún no hay roles. Son opcionales: sirven para indicar qué hizo cada entrenador (guía, apoyo, observador…)." %}</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% if "diario_config.editar" in permisos %}
+  <div class="col-12 col-lg-5">
+    <div class="card"><form method="post" novalidate>{% csrf_token %}
+      <div class="card-header"><h3 class="card-title">{% translate "Nuevo rol" %}</h3></div>
+      <div class="card-body">{% for campo in form.visible_fields %}{% include "parciales/campo.html" with campo=campo %}{% endfor %}</div>
+      <div class="card-footer text-end"><button class="btn btn-primary" type="submit">{% translate "Añadir" %}</button></div>
+    </form></div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
