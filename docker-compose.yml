@@ -159,7 +159,9 @@ services:
       certs:
         condition: service_completed_successfully
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB} -h localhost"]
+      # Por el socket y como el usuario postgres (autenticación peer): por TCP el pg_hba
+      # rechaza al superusuario a propósito y llenaría el log de FATAL cada 5 s.
+      test: ["CMD-SHELL", "if command -v gosu >/dev/null; then C=gosu; else C=su-exec; fi; $$C postgres pg_isready -q -h /var/run/postgresql -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 5s
       timeout: 5s
       retries: 20

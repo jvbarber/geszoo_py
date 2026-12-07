@@ -37,7 +37,10 @@
 		-Server
 	}
 
-	respond /salud-front 200
+	# Healthcheck del propio Caddy: se responde aquí, sin llegar a Django.
+	handle /salud-front {
+		respond 200
+	}
 
 	handle_path /static/* {
 		root * /srv/static
@@ -50,6 +53,9 @@
 			max_size 25MB
 		}
 		reverse_proxy https://web:8000 {
+			# Con upstream HTTPS Caddy pondría Host=web:8000 y Django lo rechazaría
+			# (DisallowedHost): se reenvía el Host con el que llegó la petición.
+			header_up Host {host}
 			header_up X-Forwarded-Proto https
 			transport http {
 				dial_timeout 5s

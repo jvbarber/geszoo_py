@@ -1,0 +1,62 @@
+{% extends "base.html" %}{% load i18n geszoo %}
+{% block titulo %}{% translate "Individuos" %}{% endblock %}
+{% block migas %}<div class="page-pretitle">{% translate "Animales" %}</div>{% endblock %}
+{% block cabecera %}{% translate "Individuos" %} <span class="badge bg-teal-lt align-middle">{{ pagina.paginator.count }}</span>{% endblock %}
+{% block acciones %}
+  <a class="btn" href="?vista=tabla"><i class="ti ti-table me-1"></i>{% translate "Ver como tabla" %}</a>
+  {% if url_nuevo %}<a class="btn btn-primary" href="{{ url_nuevo }}"><i class="ti ti-plus me-1"></i>{% translate "Nuevo individuo" %}</a>{% endif %}
+{% endblock %}
+{% block contenido %}
+<form method="get" class="card card-body mb-3">
+  <div class="gz-filtros">
+    <div class="input-icon flex-fill">
+      <span class="input-icon-addon"><i class="ti ti-search"></i></span>
+      <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% translate 'Buscar por nombre, especie o identificación…' %}" aria-label="{% translate 'Buscar' %}">
+    </div>
+    <select name="grupo" class="form-select" data-autoenvio aria-label="{% translate 'Grupo' %}">
+      <option value="">{% translate "Todos los grupos" %}</option>
+      {% for c, n in grupos %}<option value="{{ c }}"{% if c == grupo %} selected{% endif %}>{{ n }}</option>{% endfor %}
+    </select>
+    <select name="equipo" class="form-select" data-autoenvio aria-label="{% translate 'Equipo' %}">
+      <option value="">{% translate "Todos los equipos" %}</option>
+      {% for e in equipos %}<option value="{{ e.pk }}"{% if e.pk|stringformat:"s" == equipo %} selected{% endif %}>{{ e.nombre }}</option>{% endfor %}
+    </select>
+    <select name="estado" class="form-select" data-autoenvio aria-label="{% translate 'Estado' %}">
+      <option value=""{% if not estado %} selected{% endif %}>{% translate "Cualquier estado" %}</option>
+      {% for c, n in estados %}<option value="{{ c }}"{% if c == estado %} selected{% endif %}>{{ n }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-primary" type="submit"><i class="ti ti-search me-1"></i>{% translate "Buscar" %}</button>
+  </div>
+</form>
+
+<div class="row row-cards">
+  {% for ind in pagina %}
+  <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+    <a class="card gz-animal" href="{% url 'individuos:ficha' ind.pk %}">
+      {% avatar ind "xl" %}
+      <div class="gz-nombre text-truncate w-100">{{ ind.nombre }}</div>
+      <div class="gz-especie text-truncate w-100">{{ ind.especie }}</div>
+      <div class="gz-chips">
+        <span class="gz-chip"><i class="ti ti-users-group"></i>{{ ind.equipo.nombre }}</span>
+        {% if ind.estado != "activo" %}<span class="gz-chip">{{ ind.get_estado_display }}</span>{% endif %}
+        {% if ind.con_pauta %}<span class="gz-chip aviso" title="{% translate 'Medicación activa' %}"><i class="ti ti-pill"></i></span>{% endif %}
+        {% if ind.con_lesion %}<span class="gz-chip alerta" title="{% translate 'Lesión en seguimiento' %}"><i class="ti ti-bandage"></i></span>{% endif %}
+      </div>
+    </a>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="empty"><div class="empty-icon"><i class="ti ti-paw"></i></div>
+    <p class="empty-title">{% translate "No hay individuos que coincidan" %}</p>
+    {% if q or grupo or equipo %}<div class="empty-action"><a class="btn" href="?">{% translate "Quitar filtros" %}</a></div>{% endif %}
+  </div></div>
+  {% endfor %}
+</div>
+
+{% if pagina.has_other_pages %}
+<div class="d-flex justify-content-center align-items-center gap-2 mt-4">
+  {% if pagina.has_previous %}<a class="btn" href="?{{ parametros }}&pagina={{ pagina.previous_page_number }}"><i class="ti ti-chevron-left"></i> {% translate "Anterior" %}</a>{% endif %}
+  <span class="text-secondary small">{% blocktranslate with n=pagina.number t=pagina.paginator.num_pages %}Página {{ n }} de {{ t }}{% endblocktranslate %}</span>
+  {% if pagina.has_next %}<a class="btn" href="?{{ parametros }}&pagina={{ pagina.next_page_number }}">{% translate "Siguiente" %} <i class="ti ti-chevron-right"></i></a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

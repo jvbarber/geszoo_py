@@ -6,11 +6,9 @@
   if (!caja || !window.Chart) return;
   const t = caja.dataset;
   const graficos = {};
-  const estilo = getComputedStyle(document.documentElement);
-  const color = (v, defecto) => estilo.getPropertyValue(v).trim() || defecto;
-  const azul = color("--tblr-primary", "#206bc4"), verde = color("--tblr-green", "#2fb344"),
-        rojo = color("--tblr-red", "#d63939"), naranja = color("--tblr-orange", "#f76707");
-  const paleta = ["#206bc4", "#2fb344", "#f76707", "#ae3ec9", "#17a2b8", "#f59f00", "#d63939", "#74b816", "#4263eb", "#868e96"];
+  // Colores fijos en hex: Chart.js no interpreta los oklch() de Tabler 1.7.
+  const azul = "#0d8078", verde = "#2f9e44", rojo = "#d63939", naranja = "#f76707";
+  const paleta = ["#0d8078", "#f59f00", "#1c7ed6", "#ae3ec9", "#f76707", "#2f9e44", "#d63939", "#1098ad", "#74b816", "#868e96"];
 
   const pintar = (id, config) => {
     const lienzo = document.getElementById(id);

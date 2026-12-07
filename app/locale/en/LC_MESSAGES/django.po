@@ -8,141 +8,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: actividades/forms.py:10
-msgid "Individuos"
-msgstr "Individuals"
-
-#: actividades/models.py:14
-msgid "Entrenamiento"
-msgstr "Training"
-
-#: actividades/models.py:15
-msgid "categoría"
-msgstr "category"
-
-#: actividades/models.py:18
-msgid "tipo de actividad"
-msgstr "activity type"
-
-#: actividades/models.py:19
-msgid "tipos de actividad"
-msgstr "activity types"
-
-#: actividades/models.py:26
-msgid "conducta"
-msgstr "behaviour"
-
-#: actividades/models.py:27
-msgid "conductas"
-msgstr "behaviours"
-
-#: actividades/models.py:33
-msgid "hora"
-msgstr "time"
-
-#: actividades/models.py:36
-msgid "responsable"
-msgstr "person in charge"
-
-#: actividades/models.py:42
-msgid "sesión"
-msgstr "session"
-
-#: actividades/models.py:43
-msgid "sesiones"
-msgstr "sessions"
-
-#: actividades/models.py:58
-msgid "valoración (1-5)"
-msgstr "rating (1-5)"
-
-#: actividades/models.py:66
-msgid "1 · No responde"
-msgstr "1 · No response"
-
-#: actividades/models.py:66
-msgid "2 · Inicio"
-msgstr "2 · Starting"
-
-#: actividades/models.py:66
-msgid "3 · En progreso"
-msgstr "3 · In progress"
-
-#: actividades/models.py:67
-msgid "4 · Casi consolidada"
-msgstr "4 · Almost consolidated"
-
-#: actividades/models.py:67
-msgid "5 · Consolidada"
-msgstr "5 · Consolidated"
-
-#: actividades/models.py:70
-msgid "nivel"
-msgstr "level"
-
-#: actividades/templates/actividades/sesion.html
-msgid "Duración"
-msgstr "Duration"
-
-#: actividades/templates/actividades/sesion.html
-msgid "Responsable"
-msgstr "Person in charge"
-
-#: actividades/templates/actividades/sesion.html
-msgid "Valoración"
-msgstr "Rating"
-
-#: actividades/templates/actividades/sesion.html
-msgid "Notas"
-msgstr "Notes"
-
-#: actividades/templates/actividades/sesion.html
-msgid "Guardar"
-msgstr "Save"
-
-#: actividades/templates/actividades/sesion.html
-msgid "Conductas"
-msgstr "Behaviours"
-
-#: actividades/templates/actividades/sesion.html
-msgid "Sin evaluar."
-msgstr "Not assessed."
-
-#: actividades/templates/actividades/sesion.html
-msgid "Evaluar"
-msgstr "Assess"
-
-#: actividades/views.py:32
+#: actividades/apps.py:7
 msgid "Actividades y entrenamientos"
 msgstr "Activities and training"
-
-#: actividades/views.py:36
-msgid "Fecha"
-msgstr "Date"
-
-#: actividades/views.py:38
-msgid "Hora"
-msgstr "Time"
-
-#: actividades/views.py:39
-msgid "Categoría"
-msgstr "Category"
-
-#: actividades/views.py:42
-msgid "Equipo"
-msgstr "Team"
-
-#: actividades/views.py:83
-msgid "Nueva actividad"
-msgstr "New activity"
-
-#: actividades/views.py:83
-msgid "Nuevo entrenamiento"
-msgstr "New training session"
 
 #: alimentacion/forms.py:17
 msgid "Toma"
 msgstr "Feeding"
+
+#: alimentacion/forms.py:18
+msgid "Hora"
+msgstr "Time"
 
 #: alimentacion/forms.py:20
 msgid "Cantidad"
@@ -251,6 +127,10 @@ msgstr "order"
 #: alimentacion/models.py:88
 msgid "toma"
 msgstr "feeding"
+
+#: alimentacion/models.py:89
+msgid "hora"
+msgstr "time"
 
 #: alimentacion/models.py:93
 msgid "tomas"
@@ -364,6 +244,10 @@ msgstr "Kcal"
 #: alimentacion/views.py:165
 msgid "Observaciones"
 msgstr "Remarks"
+
+#: alimentacion/views.py:179
+msgid "Hoja diaria"
+msgstr "Daily sheet"
 
 #: alimentacion/views.py:227
 msgid "Dieta guardada. La anterior queda en el historial."
@@ -511,6 +395,10 @@ msgstr "There are no stores within your scope."
 msgid "Movimientos de alimento"
 msgstr "Food movements"
 
+#: almacenes/views.py:42
+msgid "Fecha"
+msgstr "Date"
+
 #: almacenes/views.py:44
 msgid "Alimento"
 msgstr "Food item"
@@ -579,17 +467,9 @@ msgstr "modified by"
 msgid "versión"
 msgstr "version"
 
-#: core/tablas.py:66
-msgid "Sí"
-msgstr "Yes"
-
 #: core/tablas.py:85
 msgid "sí / no"
 msgstr "yes / no"
-
-#: core/vistas.py:17
-msgid "Guardado correctamente."
-msgstr "Saved successfully."
 
 #: cuentas/catalogo.py:12
 msgid "Consultar"
@@ -620,34 +500,38 @@ msgid "Control de peso"
 msgstr "Weight control"
 
 #: cuentas/catalogo.py:26
-msgid "Actividades y sesiones"
-msgstr "Activities and sessions"
+msgid "Diario de entrenos y actividades"
+msgstr "Training and activity log"
 
 #: cuentas/catalogo.py:27
-msgid "Entrenamientos"
-msgstr "Training"
+msgid "Configuración del diario (supervisores)"
+msgstr "Log settings (supervisors)"
 
-#: cuentas/catalogo.py:29
+#: cuentas/catalogo.py:28
+msgid "Personal de los equipos"
+msgstr "Team staff"
+
+#: cuentas/catalogo.py:30
 msgid "Instalaciones y ubicaciones"
 msgstr "Facilities and locations"
 
-#: cuentas/catalogo.py:30
+#: cuentas/catalogo.py:31
 msgid "Controles de instalaciones"
 msgstr "Facility checks"
 
-#: cuentas/catalogo.py:31
+#: cuentas/catalogo.py:32
 msgid "Almacenes y movimientos de alimento"
 msgstr "Stores and food movements"
 
-#: cuentas/catalogo.py:32
+#: cuentas/catalogo.py:33
 msgid "Catálogos (especies, alimentos, medicamentos...)"
 msgstr "Catalogues (species, food, medicines...)"
 
-#: cuentas/catalogo.py:33
+#: cuentas/catalogo.py:34
 msgid "Organigrama de la empresa"
 msgstr "Company structure"
 
-#: cuentas/catalogo.py:35
+#: cuentas/catalogo.py:36
 msgid "Roles y permisos"
 msgstr "Roles and permissions"
 
@@ -674,10 +558,6 @@ msgstr "Administrator"
 #: cuentas/gestion.py:116
 msgid "2FA"
 msgstr "2FA"
-
-#: cuentas/gestion.py:117
-msgid "Activo"
-msgstr "Active"
 
 #: cuentas/gestion.py:118
 msgid "Último acceso"
@@ -764,6 +644,10 @@ msgstr "permission overrides"
 msgid "Sede"
 msgstr "Site"
 
+#: cuentas/models.py:237
+msgid "nivel"
+msgstr "level"
+
 #: cuentas/models.py:249
 msgid "ámbito"
 msgstr "scope"
@@ -783,10 +667,6 @@ msgstr "The scope must be within the user's company."
 #: cuentas/models.py:48
 msgid "correo electrónico"
 msgstr "email"
-
-#: cuentas/models.py:50
-msgid "apellidos"
-msgstr "surname"
 
 #: cuentas/models.py:55
 msgid "administrador global"
@@ -855,6 +735,502 @@ msgstr "Too many attempts. Wait a few minutes and try again."
 #: cuentas/views.py:74
 msgid "Correo o contraseña incorrectos."
 msgstr "Wrong email or password."
+
+#: diario/forms.py:43
+msgid "Heredar"
+msgstr "Inherit"
+
+#: diario/forms.py:43
+msgid "Sí"
+msgstr "Yes"
+
+#: diario/forms.py:49
+msgid "Mínimo de entrenadores"
+msgstr "Minimum trainers"
+
+#: diario/forms.py:51
+msgid "Máximo de entrenadores"
+msgstr "Maximum trainers"
+
+#: diario/forms.py:53
+msgid "Duración por defecto (min)"
+msgstr "Default duration (min)"
+
+#: diario/forms.py:55
+msgid "Pedir tipo de sesión"
+msgstr "Ask for session type"
+
+#: diario/forms.py:56
+msgid "Pedir nº de interacciones"
+msgstr "Ask for number of interactions"
+
+#: diario/models.py:100
+msgid "duración por defecto (min)"
+msgstr "default duration (min)"
+
+#: diario/models.py:101
+msgid "pedir tipo de sesión"
+msgstr "ask for session type"
+
+#: diario/models.py:102
+msgid "pedir nº de interacciones"
+msgstr "ask for number of interactions"
+
+#: diario/models.py:105
+msgid "configuración del diario"
+msgstr "log settings"
+
+#: diario/models.py:106
+msgid "configuraciones del diario"
+msgstr "log settings"
+
+#: diario/models.py:125
+msgid "Como mínimo tiene que haber un entrenador."
+msgstr "There must be at least one trainer."
+
+#: diario/models.py:128
+msgid "El máximo no puede ser menor que el mínimo."
+msgstr "The maximum cannot be lower than the minimum."
+
+#: diario/models.py:151
+msgid "sesión nº"
+msgstr "session no."
+
+#: diario/models.py:152
+msgid "hora de inicio"
+msgstr "start time"
+
+#: diario/models.py:154
+msgid "tipo de sesión"
+msgstr "session type"
+
+#: diario/models.py:155
+msgid "nº de interacciones"
+msgstr "number of interactions"
+
+#: diario/models.py:156
+msgid "comentarios"
+msgstr "comments"
+
+#: diario/models.py:159
+msgid "sesión del diario"
+msgstr "log session"
+
+#: diario/models.py:160
+msgid "diario de entrenos y actividades"
+msgstr "training and activity log"
+
+#: diario/models.py:183
+msgid "La duración no puede pasar de un día."
+msgstr "The duration cannot exceed one day."
+
+#: diario/models.py:189
+msgid "entrenador"
+msgstr "trainer"
+
+#: diario/models.py:201
+msgid "valor"
+msgstr "value"
+
+#: diario/models.py:27
+msgid "Global"
+msgstr "Global"
+
+#: diario/models.py:29
+msgid "Social"
+msgstr "Social"
+
+#: diario/models.py:30
+msgid "Individual"
+msgstr "Individual"
+
+#: diario/models.py:46
+msgid "bloque"
+msgstr "block"
+
+#: diario/models.py:48
+msgid "valor mínimo"
+msgstr "minimum value"
+
+#: diario/models.py:49
+msgid "valor máximo"
+msgstr "maximum value"
+
+#: diario/models.py:50
+msgid "incremento"
+msgstr "step"
+
+#: diario/models.py:51
+msgid "Por ejemplo: veces, %, puntos."
+msgstr "For example: times, %, points."
+
+#: diario/models.py:55
+msgid "comportamiento"
+msgstr "behaviour"
+
+#: diario/models.py:56
+msgid "comportamientos"
+msgstr "behaviours"
+
+#: diario/models.py:63
+msgid "El incremento debe ser mayor que cero."
+msgstr "The step must be greater than zero."
+
+#: diario/models.py:77
+msgid "por defecto"
+msgstr "default"
+
+#: diario/models.py:81
+msgid "rol de entrenador"
+msgstr "trainer role"
+
+#: diario/models.py:82
+msgid "roles de entrenador"
+msgstr "trainer roles"
+
+#: diario/models.py:98
+msgid "mínimo de entrenadores"
+msgstr "minimum trainers"
+
+#: diario/models.py:99
+msgid "máximo de entrenadores"
+msgstr "maximum trainers"
+
+#: diario/servicios.py:50
+msgid "Número no válido."
+msgstr "Invalid number."
+
+#: diario/servicios.py:53
+#, python-format
+msgid "Debe estar entre %(min)s y %(max)s."
+msgstr "Must be between %(min)s and %(max)s."
+
+#: diario/servicios.py:68
+msgid "Hay un entrenador que no pertenece al equipo del individuo."
+msgstr "One trainer does not belong to the individual's team."
+
+#: diario/servicios.py:70
+msgid "El mismo entrenador está repetido."
+msgstr "The same trainer is repeated."
+
+#: diario/servicios.py:72
+msgid "Rol de entrenador no válido."
+msgstr "Invalid trainer role."
+
+#: diario/servicios.py:76
+#, python-format
+msgid "Indica al menos %(n)s entrenador(es)."
+msgstr "Enter at least %(n)s trainer(s)."
+
+#: diario/servicios.py:78
+#, python-format
+msgid "Como máximo puede haber %(n)s entrenador(es)."
+msgstr "There can be at most %(n)s trainer(s)."
+
+#: diario/templates/diario/configuracion.html
+msgid "Comportamientos"
+msgstr "Behaviours"
+
+#: diario/templates/diario/configuracion.html
+msgid ""
+"La configuración se <strong>hereda</strong>: departamento → equipo → "
+"individuo. Cada nivel solo cambia lo que necesita; lo demás lo toma del "
+"nivel superior. Los niveles con configuración propia aparecen marcados."
+msgstr ""
+"Settings are <strong>inherited</strong>: department → team → individual. "
+"Each level only changes what it needs; everything else comes from the level "
+"above. Levels with their own settings are marked."
+
+#: diario/templates/diario/configuracion.html
+msgid "Propia"
+msgstr "Own"
+
+#: diario/templates/diario/configuracion.html
+msgid "Configurar"
+msgstr "Configure"
+
+#: diario/templates/diario/configuracion.html
+msgid "Configurar equipo"
+msgstr "Configure team"
+
+#: diario/templates/diario/configuracion.html
+msgid "Sin equipos."
+msgstr "No teams."
+
+#: diario/templates/diario/configuracion.html
+msgid "No hay departamentos a tu alcance"
+msgstr "No departments within your scope"
+
+#: diario/templates/diario/configuracion_editar.html
+msgid ""
+"Deja un campo vacío o en «Heredar» para usar el valor del nivel superior."
+msgstr ""
+"Leave a field empty or on “Inherit” to use the value from the level above."
+
+#: diario/templates/diario/configuracion_editar.html
+msgid "Heredado:"
+msgstr "Inherited:"
+
+#: diario/templates/diario/configuracion_editar.html
+msgid "Resultado"
+msgstr "Result"
+
+#: diario/templates/diario/configuracion_editar.html
+#, python-format
+msgid "Entrenadores: de %(mn)s a %(mx)s"
+msgstr "Trainers: %(mn)s to %(mx)s"
+
+#: diario/templates/diario/configuracion_editar.html
+msgid "Duración por defecto"
+msgstr "Default duration"
+
+#: diario/templates/diario/configuracion_editar.html
+msgid "heredado: sí"
+msgstr "inherited: yes"
+
+#: diario/templates/diario/configuracion_editar.html
+msgid "heredado: no"
+msgstr "inherited: no"
+
+#: diario/templates/diario/configuracion_editar.html
+msgid "Incluir"
+msgstr "Include"
+
+#: diario/templates/diario/configuracion_editar.html
+msgid "Excluir"
+msgstr "Exclude"
+
+#: diario/templates/diario/configuracion_editar.html
+msgid "Sin comportamientos en este bloque."
+msgstr "No behaviours in this block."
+
+#: diario/templates/diario/configuracion_editar.html
+msgid "Crear uno"
+msgstr "Create one"
+
+#: diario/templates/diario/configuracion_editar.html
+msgid "Guardar configuración"
+msgstr "Save settings"
+
+#: diario/templates/diario/configuracion_editar.html
+msgid "%(n)s comportamiento"
+msgid_plural "%(n)s comportamientos"
+msgstr[0] "%(n)s behaviour"
+msgstr[1] "%(n)s behaviours"
+
+#: diario/templates/diario/dia.html
+msgid "Historial"
+msgstr "History"
+
+#: diario/templates/diario/dia.html
+msgid "Día"
+msgstr "Day"
+
+#: diario/templates/diario/dia.html
+#, python-format
+msgid "%(hechos)s de %(total)s con sesión"
+msgstr "%(hechos)s of %(total)s with a session"
+
+#: diario/templates/diario/dia.html
+msgid "No tienes equipos asignados"
+msgstr "You have no teams assigned"
+
+#: diario/templates/diario/dia.html
+msgid "Este equipo no tiene individuos activos"
+msgstr "This team has no active individuals"
+
+#: diario/templates/diario/dia.html
+msgid "Sin sesión"
+msgstr "No session"
+
+#: diario/templates/diario/dia.html
+msgid "Comportamientos valorados"
+msgstr "Behaviours scored"
+
+#: diario/templates/diario/dia.html
+msgid "Registrar sesión"
+msgstr "Log session"
+
+#: diario/templates/diario/roles.html
+msgid "Por defecto"
+msgstr "Default"
+
+#: diario/templates/diario/roles.html
+msgid "Inactivo"
+msgstr "Inactive"
+
+#: diario/templates/diario/roles.html
+msgid ""
+"Aún no hay roles. Son opcionales: sirven para indicar qué hizo cada "
+"entrenador (guía, apoyo, observador…)."
+msgstr ""
+"No roles yet. They are optional: they show what each trainer did (lead, "
+"support, observer…)."
+
+#: diario/templates/diario/roles.html
+msgid "Añadir"
+msgstr "Add"
+
+#: diario/templates/diario/sesion.html
+msgid "¿Borrar esta sesión? No se puede deshacer."
+msgstr "Delete this session? This cannot be undone."
+
+#: diario/templates/diario/sesion.html
+msgid "Duración"
+msgstr "Duration"
+
+#: diario/templates/diario/sesion.html
+msgid "Interacciones"
+msgstr "Interactions"
+
+#: diario/templates/diario/sesion.html
+msgid "Sin comentarios."
+msgstr "No comments."
+
+#: diario/templates/diario/sesion.html
+msgid "Sesiones de ese día"
+msgstr "Sessions that day"
+
+#: diario/templates/diario/sesion.html
+msgid "No se valoraron comportamientos"
+msgstr "No behaviours were scored"
+
+#: diario/templates/diario/sesion.html
+#, python-format
+msgid "Registrada por %(u)s el %(f)s"
+msgstr "Logged by %(u)s on %(f)s"
+
+#: diario/templates/diario/sesion_form.html
+msgid "Editar sesión"
+msgstr "Edit session"
+
+#: diario/templates/diario/sesion_form.html
+msgid "Nueva sesión"
+msgstr "New session"
+
+#: diario/templates/diario/sesion_form.html
+msgid "Cuándo"
+msgstr "When"
+
+#: diario/templates/diario/sesion_form.html
+#, python-format
+msgid "de %(mn)s a %(mx)s"
+msgstr "%(mn)s to %(mx)s"
+
+#: diario/templates/diario/sesion_form.html
+msgid ""
+"El equipo de este individuo no tiene personal dado de alta. Añádelo en "
+"«Personal» para poder registrar sesiones."
+msgstr ""
+"This individual's team has no staff registered. Add them under “Staff” to "
+"log sessions."
+
+#: diario/templates/diario/sesion_form.html
+msgid "Entrenador"
+msgstr "Trainer"
+
+#: diario/templates/diario/sesion_form.html
+msgid "— Elige —"
+msgstr "— Choose —"
+
+#: diario/templates/diario/sesion_form.html
+msgid "Añadir entrenador"
+msgstr "Add trainer"
+
+#: diario/templates/diario/sesion_form.html
+msgid "Comentarios"
+msgstr "Comments"
+
+#: diario/templates/diario/sesion_form.html
+msgid "Menos"
+msgstr "Less"
+
+#: diario/templates/diario/sesion_form.html
+msgid "Sin comportamientos configurados"
+msgstr "No behaviours configured"
+
+#: diario/templates/diario/sesion_form.html
+msgid ""
+"Puedes registrar la sesión igualmente. Un supervisor puede añadir "
+"comportamientos en «Configurar el diario»."
+msgstr ""
+"You can still log the session. A supervisor can add behaviours under "
+"“Configure the log”."
+
+#: diario/templates/diario/sesion_form.html
+msgid "Guardar y seguir con"
+msgstr "Save and continue with"
+
+#: diario/templates/diario/sesion_form.html
+msgid "%(n)s obligatorio"
+msgid_plural "%(n)s obligatorios"
+msgstr[0] "%(n)s required"
+msgstr[1] "%(n)s required"
+
+#: diario/views.py:144
+msgid "Era el último individuo del equipo."
+msgstr "That was the last individual in the team."
+
+#: diario/views.py:156
+#, python-format
+msgid "Sesión %(n)s de %(nombre)s guardada."
+msgstr "Session %(n)s for %(nombre)s saved."
+
+#: diario/views.py:226
+msgid "Sesión borrada."
+msgstr "Session deleted."
+
+#: diario/views.py:233
+msgid "Historial del diario"
+msgstr "Log history"
+
+#: diario/views.py:241
+msgid "Sesión"
+msgstr "Session"
+
+#: diario/views.py:244
+msgid "Entrenadores"
+msgstr "Trainers"
+
+#: diario/views.py:258
+msgid "Diario del día"
+msgstr "Today's log"
+
+#: diario/views.py:367
+msgid "Configuración guardada."
+msgstr "Settings saved."
+
+#: diario/views.py:385
+msgid "Comportamientos del diario"
+msgstr "Log behaviours"
+
+#: diario/views.py:390
+msgid "Comportamiento"
+msgstr "Behaviour"
+
+#: diario/views.py:392
+msgid "Bloque"
+msgstr "Block"
+
+#: diario/views.py:394
+msgid "Mín."
+msgstr "Min."
+
+#: diario/views.py:395
+msgid "Máx."
+msgstr "Max."
+
+#: diario/views.py:405
+msgid "Configuración"
+msgstr "Settings"
+
+#: diario/views.py:407
+msgid "Roles de entrenador"
+msgstr "Trainer roles"
+
+#: diario/views.py:415
+msgid "Nuevo comportamiento"
+msgstr "New behaviour"
 
 #: edicion/views.py:34
 msgid "Bloqueo liberado."
@@ -1322,24 +1698,32 @@ msgid "La instalación es de otra empresa."
 msgstr "The facility belongs to another company."
 
 #: individuos/templates/individuos/ficha.html
-msgid "Ficha"
-msgstr "Profile"
+msgid "Peso"
+msgstr "Weight"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Último peso"
+msgstr "Last weight"
 
 #: individuos/templates/individuos/ficha.html
 msgid "Dieta"
 msgstr "Diet"
 
 #: individuos/templates/individuos/ficha.html
-msgid "Peso"
-msgstr "Weight"
+msgid "día"
+msgstr "day"
 
 #: individuos/templates/individuos/ficha.html
-msgid "Actividades"
-msgstr "Activities"
+msgid "Sesiones (7 días)"
+msgstr "Sessions (7 days)"
 
 #: individuos/templates/individuos/ficha.html
-msgid "Historial"
-msgstr "History"
+msgid "Ficha"
+msgstr "Profile"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Sin foto"
+msgstr "No photo"
 
 #: individuos/templates/individuos/ficha.html
 msgid "aprox."
@@ -1352,10 +1736,6 @@ msgstr "Place of birth"
 #: individuos/templates/individuos/ficha.html
 msgid "Equipos con acceso"
 msgstr "Teams with access"
-
-#: individuos/templates/individuos/ficha.html
-msgid "Último peso"
-msgstr "Last weight"
 
 #: individuos/templates/individuos/ficha.html
 msgid "Identificaciones"
@@ -1376,10 +1756,6 @@ msgstr "Current diet"
 #: individuos/templates/individuos/ficha.html
 msgid "Total"
 msgstr "Total"
-
-#: individuos/templates/individuos/ficha.html
-msgid "día"
-msgstr "day"
 
 #: individuos/templates/individuos/ficha.html
 msgid "Composición de la dieta"
@@ -1466,28 +1842,32 @@ msgid "Título"
 msgstr "Title"
 
 #: individuos/templates/individuos/ficha.html
-msgid "Resultado"
-msgstr "Result"
-
-#: individuos/templates/individuos/ficha.html
 msgid "Historial de pautas"
 msgstr "Treatment history"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Evolución de los comportamientos"
+msgstr "Behaviour trends"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Sesiones por semana"
+msgstr "Sessions per week"
+
+#: individuos/templates/individuos/ficha.html
+msgid "Aún no hay comportamientos valorados en este periodo."
+msgstr "No behaviours scored in this period yet."
 
 #: individuos/templates/individuos/ficha.html
 msgid "Últimas sesiones"
 msgstr "Latest sessions"
 
 #: individuos/templates/individuos/ficha.html
-msgid "Conductas evaluadas"
-msgstr "Behaviours assessed"
+msgid "Ver todas"
+msgstr "See all"
 
 #: individuos/templates/individuos/ficha.html
-msgid "Sin sesiones."
-msgstr "No sessions."
-
-#: individuos/templates/individuos/ficha.html
-msgid "Ver todas las sesiones"
-msgstr "See all sessions"
+msgid "Sin sesiones registradas."
+msgstr "No sessions logged."
 
 #: individuos/templates/individuos/ficha.html
 msgid "Hacia"
@@ -1527,43 +1907,92 @@ msgid_plural "%(n)s años"
 msgstr[0] "%(n)s year"
 msgstr[1] "%(n)s years"
 
-#: individuos/views.py:131
+#: individuos/templates/individuos/lista.html
+msgid "Ver como tabla"
+msgstr "View as table"
+
+#: individuos/templates/individuos/lista.html
+msgid "Buscar por nombre, especie o identificación…"
+msgstr "Search by name, species or ID…"
+
+#: individuos/templates/individuos/lista.html
+msgid "Buscar"
+msgstr "Search"
+
+#: individuos/templates/individuos/lista.html
+msgid "Todos los grupos"
+msgstr "All groups"
+
+#: individuos/templates/individuos/lista.html
+msgid "Todos los equipos"
+msgstr "All teams"
+
+#: individuos/templates/individuos/lista.html
+msgid "Cualquier estado"
+msgstr "Any status"
+
+#: individuos/templates/individuos/lista.html
+msgid "Lesión en seguimiento"
+msgstr "Injury being monitored"
+
+#: individuos/templates/individuos/lista.html
+msgid "No hay individuos que coincidan"
+msgstr "No matching individuals"
+
+#: individuos/templates/individuos/lista.html
+msgid "Quitar filtros"
+msgstr "Clear filters"
+
+#: individuos/templates/individuos/lista.html
+msgid "Anterior"
+msgstr "Previous"
+
+#: individuos/templates/individuos/lista.html
+#, python-format
+msgid "Página %(n)s de %(t)s"
+msgstr "Page %(n)s of %(t)s"
+
+#: individuos/templates/individuos/lista.html
+msgid "Siguiente"
+msgstr "Next"
+
+#: individuos/views.py:101
+msgid "Nuevo individuo"
+msgstr "New individual"
+
+#: individuos/views.py:178
 msgid "El último peso está fuera del umbral establecido."
 msgstr "The last weight is outside the set threshold."
 
-#: individuos/views.py:133
+#: individuos/views.py:180
 #, python-format
 msgid "Tiene %(n)s lesión(es) en seguimiento."
 msgstr "Has %(n)s injury(ies) being followed up."
 
-#: individuos/views.py:159
+#: individuos/views.py:206
 msgid "Identificación añadida."
 msgstr "Identification added."
 
-#: individuos/views.py:161
+#: individuos/views.py:208
 #, python-format
 msgid "Revisa la identificación: %(e)s"
 msgstr "Check the identification: %(e)s"
 
-#: individuos/views.py:170
+#: individuos/views.py:217
 msgid "Identificación eliminada."
 msgstr "Identification removed."
 
-#: individuos/views.py:44
+#: individuos/views.py:45
 msgid "Sexo"
 msgstr "Sex"
 
-#: individuos/views.py:45
+#: individuos/views.py:46
 msgid "Nacimiento"
 msgstr "Birth"
 
-#: individuos/views.py:52
-msgid "Animales"
-msgstr "Animals"
-
-#: individuos/views.py:58
-msgid "Nuevo individuo"
-msgstr "New individual"
+#: individuos/views.py:54
+msgid "Ver como tarjetas"
+msgstr "View as cards"
 
 #: instalaciones/forms.py:14
 msgid "Pertenece a"
@@ -1835,6 +2264,14 @@ msgstr "Inside"
 msgid "Nueva instalación"
 msgstr "New facility"
 
+#: organizacion/forms.py:75
+msgid ""
+"Opcional: si tiene acceso a la aplicación, se propone como entrenador al "
+"crear sesiones."
+msgstr ""
+"Optional: if they use the app, they are suggested as trainer when creating "
+"sessions."
+
 #: organizacion/models.py:104
 msgid "departamento"
 msgstr "department"
@@ -1859,9 +2296,33 @@ msgstr "All items must belong to the same company."
 msgid "razón social"
 msgstr "legal name"
 
+#: organizacion/models.py:175
+msgid "apellidos"
+msgstr "surname"
+
+#: organizacion/models.py:176
+msgid "puesto"
+msgstr "position"
+
+#: organizacion/models.py:177
+msgid "correo"
+msgstr "email"
+
 #: organizacion/models.py:18
 msgid "NIF/CIF"
 msgstr "Tax ID"
+
+#: organizacion/models.py:180
+msgid "usuario de la aplicación"
+msgstr "app user"
+
+#: organizacion/models.py:186
+msgid "persona"
+msgstr "person"
+
+#: organizacion/models.py:187
+msgid "personal"
+msgstr "staff"
 
 #: organizacion/models.py:19
 msgid "correo de contacto"
@@ -1918,6 +2379,38 @@ msgstr "divisions"
 #: organizacion/views.py:116
 msgid "Empresa creada. Ahora puedes darle sedes y usuarios."
 msgstr "Company created. You can now add sites and users."
+
+#: organizacion/views.py:155
+msgid "Personal"
+msgstr "Staff"
+
+#: organizacion/views.py:159
+msgid "Nombre"
+msgstr "Name"
+
+#: organizacion/views.py:161
+msgid "Puesto"
+msgstr "Position"
+
+#: organizacion/views.py:162
+msgid "Equipos"
+msgstr "Teams"
+
+#: organizacion/views.py:164
+msgid "Usuario"
+msgstr "User"
+
+#: organizacion/views.py:165
+msgid "Activo"
+msgstr "Active"
+
+#: organizacion/views.py:197
+msgid "Guardado correctamente."
+msgstr "Saved successfully."
+
+#: organizacion/views.py:200
+msgid "Nueva persona"
+msgstr "New person"
 
 #: organizacion/views.py:24
 msgid "Elige primero una empresa."
@@ -1998,10 +2491,6 @@ msgstr "medicine or supplement"
 #: salud/models.py:148
 msgid "medicamentos y suplementos"
 msgstr "medicines and supplements"
-
-#: salud/models.py:157
-msgid "Medicación"
-msgstr "Medication"
 
 #: salud/models.py:157
 msgid "Suplementación"
@@ -2377,6 +2866,10 @@ msgstr "Treatment"
 msgid "Con la toma"
 msgstr "With the feeding"
 
+#: salud/views.py:216
+msgid "Inicio"
+msgstr "Home"
+
 #: salud/views.py:217
 msgid "Fin"
 msgstr "End"
@@ -2388,6 +2881,10 @@ msgstr "Species"
 #: salud/views.py:237
 msgid "Peso (kg)"
 msgstr "Weight (kg)"
+
+#: salud/views.py:238
+msgid "Notas"
+msgstr "Notes"
 
 #: salud/views.py:248
 msgid "No se puede borrar: ya tiene administraciones registradas. Cancélala."
@@ -2433,22 +2930,46 @@ msgstr "New supplementation"
 msgid "Acceso"
 msgstr "Sign in"
 
+#: templates/acceso.html
+msgid "Gestión de animales, entrenos y cuidados"
+msgstr "Animal, training and care management"
+
 #: templates/core/inicio.html
 #, python-format
 msgid "Hola, %(nombre)s"
 msgstr "Hello, %(nombre)s"
 
 #: templates/core/inicio.html
-msgid "Elige la empresa en la que vas a trabajar"
-msgstr "Choose the company you will work in"
+msgid "Elige la empresa en la que vas a trabajar."
+msgstr "Choose the company you will work in."
+
+#: templates/core/inicio.html
+msgid "Esto es lo que hay para hoy."
+msgstr "Here is what's on today."
+
+#: templates/core/inicio.html
+msgid "Registrar entreno"
+msgstr "Log training"
+
+#: templates/core/inicio.html
+msgid "Medicación"
+msgstr "Medication"
+
+#: templates/core/inicio.html
+msgid "Anotar peso"
+msgstr "Record weight"
+
+#: templates/core/inicio.html
+msgid "Pesajes"
+msgstr "Weighings"
 
 #: templates/core/inicio.html
 msgid "Individuos activos"
 msgstr "Active individuals"
 
 #: templates/core/inicio.html
-msgid "Hoja diaria de hoy"
-msgstr "Today's daily sheet"
+msgid "Entrenos de hoy por equipo"
+msgstr "Today's training by team"
 
 #: templates/core/inicio.html
 msgid "Pautas activas"
@@ -2489,10 +3010,16 @@ msgstr[0] "%(n)s user"
 msgstr[1] "%(n)s users"
 
 #: templates/core/inicio.html
-msgid "%(n)s administración pendiente hoy"
-msgid_plural "%(n)s administraciones pendientes hoy"
-msgstr[0] "%(n)s dose pending today"
-msgstr[1] "%(n)s doses pending today"
+msgid "%(n)s sesión hoy"
+msgid_plural "%(n)s sesiones hoy"
+msgstr[0] "%(n)s session today"
+msgstr[1] "%(n)s sessions today"
+
+#: templates/core/inicio.html
+msgid "%(n)s pendiente hoy"
+msgid_plural "%(n)s pendientes hoy"
+msgstr[0] "%(n)s due today"
+msgstr[1] "%(n)s due today"
 
 #: templates/cuentas/correo_restablecer.html
 #, python-format
@@ -2730,10 +3257,6 @@ msgid "Id"
 msgstr "Id"
 
 #: templates/edicion/activos.html
-msgid "Usuario"
-msgstr "User"
-
-#: templates/edicion/activos.html
 msgid "Caduca en (s)"
 msgstr "Expires in (s)"
 
@@ -2769,6 +3292,10 @@ msgstr "Editing"
 msgid "Cancelar"
 msgstr "Cancel"
 
+#: templates/edicion/formulario.html
+msgid "Guardar"
+msgstr "Save"
+
 #: templates/errores/404.html
 msgid "No tienes permiso para ver esta página"
 msgstr "You do not have permission to see this page"
@@ -2798,6 +3325,10 @@ msgid "Departamento"
 msgstr "Department"
 
 #: templates/organizacion/arbol.html
+msgid "Equipo"
+msgstr "Team"
+
+#: templates/organizacion/arbol.html
 msgid "Sin equipos"
 msgstr "No teams"
 
@@ -2812,10 +3343,6 @@ msgstr "There are no sites yet"
 #: templates/organizacion/empresas.html
 msgid "Nueva empresa"
 msgstr "New company"
-
-#: templates/organizacion/empresas.html
-msgid "Nombre"
-msgstr "Name"
 
 #: templates/organizacion/empresas.html
 msgid "NIF"
@@ -2846,13 +3373,29 @@ msgstr "New %(nivel)s"
 msgid "Crear"
 msgstr "Create"
 
-#: templates/parciales/cabecera.html
-msgid "Mi cuenta"
-msgstr "My account"
+#: templates/parciales/barra_inferior.html
+msgid "Accesos rápidos"
+msgstr "Quick access"
+
+#: templates/parciales/barra_inferior.html
+msgid "Diario"
+msgstr "Log"
+
+#: templates/parciales/barra_inferior.html
+msgid "Comida"
+msgstr "Food"
+
+#: templates/parciales/barra_inferior.html
+msgid "Más"
+msgstr "More"
 
 #: templates/parciales/cabecera.html
 msgid "Administración global"
 msgstr "Global administration"
+
+#: templates/parciales/cabecera.html
+msgid "Mi cuenta"
+msgstr "My account"
 
 #: templates/parciales/cabecera.html
 msgid "Segundo factor"
@@ -2871,16 +3414,36 @@ msgid "Menú"
 msgstr "Menu"
 
 #: templates/parciales/menu.html
-msgid "Inicio"
-msgstr "Home"
+msgid "Hoy"
+msgstr "Today"
 
 #: templates/parciales/menu.html
-msgid "Hoja diaria"
-msgstr "Daily sheet"
+msgid "Día a día"
+msgstr "Day to day"
 
 #: templates/parciales/menu.html
-msgid "Diario de alimentación"
-msgstr "Feeding diary"
+msgid "Diario de entrenos"
+msgstr "Training log"
+
+#: templates/parciales/menu.html
+msgid "Alimentación del día"
+msgstr "Today's feeding"
+
+#: templates/parciales/menu.html
+msgid "Enriquecimiento"
+msgstr "Enrichment"
+
+#: templates/parciales/menu.html
+msgid "Controles"
+msgstr "Checks"
+
+#: templates/parciales/menu.html
+msgid "Animales"
+msgstr "Animals"
+
+#: templates/parciales/menu.html
+msgid "Individuos"
+msgstr "Individuals"
 
 #: templates/parciales/menu.html
 msgid "Pesos"
@@ -2891,20 +3454,12 @@ msgid "Medicación activa"
 msgstr "Active medication"
 
 #: templates/parciales/menu.html
-msgid "Actividades y entrenos"
-msgstr "Activities and training"
-
-#: templates/parciales/menu.html
-msgid "Enriquecimiento"
-msgstr "Enrichment"
+msgid "Diario de alimentación"
+msgstr "Feeding diary"
 
 #: templates/parciales/menu.html
 msgid "Instalaciones"
 msgstr "Facilities"
-
-#: templates/parciales/menu.html
-msgid "Controles"
-msgstr "Checks"
 
 #: templates/parciales/menu.html
 msgid "Almacenes"
@@ -2917,6 +3472,10 @@ msgstr "Food"
 #: templates/parciales/menu.html
 msgid "Administración"
 msgstr "Administration"
+
+#: templates/parciales/menu.html
+msgid "Configurar el diario"
+msgstr "Configure the log"
 
 #: templates/parciales/menu.html
 msgid "Organigrama"

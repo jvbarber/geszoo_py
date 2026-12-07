@@ -79,6 +79,7 @@ INSTALLED_APPS = [
     "alimentacion",
     "salud",
     "actividades",
+    "diario",
     "enriquecimiento",
     "almacenes",
 ]
@@ -299,7 +300,10 @@ FOTO_MAX_BYTES = int(env("FOTO_MAX_MB", "8")) * 1024 * 1024
 # TLS termina en el edge y se re-cifra hasta Daphne; el Caddy de la app fija
 # X-Forwarded-Proto=https. Las cabeceras de seguridad y la CSP las pone Caddy.
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-USE_X_FORWARDED_HOST = False
+# El dominio público llega en X-Forwarded-Host (lo pone el edge y lo conserva el Caddy de
+# la app, que confía en las redes privadas). Daphne solo es accesible desde ese Caddy, así
+# que la cabecera es de fiar; ALLOWED_HOSTS sigue validando su valor.
+USE_X_FORWARDED_HOST = True
 SECURE_SSL_REDIRECT = False
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"

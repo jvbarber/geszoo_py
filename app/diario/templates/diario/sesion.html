@@ -1,0 +1,75 @@
+{% extends "base.html" %}{% load i18n static geszoo %}
+{% block titulo %}{{ s.individuo.nombre }} · {{ s.fecha|date:"SHORT_DATE_FORMAT" }}{% endblock %}
+{% block cabecera_pagina %}
+<div class="page-header d-print-none">
+  <div class="container-xl">
+    <div class="row g-3 align-items-center">
+      <div class="col d-flex align-items-center gap-3 min-w-0">
+        <a href="{% url 'individuos:ficha' s.individuo.pk %}">{% avatar s.individuo "lg" %}</a>
+        <div class="min-w-0">
+          <div class="page-pretitle"><a href="{% url 'diario:dia' %}?equipo={{ s.equipo_id }}&fecha={{ s.fecha|date:'Y-m-d' }}"><i class="ti ti-arrow-left"></i> {{ s.fecha|date:"l j F Y" }}</a></div>
+          <h2 class="page-title text-truncate">{{ s.individuo.nombre }} · {% translate "Sesión" %} {{ s.numero }}</h2>
+          <div class="text-secondary small">{{ s.individuo.especie }} · {{ s.equipo }}</div>
+        </div>
+      </div>
+      <div class="col-12 col-md-auto"><div class="btn-list">
+        {% if "diario.editar" in permisos %}<a class="btn btn-primary" href="{% url 'diario:editar' s.pk %}" data-requiere-libre><i class="ti ti-pencil me-1"></i>{% translate "Editar" %}</a>{% endif %}
+        {% if "diario.borrar" in permisos %}<form method="post" action="{% url 'diario:borrar' s.pk %}" data-confirmar="{% translate '¿Borrar esta sesión? No se puede deshacer.' %}">{% csrf_token %}
+          <button class="btn btn-outline-danger" data-requiere-libre><i class="ti ti-trash me-1"></i>{% translate "Borrar" %}</button></form>{% endif %}
+      </div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block contenido %}
+{% include "parciales/bloqueo_lector.html" with recurso="sesiondiario" pk=s.pk %}
+<div class="row g-3">
+  <div class="col-12 col-lg-5">
+    <div class="row g-2 mb-3">
+      <div class="col-6"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-verde"><i class="ti ti-clock"></i></span><div><div class="gz-kpi-valor">{{ s.hora_inicio|time:"H:i" }}</div><div class="gz-kpi-texto">{% translate "Inicio" %}</div></div></div></div>
+      <div class="col-6"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-azul"><i class="ti ti-hourglass"></i></span><div><div class="gz-kpi-valor">{{ s.duracion_min|minutos }}</div><div class="gz-kpi-texto">{% translate "Duración" %}</div></div></div></div>
+      {% if s.tipo_sesion %}<div class="col-6"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-morado"><i class="ti ti-category"></i></span><div><div class="fw-bold">{{ s.tipo_sesion }}</div><div class="gz-kpi-texto">{% translate "Tipo" %}</div></div></div></div>{% endif %}
+      {% if s.interacciones is not None %}<div class="col-6"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-ambar"><i class="ti ti-hand-click"></i></span><div><div class="gz-kpi-valor">{{ s.interacciones }}</div><div class="gz-kpi-texto">{% translate "Interacciones" %}</div></div></div></div>{% endif %}
+    </div>
+    <div class="card mb-3">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-users me-2 text-primary"></i>{% translate "Entrenadores" %}</h3></div>
+      <div class="list-group list-group-flush">
+        {% for p in participantes %}
+        <div class="list-group-item d-flex align-items-center gap-2">{% avatar_persona p.personal.nombre_completo %}<div><div class="fw-bold">{{ p.personal.nombre_completo }}</div>{% if p.rol %}<div class="small text-secondary">{{ p.rol }}</div>{% endif %}</div></div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-notes me-2 text-primary"></i>{% translate "Comentarios" %}</h3></div>
+      <div class="card-body gz-html">{% if s.comentario %}{{ s.comentario|safe }}{% else %}<span class="text-secondary">{% translate "Sin comentarios." %}</span>{% endif %}</div>
+    </div>
+    {% if otras|length > 1 %}
+    <div class="card mb-3">
+      <div class="card-header"><h3 class="card-title">{% translate "Sesiones de ese día" %}</h3></div>
+      <div class="card-body d-flex flex-column gap-2">
+        {% for o in otras %}<a class="gz-sesion-chip{% if o.pk == s.pk %} border-primary{% endif %}" href="{% url 'diario:sesion' o.pk %}"><span class="gz-num">#{{ o.numero }}</span><span class="gz-hora">{{ o.hora_inicio|time:"H:i" }}</span><span class="small text-secondary">{{ o.duracion_min|minutos }}</span></a>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  <div class="col-12 col-lg-7">
+    {% for info, valores in bloques %}
+    <div class="card gz-bloque bloque-{{ info.codigo }} mb-3">
+      <div class="card-header"><h3 class="card-title"><i class="ti {{ info.icono }} me-2"></i>{{ info.nombre }}</h3></div>
+      <div class="card-body py-1">
+        {% for v in valores %}
+        <div class="gz-comportamiento">
+          <div class="gz-c-nombre"><strong>{{ v.comportamiento.nombre }}</strong><small>{{ v.comportamiento.rango }}</small></div>
+          <div class="text-end"><span class="h2 m-0">{{ v.valor|floatformat:"-2" }}</span> <span class="text-secondary">{{ v.comportamiento.unidad }}</span></div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% empty %}
+    <div class="card"><div class="empty"><div class="empty-icon"><i class="ti ti-target-arrow"></i></div><p class="empty-title">{% translate "No se valoraron comportamientos" %}</p></div></div>
+    {% endfor %}
+    <div class="text-secondary small mt-2"><i class="ti ti-user-edit me-1"></i>{% blocktranslate with u=s.creado_por|default:"—" f=s.creado %}Registrada por {{ u }} el {{ f }}{% endblocktranslate %} · v{{ s.version }}</div>
+  </div>
+</div>
+{% endblock %}
+{% block js %}<script src="{% static 'js/bloqueo.js' %}"></script>{% endblock %}

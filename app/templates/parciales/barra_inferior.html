@@ -1,0 +1,8 @@
+{% load i18n %}
+<nav class="gz-barra-inferior d-print-none" aria-label="{% translate 'Accesos rápidos' %}">
+  <a href="{% url 'core:inicio' %}" class="{% if seccion == 'core' %}active{% endif %}"><i class="ti ti-home"></i>{% translate "Hoy" %}</a>
+  {% if "diario.ver" in permisos %}<a href="{% url 'diario:dia' %}" class="{% if seccion == 'diario' %}active{% endif %}"><i class="ti ti-target-arrow"></i>{% translate "Diario" %}</a>{% endif %}
+  {% if "alimentacion.ver" in permisos %}<a href="{% url 'alimentacion:hoja' %}" class="{% if seccion == 'alimentacion' %}active{% endif %}"><i class="ti ti-tools-kitchen-2"></i>{% translate "Comida" %}</a>{% endif %}
+  {% if "individuos.ver" in permisos %}<a href="{% url 'individuos:lista' %}" class="{% if seccion == 'individuos' %}active{% endif %}"><i class="ti ti-paw"></i>{% translate "Animales" %}</a>{% endif %}
+  <a href="#menu-lateral" data-bs-toggle="collapse" data-bs-target="#menu-lateral" aria-controls="menu-lateral"><i class="ti ti-menu-2"></i>{% translate "Más" %}</a>
+</nav>

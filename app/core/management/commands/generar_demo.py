@@ -2,8 +2,8 @@
 Genera datos FICTICIOS de demostración para los últimos N años (5 por defecto):
 2 empresas, 3 sedes, 10 equipos, ~70 individuos de especies reales con sus dietas
 (que cambian varias veces al año), diario de alimentación, pesos semanales, salud,
-lesiones, medicación y suplementación con su administración diaria, sesiones de
-actividades y entrenamientos, planes y calendario de enriquecimiento, controles diarios
+lesiones, medicación y suplementación con su administración diaria, personal por
+equipo y diario de entrenos (con su configuración por departamento/equipo/individuo), planes y calendario de enriquecimiento, controles diarios
 de instalaciones y movimientos de alimento entre almacenes.
 
 Todo es inventado (nombres, identificaciones, valores). Solo para desarrollo/pruebas:
@@ -22,16 +22,17 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
 
-from actividades.models import Conducta, EvaluacionConducta, Participacion, Sesion, TipoActividad
 from alimentacion.models import Alimento, Dieta, GrupoAlimento, LineaDieta, RegistroAlimentacion, TomaDieta
 from almacenes.models import MovimientoAlimento
 from cuentas.catalogo import sincronizar_permisos
 from cuentas.models import AmbitoUsuario, AsignacionRol, Permiso, Rol, Usuario
+from diario.models import (Comportamiento, ConfiguracionDiario, ParticipanteSesion, ReglaComportamiento,
+                           RolEntrenador, SesionDiario, ValorComportamiento)
 from enriquecimiento.generador import generar as generar_calendario
 from enriquecimiento.models import ActividadEnriquecimiento, PlanEnriquecimiento, SesionEnriquecimiento
 from individuos.models import Especie, Identificacion, Individuo, MovimientoIndividuo, TipoIdentificacion
 from instalaciones.models import Control, Instalacion, Parametro, ParametroInstalacion, ValorControl
-from organizacion.models import Departamento, Division, Empresa, Equipo, Sede
+from organizacion.models import Departamento, Division, Empresa, Equipo, Personal, Sede
 from salud.models import (AdministracionPauta, CambioPauta, FichaMedica, Lesion, Pauta, Peso, Producto,
                           RegistroSalud, SeguimientoLesion, UmbralPeso)
 
@@ -118,13 +119,58 @@ PRODUCTOS = [
     ("suplemento", "Calcio y vitamina D3", "carbonato cálcico, colecalciferol", "Polvo"),
     ("suplemento", "Omega 3", "EPA, DHA", "Cápsulas 1 g"),
 ]
-TIPOS_ACTIVIDAD = [("Presentación al público", "actividad"), ("Sesión educativa", "actividad"),
-                   ("Juego libre supervisado", "actividad"), ("Manejo veterinario", "actividad"),
-                   ("Entrenamiento médico", "entrenamiento"), ("Entrenamiento conductual", "entrenamiento"),
-                   ("Desensibilización", "entrenamiento")]
-CONDUCTAS = ["Target", "Estación", "Presentar aleta / pata", "Apertura de boca", "Pesaje voluntario",
-             "Muestra de sangre", "Ecografía", "Revisión ocular", "Entrada en caja de transporte",
-             "Toma de temperatura", "Recall (llamada)", "Desplazamiento lateral"]
+# Comportamientos del diario: bloque -> [(nombre, descripción, mín, máx, paso, unidad)]
+COMPORTAMIENTOS = {
+    "global": [("Atención", "Atención al entrenador durante la sesión", 1, 5, 1, "puntos"),
+               ("Motivación", "Ganas de participar", 1, 5, 1, "puntos"),
+               ("Estado general", "Impresión general del día", 1, 5, 1, "puntos")],
+    "control": [("Target", "Sigue y toca el target", 0, 5, 1, "puntos"),
+                ("Estación", "Se mantiene en su posición", 0, 5, 1, "puntos"),
+                ("Recall (llamada)", "Acude cuando se le llama", 0, 5, 1, "puntos"),
+                ("Desplazamiento lateral", "", 0, 5, 1, "puntos")],
+    "social": [("Interacción con congéneres", "", 1, 5, 1, "puntos"),
+               ("Tolerancia a la separación", "Trabaja separado del grupo", 1, 5, 1, "puntos"),
+               ("Agresiones observadas", "Número de episodios", 0, 20, 1, "veces")],
+    "individual": [("Presentar aleta / pata", "", 0, 5, 1, "puntos"),
+                   ("Apertura de boca", "", 0, 5, 1, "puntos"),
+                   ("Entrada en caja de transporte", "", 0, 5, 1, "puntos")],
+    "salud": [("Pesaje voluntario", "", 0, 5, 1, "puntos"), ("Muestra de sangre", "", 0, 5, 1, "puntos"),
+              ("Ecografía", "", 0, 5, 1, "puntos"), ("Revisión ocular", "", 0, 5, 1, "puntos"),
+              ("Toma de temperatura", "", 0, 5, 1, "puntos")],
+    "alimentacion": [("Ingesta", "Porcentaje de la ración ingerida en la sesión", 0, 100, 5, "%"),
+                     ("Velocidad de ingesta", "", 1, 5, 1, "puntos")],
+}
+# Qué comportamientos usa cada perfil de especie (los departamentos heredan el suyo).
+PERFILES_DIARIO = {
+    "marino": {"Atención", "Motivación", "Estado general", "Target", "Estación", "Recall (llamada)",
+               "Desplazamiento lateral", "Tolerancia a la separación", "Presentar aleta / pata", "Apertura de boca",
+               "Pesaje voluntario", "Muestra de sangre", "Ecografía", "Revisión ocular", "Ingesta",
+               "Velocidad de ingesta"},
+    "ave": {"Atención", "Estado general", "Target", "Estación", "Interacción con congéneres", "Agresiones observadas",
+            "Pesaje voluntario", "Revisión ocular", "Ingesta"},
+    "terrestre": {"Atención", "Motivación", "Target", "Recall (llamada)", "Interacción con congéneres",
+                  "Entrada en caja de transporte", "Pesaje voluntario", "Toma de temperatura", "Ingesta"},
+    "reptil": {"Estado general", "Target", "Pesaje voluntario", "Revisión ocular", "Ingesta"},
+}
+PERFIL_ESPECIE = {"delfin": "marino", "leon_marino": "marino", "foca": "marino", "nutria": "terrestre",
+                  "pinguino": "ave", "flamenco": "ave", "tortuga_boba": "reptil", "lemur": "terrestre",
+                  "suricata": "terrestre", "tortuga_mora": "reptil"}
+# sesiones por día laborable / fin de semana según perfil
+FRECUENCIA = {"marino": (2, 1), "ave": (0.5, 0), "terrestre": (1, 0.5), "reptil": (0.3, 0)}
+TIPOS_SESION = ["Entrenamiento médico", "Entrenamiento conductual", "Presentación", "Sesión educativa", "Juego"]
+NOMBRES_PERSONAL = ["Ana", "Pau", "Clara", "Joan", "Laura", "Sergio", "Marta", "Andreu", "Lucía", "Vicent", "Elena",
+                    "Raúl", "Carla", "Iván", "Neus", "David", "Sara", "Toni", "Irene", "Xavi", "Paula", "Héctor"]
+APELLIDOS = ["García", "Martí", "Ferrer", "López", "Soler", "Navarro", "Ribes", "Pérez", "Mas", "Llorens",
+             "Sánchez", "Climent", "Torres", "Gil", "Vidal", "Romero"]
+COMENTARIOS = [
+    "<p>Sesión tranquila, <strong>muy buena disposición</strong> desde el inicio.</p>",
+    "<p>Algo distraído al principio por la actividad del público; mejora en la segunda mitad.</p>",
+    "<p>Trabajamos la aproximación al material veterinario:</p><ul><li>sin rechazo</li><li>se mantiene en estación</li></ul>",
+    "<p>Rechaza parte del pescado de la sesión. <em>Vigilar ingesta en la siguiente toma.</em></p>",
+    "<p>Muy buen <strong>recall</strong>. Se refuerza la estación con descansos más largos.</p>",
+    "<p>Interacción con el grupo correcta, sin incidencias.</p>",
+    "", "", "",
+]
 ENRIQUECIMIENTO = {
     "motriz": ["Circuito de obstáculos", "Pelota flotante", "Persecución de señuelo", "Cuerdas y troncos"],
     "sensorial": ["Hielo aromatizado", "Hierbas aromáticas", "Sonidos naturales", "Texturas nuevas"],
@@ -225,9 +271,11 @@ class Command(BaseCommand):
                            ValorControl):
                 campo = "control__empresa__in" if modelo is ValorControl else "empresa__in"
                 modelo.objects.filter(**{campo: empresas}).delete()
-            for modelo in (PlanEnriquecimiento, ActividadEnriquecimiento, Sesion, Control, Pauta, Peso, UmbralPeso,
+            for modelo in (PlanEnriquecimiento, ActividadEnriquecimiento, SesionDiario, Control, Pauta, Peso, UmbralPeso,
                            Lesion, RegistroSalud, FichaMedica, Dieta):
                 modelo.objects.filter(empresa__in=empresas).delete()
+            ConfiguracionDiario.objects.filter(empresa__in=empresas).delete()
+            Personal.objects.filter(empresa__in=empresas).delete()
             Individuo.objects.filter(empresa__in=empresas).delete()
             Instalacion.objects.filter(empresa__in=empresas).delete()
             Usuario.objects.filter(empresa__in=empresas).delete()
@@ -261,10 +309,16 @@ class Command(BaseCommand):
             self.productos[nombre], _ = Producto.objects.get_or_create(
                 empresa=None, nombre=nombre, defaults={"tipo": tipo, "principio_activo": principio,
                                                        "presentacion": presentacion})
-        self.tipos_actividad = {n: TipoActividad.objects.get_or_create(empresa=None, nombre=n,
-                                                                       defaults={"categoria": c})[0]
-                                for n, c in TIPOS_ACTIVIDAD}
-        self.conductas = [Conducta.objects.get_or_create(empresa=None, nombre=n)[0] for n in CONDUCTAS]
+        self.comportamientos = {}
+        for bloque, lista in COMPORTAMIENTOS.items():
+            for orden, (nombre, desc, mn, mx, paso, unidad) in enumerate(lista):
+                self.comportamientos[nombre], _ = Comportamiento.objects.get_or_create(
+                    empresa=None, nombre=nombre, defaults={"bloque": bloque, "descripcion": desc, "minimo": D(mn),
+                                                           "maximo": D(mx), "paso": D(paso), "unidad": unidad,
+                                                           "orden": orden})
+        self.roles_entreno = [RolEntrenador.objects.get_or_create(empresa=None, nombre=n, defaults={
+            "por_defecto": i == 0, "orden": i})[0] for i, n in enumerate(("Entrenador/a principal", "Apoyo",
+                                                                           "Observador/a"))]
 
     def _roles(self):
         def permisos(*patrones):
@@ -277,14 +331,17 @@ class Command(BaseCommand):
             return Permiso.objects.filter(codigo__in=codigos)
 
         definicion = {
-            "Cuidador/a": ("*.ver", "alimentacion.*", "peso.crear", "peso.editar", "actividades.*",
-                           "entrenamientos.*", "enriquecimiento.crear", "enriquecimiento.editar",
+            "Cuidador/a": ("*.ver", "alimentacion.*", "peso.crear", "peso.editar", "diario.*",
+                           "enriquecimiento.crear", "enriquecimiento.editar",
                            "controles.crear", "controles.editar", "almacenes.crear", "medicacion.editar"),
             "Veterinario/a": ("*.ver", "fichas_medicas.*", "medicacion.*", "peso.*", "dietas.*",
                               "individuos.editar"),
             "Coordinador/a": ("individuos.*", "fichas_medicas.*", "medicacion.*", "dietas.*", "alimentacion.*",
-                              "peso.*", "actividades.*", "entrenamientos.*", "enriquecimiento.*", "ubicaciones.*",
-                              "controles.*", "almacenes.*", "catalogos.*", "organizacion.ver", "usuarios.ver"),
+                              "peso.*", "diario.*", "diario_config.*", "personal.*", "enriquecimiento.*",
+                              "ubicaciones.*", "controles.*", "almacenes.*", "catalogos.*", "organizacion.ver",
+                              "usuarios.ver"),
+            "Supervisor/a": ("*.ver", "alimentacion.*", "peso.*", "diario.*", "diario_config.*", "personal.ver",
+                             "personal.crear", "personal.editar", "enriquecimiento.*", "controles.*"),
             "Solo lectura": ("*.ver",),
         }
         self.roles = {}
@@ -329,6 +386,10 @@ class Command(BaseCommand):
                               "division", division)
                 for nombre_dep, equipos in departamentos.items():
                     dep = Departamento.objects.create(division=division, nombre=nombre_dep)
+                    perfil = PERFIL_ESPECIE[next(iter(equipos.values()))[0]]
+                    self._config_diario(dep, "departamento", perfil)
+                    self._usuario(empresa, dominio, f"supervision.{dep.pk}", "Supervisión", nombre_dep,
+                                  "Supervisor/a", "departamento", dep)
                     for nombre_eq, (especie, n, nombre_inst, subtipo, acuatica) in equipos.items():
                         equipo = Equipo.objects.create(departamento=dep, nombre=nombre_eq)
                         cuidador = self._usuario(empresa, dominio, f"cuidador.{equipo.pk}", "Cuidador/a",
@@ -336,7 +397,8 @@ class Command(BaseCommand):
                         instalacion = self._instalacion(equipo, nombre_inst, subtipo, acuatica, especie)
                         individuos = self._individuos(equipo, instalacion, especie, n, cuidador)
                         self._alimentacion(individuos, especie, consumo_sede)
-                        self._actividades(equipo, individuos, cuidador or coord)
+                        personal = self._personal(empresa, equipo, cuidador)
+                        self._diario(equipo, individuos, personal, PERFIL_ESPECIE[especie])
                         self._enriquecimiento(equipo, individuos)
             self._movimientos(empresa, almacenes, consumo_sede)
         self.log(f"  (contraseña de todos: {CLAVE_DEMO})")
@@ -670,44 +732,92 @@ class Command(BaseCommand):
                         consumo_sede[d][a.pk] += consumido / 1000
             RegistroAlimentacion.objects.bulk_create(registros, batch_size=LOTE)
 
-    # --- actividades y entrenamientos --------------------------------------------------------
-    def _actividades(self, equipo, individuos, responsable):
-        actividades = [t for t in self.tipos_actividad.values() if t.categoria == "actividad"]
-        entrenos = [t for t in self.tipos_actividad.values() if t.categoria == "entrenamiento"]
-        sesiones, asistentes = [], []
-        for d in self.dias():
-            activos = [i for i in individuos if self._activo(i, d)]
-            if not activos:
-                continue
-            planes = []
-            if d.weekday() < 5:
-                planes.append((self.rng.choice(entrenos), dt.time(11, 0)))
-            if d.weekday() in (1, 3, 5, 6):
-                planes.append((self.rng.choice(actividades), dt.time(15, 30)))
-            for tipo, hora in planes:
-                s = Sesion(tipo=tipo, fecha=d, hora=hora, duracion_min=self.rng.choice([15, 20, 30, 45]),
-                           responsable=responsable, descripcion="")
-                s.asignar_nodo(equipo)
-                sesiones.append(s)
-                asistentes.append(self.rng.sample(activos, k=min(len(activos), self.rng.randint(1, 4))))
-        Sesion.objects.bulk_create(sesiones, batch_size=LOTE)
-        participaciones = []
-        for s, grupo in zip(sesiones, asistentes):
-            for ind in grupo:
-                participaciones.append(Participacion(sesion=s, individuo=ind, valoracion=self.rng.choices(
-                    [2, 3, 4, 5], [5, 20, 45, 30])[0]))
-        Participacion.objects.bulk_create(participaciones, batch_size=LOTE)
-        # Evaluación de conductas: progresan con el tiempo
-        evaluaciones = []
-        objetivo = {ind.pk: self.rng.sample(self.conductas, 4) for ind in individuos}
-        for p, s in ((p, p.sesion) for p in participaciones):
-            if s.tipo.categoria != "entrenamiento":
-                continue
-            progreso = min(1.0, (s.fecha - self.inicio).days / ((self.hoy - self.inicio).days or 1))
-            for conducta in self.rng.sample(objetivo[p.individuo_id], k=self.rng.randint(1, 3)):
-                nivel = max(1, min(5, round(1.5 + 3.3 * progreso + self.rng.gauss(0, 0.8))))
-                evaluaciones.append(EvaluacionConducta(participacion=p, conducta=conducta, nivel=nivel))
-        EvaluacionConducta.objects.bulk_create(evaluaciones, batch_size=LOTE)
+    # --- personal y diario de entrenos ------------------------------------------------------
+    def _personal(self, empresa, equipo, cuidador):
+        """3-5 personas por equipo; la primera es la ficha del usuario cuidador del equipo."""
+        gente = []
+        nombres = self.rng.sample(NOMBRES_PERSONAL, k=5)
+        for i in range(self.rng.randint(3, 5)):
+            usuario = cuidador if i == 0 else None
+            p = Personal(empresa=empresa, nombre=nombres[i],
+                         apellidos=f"{self.rng.choice(APELLIDOS)} {self.rng.choice(APELLIDOS)}",
+                         puesto="Cuidador/a" if i else "Responsable de equipo", usuario=usuario,
+                         email=f"personal.{equipo.pk}.{i}@demo.invalid")
+            p.save()
+            p.equipos.add(equipo)
+            gente.append(p)
+        return gente
+
+    def _config_diario(self, nodo, nivel, perfil=None, **campos):
+        cfg = ConfiguracionDiario(nivel=nivel, **{nivel: nodo}, **campos)
+        cfg.antes_de_validar()
+        cfg.save()
+        if perfil:
+            ReglaComportamiento.objects.bulk_create(
+                ReglaComportamiento(configuracion=cfg, comportamiento=self.comportamientos[n], incluir=True)
+                for n in sorted(PERFILES_DIARIO[perfil]))
+        return cfg
+
+    def _diario(self, equipo, individuos, personal, perfil):
+        """Sesiones de los últimos años con la configuración que resulta de la herencia."""
+        from diario.configuracion import resolver
+
+        # Ajustes por equipo e individuo para que se vea la herencia.
+        if perfil == "marino":
+            self._config_diario(equipo, "equipo", entrenadores_min=2, entrenadores_max=3, duracion_defecto=20,
+                                pedir_tipo_sesion=True)
+        elif perfil == "ave":
+            self._config_diario(equipo, "equipo", entrenadores_max=2, duracion_defecto=10)
+        if individuos and perfil in ("marino", "terrestre"):
+            cfg = self._config_diario(individuos[0], "individuo", pedir_interacciones=True)
+            ReglaComportamiento.objects.create(configuracion=cfg, comportamiento=self.comportamientos["Ecografía"
+                                               if perfil == "marino" else "Toma de temperatura"], incluir=False)
+        laborable, finde = FRECUENCIA[perfil]
+        horas = [dt.time(9, 30), dt.time(11, 15), dt.time(13, 0), dt.time(16, 0), dt.time(17, 30)]
+        dias_total = (self.hoy - self.inicio).days or 1
+        sesiones, extra = [], []
+        for ind in individuos:
+            config = resolver(individuo=ind)
+            comps = list(config.comportamientos)
+            base = {c.pk: self.rng.uniform(0.25, 0.55) for c in comps}  # nivel inicial (fracción del rango)
+            for d in self.dias(max(ind.alta, self.inicio)):
+                if not self._activo(ind, d):
+                    continue
+                n = laborable if d.weekday() < 5 else finde
+                n = int(n) + (1 if self.rng.random() < n - int(n) else 0)
+                for numero, hora in enumerate(sorted(self.rng.sample(horas, k=min(n, len(horas)))), start=1):
+                    s = SesionDiario(individuo=ind, fecha=d, numero=numero, hora_inicio=hora,
+                                     duracion_min=self.rng.choice([config.duracion_defecto, 10, 15, 20, 30]),
+                                     tipo_sesion=self.rng.choice(TIPOS_SESION) if config.pedir_tipo_sesion else "",
+                                     interacciones=self.rng.randint(5, 40) if config.pedir_interacciones else None,
+                                     comentario=self.rng.choice(COMENTARIOS), creado_por=None)
+                    s.asignar_nodo(equipo)
+                    sesiones.append(s)
+                    k = self.rng.randint(config.entrenadores_min, min(config.entrenadores_max, len(personal)))
+                    elegidos = self.rng.sample(personal, k=max(1, k))
+                    progreso = (d - self.inicio).days / dias_total
+                    valores = []
+                    for c in self.rng.sample(comps, k=min(len(comps), self.rng.randint(3, 6))):
+                        mn, mx, paso = float(c.minimo or 0), float(c.maximo or 5), float(c.paso or 1)
+                        if c.unidad == "veces":
+                            v = max(0, round(self.rng.expovariate(1.5)))
+                        else:
+                            frac = min(1.0, base[c.pk] + (0.85 - base[c.pk]) * progreso + self.rng.gauss(0, 0.1))
+                            v = mn + max(0.0, frac) * (mx - mn)
+                            v = round(v / paso) * paso
+                        valores.append((c, D(str(min(mx, max(mn, v))))))
+                    extra.append((elegidos, valores))
+        SesionDiario.objects.bulk_create(sesiones, batch_size=LOTE)
+        participantes, valores = [], []
+        rol_principal, rol_apoyo = self.roles_entreno[0], self.roles_entreno[1]
+        for s, (elegidos, vals) in zip(sesiones, extra):
+            for i, p in enumerate(elegidos, start=1):
+                participantes.append(ParticipanteSesion(sesion=s, personal=p, orden=i,
+                                                        rol=rol_principal if i == 1 else rol_apoyo))
+            for c, v in vals:
+                valores.append(ValorComportamiento(sesion=s, comportamiento=c, valor=v))
+        ParticipanteSesion.objects.bulk_create(participantes, batch_size=LOTE)
+        ValorComportamiento.objects.bulk_create(valores, batch_size=LOTE)
 
     # --- enriquecimiento --------------------------------------------------------------------
     def _enriquecimiento(self, equipo, individuos):

@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% load i18n geszoo %}
+{% block titulo %}{% translate "Configurar el diario" %}{% endblock %}
+{% block cabecera %}{% translate "Configurar el diario" %}{% endblock %}
+{% block acciones %}
+  <a href="{% url 'diario:comportamientos' %}" class="btn"><i class="ti ti-target-arrow me-1"></i>{% translate "Comportamientos" %} <span class="badge bg-teal-lt ms-1">{{ n_comportamientos }}</span></a>
+  <a href="{% url 'diario:roles' %}" class="btn"><i class="ti ti-id-badge-2 me-1"></i>{% translate "Roles de entrenador" %}</a>
+{% endblock %}
+{% block contenido %}
+<div class="alert alert-info">
+  <div class="d-flex gap-2"><i class="ti ti-info-circle mt-1"></i>
+  <div>{% blocktranslate %}La configuración se <strong>hereda</strong>: departamento → equipo → individuo. Cada nivel solo cambia lo que necesita; lo demás lo toma del nivel superior. Los niveles con configuración propia aparecen marcados.{% endblocktranslate %}</div></div>
+</div>
+{% for d in arbol %}
+<div class="card mb-3">
+  <div class="card-header">
+    <div class="d-flex align-items-center gap-2 flex-fill min-w-0">
+      <span class="gz-kpi-icono gz-tono-verde"><i class="ti ti-building-community"></i></span>
+      <div class="min-w-0"><div class="text-secondary small">{% translate "Departamento" %}</div><h3 class="card-title text-truncate">{{ d.obj.nombre }}</h3></div>
+    </div>
+    <div class="card-actions d-flex align-items-center gap-2">
+      {% for nv, pk in configurados %}{% if nv == "departamento" and pk == d.obj.pk %}<span class="gz-chip ok"><i class="ti ti-adjustments"></i>{% translate "Propia" %}</span>{% endif %}{% endfor %}
+      <a class="btn btn-sm btn-primary" href="{% url 'diario:configuracion_editar' 'departamento' d.obj.pk %}"><i class="ti ti-settings me-1"></i>{% translate "Configurar" %}</a>
+    </div>
+  </div>
+  <div class="list-group list-group-flush">
+    {% for e in d.equipos %}
+    <div class="list-group-item">
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <i class="ti ti-users-group text-primary"></i><strong>{{ e.obj.nombre }}</strong>
+        {% for nv, pk in configurados %}{% if nv == "equipo" and pk == e.obj.pk %}<span class="gz-chip ok"><i class="ti ti-adjustments"></i>{% translate "Propia" %}</span>{% endif %}{% endfor %}
+        <a class="btn btn-sm ms-auto" href="{% url 'diario:configuracion_editar' 'equipo' e.obj.pk %}">{% translate "Configurar equipo" %}</a>
+      </div>
+      {% if e.individuos %}
+      <div class="d-flex flex-wrap gap-2 mt-2 ms-lg-4">
+        {% for i in e.individuos %}
+        <a href="{% url 'diario:configuracion_editar' 'individuo' i.pk %}" class="gz-chip text-decoration-none{% for nv, pk in configurados %}{% if nv == 'individuo' and pk == i.pk %} ok{% endif %}{% endfor %}">
+          {% avatar i "xs" %} {{ i.nombre }}
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% empty %}<div class="list-group-item text-secondary">{% translate "Sin equipos." %}</div>
+    {% endfor %}
+  </div>
+</div>
+{% empty %}
+<div class="empty"><div class="empty-icon"><i class="ti ti-sitemap"></i></div><p class="empty-title">{% translate "No hay departamentos a tu alcance" %}</p></div>
+{% endfor %}
+{% endblock %}

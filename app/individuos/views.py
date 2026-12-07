@@ -5,7 +5,7 @@ import mimetypes
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
-from django.db.models import DecimalField, ExpressionWrapper, F, Sum
+from django.db.models import DecimalField, ExpressionWrapper, F, Q, Sum
 from django.http import FileResponse, Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -17,10 +17,11 @@ from django.views.decorators.http import require_POST
 from core.models import HistorialCambio
 from core.tablas import Columna, TablaRemota
 from core.vistas import CrearRegistro
+from cuentas import ambito
 from edicion.vistas import VistaEdicionBloqueada
 
 from .forms import IdentificacionForm, IndividuoForm, individuos_visibles
-from .models import Identificacion, Individuo, MovimientoIndividuo
+from .models import Especie, Identificacion, Individuo, MovimientoIndividuo
 
 
 def obtener(request, pk, accion="ver", modulo="individuos"):
@@ -49,7 +50,49 @@ class Lista(TablaRemota):
     ]
 
     def contexto(self, request):
-        return {"miga": _("Animales")}
+        return {"miga": _("Animales"), "acciones_extra": [
+            {"url": reverse("individuos:lista"), "texto": _("Ver como tarjetas"), "icono": "ti-layout-grid"}]}
+
+    def get(self, request, *args, **kwargs):
+        if request.GET.get("json") or request.GET.get("vista") == "tabla":
+            return super().get(request, *args, **kwargs)
+        return self.tarjetas(request)
+
+    def tarjetas(self, request):
+        """Vista por defecto: rejilla de tarjetas con foto, filtros sencillos y avisos."""
+        from django.core.paginator import Paginator
+        from django.db.models import Exists, OuterRef
+
+        from organizacion.models import Equipo
+        from salud.models import Lesion, Pauta
+
+        self.comprobar(request)
+        qs = self.base(request).select_related("especie", "equipo").distinct()
+        q = (request.GET.get("q") or "").strip()
+        grupo = request.GET.get("grupo") or ""
+        equipo = request.GET.get("equipo") or ""
+        estado = request.GET.get("estado", "activo")
+        if q:
+            qs = qs.filter(Q(nombre__icontains=q) | Q(especie__nombre__icontains=q) |
+                           Q(especie__nombre_cientifico__icontains=q) | Q(identificaciones__valor__icontains=q))
+        if grupo:
+            qs = qs.filter(especie__grupo=grupo)
+        if equipo.isdigit():
+            qs = qs.filter(Q(equipo_id=equipo) | Q(equipos_compartidos=equipo))
+        if estado:
+            qs = qs.filter(estado=estado)
+        qs = qs.annotate(
+            con_pauta=Exists(Pauta.objects.filter(individuo=OuterRef("pk"), estado="activa")),
+            con_lesion=Exists(Lesion.objects.filter(individuo=OuterRef("pk"), fecha_fin__isnull=True)),
+        ).order_by("nombre")
+        pagina = Paginator(qs, 48).get_page(request.GET.get("pagina"))
+        parametros = request.GET.copy()
+        parametros.pop("pagina", None)
+        return render(request, "individuos/lista.html", {
+            "pagina": pagina, "q": q, "grupo": grupo, "equipo": equipo, "estado": estado,
+            "grupos": Especie.GRUPOS, "estados": Individuo.ESTADOS,
+            "equipos": ambito.nodos_permitidos(request.user, Equipo, request.empresa),
+            "url_nuevo": self.resolver_nuevo(request), "parametros": parametros.urlencode()})
 
 
 class Nuevo(CrearRegistro):
@@ -119,9 +162,13 @@ def ficha(request, pk):
         ctx["pautas_activas"] = Pauta.objects.filter(individuo=ind, estado="activa").select_related("producto")
         ctx["pautas_historial"] = (Pauta.objects.filter(individuo=ind).exclude(estado="activa")
                                    .select_related("producto")[:30])
-    if u.puede("actividades", "ver") or u.puede("entrenamientos", "ver"):
-        ctx["participaciones"] = (ind.participaciones.select_related("sesion__tipo")
-                                  .prefetch_related("evaluaciones__conducta").order_by("-sesion__fecha")[:20])
+    if u.puede("diario", "ver"):
+        from diario.models import SesionDiario
+
+        ctx["sesiones_diario"] = (SesionDiario.objects.filter(individuo=ind)
+                                  .prefetch_related("participantes__personal", "valores__comportamiento")
+                                  .order_by("-fecha", "-hora_inicio")[:15])
+        ctx["sesiones_7d"] = SesionDiario.objects.filter(individuo=ind, fecha__gt=hoy - dt.timedelta(days=7)).count()
     ctx["movimientos"] = ind.movimientos.select_related("usuario")[:50]
     ctx["cambios"] = HistorialCambio.objects.filter(
         content_type__app_label="individuos", content_type__model="individuo", objeto_id=ind.pk
