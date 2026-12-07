@@ -279,12 +279,14 @@ class Command(BaseCommand):
         definicion = {
             "Cuidador/a": ("*.ver", "alimentacion.*", "peso.crear", "peso.editar", "actividades.*",
                            "entrenamientos.*", "enriquecimiento.crear", "enriquecimiento.editar",
-                           "controles.crear", "controles.editar", "almacenes.crear", "medicacion.editar"),
+                           "controles.crear", "controles.editar", "almacenes.crear", "medicacion.editar",
+                           "observaciones.crear", "observaciones.editar"),
             "Veterinario/a": ("*.ver", "fichas_medicas.*", "medicacion.*", "peso.*", "dietas.*",
-                              "individuos.editar"),
+                              "individuos.editar", "observaciones.*"),
             "Coordinador/a": ("individuos.*", "fichas_medicas.*", "medicacion.*", "dietas.*", "alimentacion.*",
                               "peso.*", "actividades.*", "entrenamientos.*", "enriquecimiento.*", "ubicaciones.*",
-                              "controles.*", "almacenes.*", "catalogos.*", "organizacion.ver", "usuarios.ver"),
+                              "controles.*", "almacenes.*", "catalogos.*", "organizacion.ver", "usuarios.ver",
+                              "observaciones.*", "dispositivos.*"),
             "Solo lectura": ("*.ver",),
         }
         self.roles = {}

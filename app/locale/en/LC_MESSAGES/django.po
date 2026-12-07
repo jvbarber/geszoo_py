@@ -2937,3 +2937,1032 @@ msgstr "Companies"
 #: templates/parciales/menu.html
 msgid "Bloqueos activos"
 msgstr "Active locks"
+
+#. Lote 11: tabletas sin conexión (movil), observaciones y fotos
+#: movil
+msgid "Vincular esta tableta"
+msgstr "Link this tablet"
+
+#: movil
+msgid "Escribe el código de vinculación que aparece en la web, en Tabletas, al crear la tableta."
+msgstr "Type the link code shown on the website, under Tablets, when the tablet is created."
+
+#: movil
+msgid "Vincular"
+msgstr "Link"
+
+#: movil
+msgid "Tableta vinculada."
+msgstr "Tablet linked."
+
+#: movil
+#, python-format
+msgid "Hay %(n)s anotaciones sin enviar en esta tableta. Se enviarán al volver a vincularla."
+msgstr "There are %(n)s unsent entries on this tablet. They will be sent once it is linked again."
+
+#: movil
+msgid "Tableta revocada"
+msgstr "Tablet revoked"
+
+#: movil
+msgid "Esta tableta ya no está autorizada. Pide en la web un código nuevo para volver a vincularla."
+msgstr "This tablet is no longer authorised. Ask for a new code on the website to link it again."
+
+#: movil
+msgid "Descargar los datos del equipo"
+msgstr "Download the team's data"
+
+#: movil
+msgid "Hace falta conexión una vez para descargar los datos. Después se puede trabajar sin conexión."
+msgstr "A connection is needed once to download the data. After that you can work offline."
+
+#: movil
+msgid "Descargar datos"
+msgstr "Download data"
+
+#: movil
+msgid "¿Quién eres?"
+msgstr "Who are you?"
+
+#: movil
+msgid "Nadie del equipo tiene PIN todavía. Cada persona lo configura en la web, en «Mi PIN de tableta»."
+msgstr "Nobody in the team has a PIN yet. Each person sets it on the website, under “My tablet PIN”."
+
+#: movil
+msgid "Teclea tu PIN"
+msgstr "Enter your PIN"
+
+#: movil
+msgid "Cambiar de persona"
+msgstr "Switch person"
+
+#: movil
+msgid "PIN incorrecto."
+msgstr "Wrong PIN."
+
+#: movil
+#, python-format
+msgid "Demasiados intentos. Espera %(m)s minutos."
+msgstr "Too many attempts. Wait %(m)s minutes."
+
+#: movil
+msgid "Tu usuario ya no puede trabajar en esta tableta."
+msgstr "Your user can no longer work on this tablet."
+
+#: movil
+#, python-format
+msgid "Hola, %(n)s"
+msgstr "Hello, %(n)s"
+
+#: movil
+msgid "Sincronizar"
+msgstr "Sync"
+
+#: movil
+msgid "Sincronizando…"
+msgstr "Syncing…"
+
+#: movil
+msgid "Al día"
+msgstr "Up to date"
+
+#: movil
+#, python-format
+msgid "%(n)s sin enviar"
+msgstr "%(n)s unsent"
+
+#: movil
+#, python-format
+msgid "%(n)s por revisar"
+msgstr "%(n)s to review"
+
+#: movil
+msgid "Última sincronización:"
+msgstr "Last sync:"
+
+#: movil
+msgid "Sin conexión. Se enviará cuando vuelva la wifi."
+msgstr "Offline. It will be sent when the wifi is back."
+
+#: movil
+msgid "Sin conexión"
+msgstr "Offline"
+
+#: movil
+msgid "Todo al día."
+msgstr "All up to date."
+
+#: movil
+#, python-format
+msgid "Enviadas %(n)s anotaciones."
+msgstr "%(n)s entries sent."
+
+#: movil
+#, python-format
+msgid "%(n)s anotaciones necesitan revisión (Pendientes)."
+msgstr "%(n)s entries need review (Pending)."
+
+#: movil
+#, python-format
+msgid "%(a)s alimentos y %(m)s administraciones por anotar hoy"
+msgstr "%(a)s foods and %(m)s doses to record today"
+
+#: movil
+#, python-format
+msgid "%(n)s individuos"
+msgstr "%(n)s individuals"
+
+#: movil
+#, python-format
+msgid "%(n)s controles hoy"
+msgstr "%(n)s checks today"
+
+#: movil
+#, python-format
+msgid "%(n)s sesiones recientes"
+msgstr "%(n)s recent sessions"
+
+#: movil
+#, python-format
+msgid "%(n)s por hacer hoy"
+msgstr "%(n)s to do today"
+
+#: movil
+#, python-format
+msgid "%(n)s en seguimiento"
+msgstr "%(n)s being followed up"
+
+#: movil
+msgid "Pendientes"
+msgstr "Pending"
+
+#: movil
+#, python-format
+msgid "%(n)s en la cola"
+msgstr "%(n)s in the queue"
+
+#: movil
+msgid "Ajustes"
+msgstr "Settings"
+
+#: movil
+msgid "Buscar…"
+msgstr "Search…"
+
+#: movil
+msgid "Guardado. Se enviará al haber conexión."
+msgstr "Saved. It will be sent when there is a connection."
+
+#: movil
+msgid "Borrado."
+msgstr "Deleted."
+
+#: movil
+msgid "Anotado."
+msgstr "Recorded."
+
+#: movil
+msgid "¿Borrar este registro?"
+msgstr "Delete this record?"
+
+#: movil
+msgid "No se encuentra el registro."
+msgstr "Record not found."
+
+#: movil
+msgid "Sin registros."
+msgstr "No records."
+
+#: movil
+msgid "Con error"
+msgstr "Error"
+
+#: movil
+msgid "Conflicto"
+msgstr "Conflict"
+
+#: movil
+msgid "Sin enviar"
+msgstr "Unsent"
+
+#: movil
+msgid "Hoy"
+msgstr "Today"
+
+#: movil
+#, python-format
+msgid "Faltan: %(campos)s"
+msgstr "Missing: %(campos)s"
+
+#: movil
+msgid "No hay individuos en este equipo."
+msgstr "There are no individuals in this team."
+
+#: movil
+msgid "compartido"
+msgstr "shared"
+
+#: movil
+#, python-format
+msgid "%(n)s años"
+msgstr "%(n)s years"
+
+#: movil
+msgid "Observación"
+msgstr "Observation"
+
+#: movil
+msgid "Pesos recientes"
+msgstr "Recent weights"
+
+#: movil
+msgid "Observaciones recientes"
+msgstr "Recent observations"
+
+#: movil
+msgid "Sin lesiones."
+msgstr "No injuries."
+
+#: movil
+msgid "Corregir peso"
+msgstr "Correct weight"
+
+#: movil
+msgid "El peso no es válido."
+msgstr "The weight is not valid."
+
+#: movil
+msgid "Ya hay un peso de ese día: corrígelo en lugar de añadir otro."
+msgstr "There is already a weight for that day: correct it instead of adding another one."
+
+#: movil
+msgid "Guardado. Atención: el peso está fuera del umbral."
+msgstr "Saved. Warning: the weight is outside the threshold."
+
+#: movil
+msgid "Nueva observación"
+msgstr "New observation"
+
+#: movil
+msgid "Corregir observación"
+msgstr "Correct observation"
+
+#: movil
+msgid "Comportamiento"
+msgstr "Behaviour"
+
+#: movil
+msgid "Otra"
+msgstr "Other"
+
+#: movil
+msgid "Fotos"
+msgstr "Photos"
+
+#: movil
+msgid "Foto"
+msgstr "Photo"
+
+#: movil
+msgid "Hacer o elegir foto"
+msgstr "Take or choose photo"
+
+#: movil
+msgid "Añadir fotos"
+msgstr "Add photos"
+
+#: movil
+#, python-format
+msgid "%(n)s ya guardadas"
+msgstr "%(n)s already saved"
+
+#: movil
+msgid "Haz al menos una foto."
+msgstr "Take at least one photo."
+
+#: movil
+msgid "La foto ya no está en la tableta."
+msgstr "The photo is no longer on the tablet."
+
+#: movil
+msgid "Corregir lesión"
+msgstr "Correct injury"
+
+#: movil
+msgid "Causa"
+msgstr "Cause"
+
+#: movil
+msgid "En seguimiento"
+msgstr "Being followed up"
+
+#: movil
+msgid "Altas recientes"
+msgstr "Recently discharged"
+
+#: movil
+msgid "No hay lesiones en seguimiento."
+msgstr "No injuries being followed up."
+
+#: movil
+msgid "Corregir seguimiento"
+msgstr "Correct follow-up"
+
+#: movil
+msgid "Evolución"
+msgstr "Progress"
+
+#: movil
+msgid "Tratamiento"
+msgstr "Treatment"
+
+#: movil
+msgid "Pautado"
+msgstr "Prescribed"
+
+#: movil
+msgid "Todo lo pautado"
+msgstr "All as prescribed"
+
+#: movil
+msgid "Toma anotada como consumida."
+msgstr "Feed recorded as eaten."
+
+#: movil
+msgid "Día futuro: solo se puede consultar."
+msgstr "Future day: read only."
+
+#: movil
+msgid "Este día ya no se puede anotar desde la tableta."
+msgstr "This day can no longer be recorded from the tablet."
+
+#: movil
+msgid "No hay nada pautado este día."
+msgstr "Nothing is prescribed for this day."
+
+#: movil
+msgid "Corregir control"
+msgstr "Correct check"
+
+#: movil
+msgid "Correcto"
+msgstr "OK"
+
+#: movil
+#, python-format
+msgid "%(n)s fuera de rango"
+msgstr "%(n)s out of range"
+
+#: movil
+msgid "Rango"
+msgstr "Range"
+
+#: movil
+msgid "sin parámetros configurados"
+msgstr "no parameters set up"
+
+#: movil
+msgid "No hay instalaciones para este equipo."
+msgstr "No facilities for this team."
+
+#: movil
+msgid "Corregir actividad"
+msgstr "Correct activity"
+
+#: movil
+msgid "Corregir entrenamiento"
+msgstr "Correct training"
+
+#: movil
+msgid "No hay sesiones recientes."
+msgstr "No recent sessions."
+
+#: movil
+msgid "Minutos"
+msgstr "Minutes"
+
+#: movil
+msgid "Participantes"
+msgstr "Participants"
+
+#: movil
+msgid "Conducta"
+msgstr "Behaviour"
+
+#: movil
+msgid "Evaluar conducta"
+msgstr "Assess behaviour"
+
+#: movil
+msgid "Elige al menos un individuo."
+msgstr "Choose at least one individual."
+
+#: movil
+msgid "No responde"
+msgstr "No response"
+
+#: movil
+msgid "En progreso"
+msgstr "In progress"
+
+#: movil
+msgid "Casi consolidada"
+msgstr "Almost established"
+
+#: movil
+msgid "Consolidada"
+msgstr "Established"
+
+#: movil
+msgid "Realizada"
+msgstr "Done"
+
+#: movil
+msgid "No realizada"
+msgstr "Not done"
+
+#: movil
+msgid "Respuesta"
+msgstr "Response"
+
+#: movil
+msgid "No hay actividades de enriquecimiento este día."
+msgstr "No enrichment activities on this day."
+
+#: movil
+msgid "Enviar ahora"
+msgstr "Send now"
+
+#: movil
+msgid "No hay nada pendiente: todo está enviado."
+msgstr "Nothing pending: everything has been sent."
+
+#: movil
+msgid "Rechazadas: hay que corregirlas"
+msgstr "Rejected: they need correcting"
+
+#: movil
+msgid "En conflicto: otra persona cambió el registro"
+msgstr "In conflict: someone else changed the record"
+
+#: movil
+msgid "Pendientes de enviar"
+msgstr "Waiting to be sent"
+
+#: movil
+msgid "Corregir"
+msgstr "Correct"
+
+#: movil
+msgid "Reintentar"
+msgstr "Retry"
+
+#: movil
+msgid "Descartar"
+msgstr "Discard"
+
+#: movil
+msgid "Mantener lo mío"
+msgstr "Keep mine"
+
+#: movil
+msgid "Ahora en el servidor"
+msgstr "Now on the server"
+
+#: movil
+msgid "¿Descartar esta anotación? No se enviará."
+msgstr "Discard this entry? It will not be sent."
+
+#: movil
+msgid "Descartado."
+msgstr "Discarded."
+
+#: movil
+msgid "Se volverá a enviar."
+msgstr "It will be sent again."
+
+#: movil
+msgid "El registro ya no existe en el servidor: descarta tu cambio."
+msgstr "The record no longer exists on the server: discard your change."
+
+#: movil
+msgid "Sesión"
+msgstr "Session"
+
+#: movil
+msgid "nuevo"
+msgstr "new"
+
+#: movil
+msgid "corrección"
+msgstr "correction"
+
+#: movil
+msgid "borrado"
+msgstr "deletion"
+
+#: movil
+msgid "anotación"
+msgstr "entry"
+
+#: movil
+msgid "subida"
+msgstr "upload"
+
+#: movil
+msgid "Tableta"
+msgstr "Tablet"
+
+#: movil
+msgid "persistente"
+msgstr "persistent"
+
+#: movil
+msgid "el navegador podría borrarlo si falta espacio"
+msgstr "the browser could delete it if space runs out"
+
+#: movil
+msgid "Idioma de la pantalla de inicio"
+msgstr "Language of the start screen"
+
+#: movil
+msgid "Buscar actualización"
+msgstr "Check for update"
+
+#: movil
+msgid "Si hay una versión nueva se instalará al reabrir la aplicación."
+msgstr "If there is a new version it will be installed when the app is reopened."
+
+#: movil
+msgid "La aplicación no está instalada correctamente."
+msgstr "The app is not installed correctly."
+
+#: movil
+msgid "Desvincular tableta"
+msgstr "Unlink tablet"
+
+#: movil
+msgid "Hay anotaciones sin enviar: sincroniza antes de desvincular."
+msgstr "There are unsent entries: sync before unlinking."
+
+#: movil
+msgid "¿Desvincular la tableta? Se borrarán todos los datos guardados en ella."
+msgstr "Unlink the tablet? All data stored on it will be deleted."
+
+#: movil
+msgid "Código generado. El token anterior de la tableta deja de valer cuando se use."
+msgstr "Code generated. The tablet's previous token stops working once it is used."
+
+#: movil
+msgid "Tableta revocada: ya no puede enviar ni descargar datos."
+msgstr "Tablet revoked: it can no longer send or download data."
+
+#: movil
+msgid "Nueva tableta"
+msgstr "New tablet"
+
+#: movil
+msgid "PIN nuevo"
+msgstr "New PIN"
+
+#: movil
+msgid "De 4 a 8 cifras. Mejor 6 o más."
+msgstr "4 to 8 digits. Preferably 6 or more."
+
+#: movil
+msgid "Repite el PIN"
+msgstr "Repeat the PIN"
+
+#: movil
+msgid "PIN eliminado: ya no podrás trabajar en las tabletas hasta crear otro."
+msgstr "PIN removed: you will not be able to work on the tablets until you create another one."
+
+#: movil
+msgid "PIN guardado. Las tabletas lo recibirán en su próxima sincronización."
+msgstr "PIN saved. Tablets will receive it on their next sync."
+
+#: movil
+msgid "Demasiados intentos. Espera unos minutos."
+msgstr "Too many attempts. Wait a few minutes."
+
+#: movil
+msgid "El código no es válido o ha caducado."
+msgstr "The code is not valid or has expired."
+
+#: movil
+msgid "Solo cifras."
+msgstr "Digits only."
+
+#: movil
+msgid "Ese PIN es demasiado fácil de adivinar."
+msgstr "That PIN is too easy to guess."
+
+#: movil
+msgid "Los dos PIN no coinciden."
+msgstr "The two PINs do not match."
+
+#: movil
+msgid "Esta tableta no está vinculada o se ha revocado."
+msgstr "This tablet is not linked or has been revoked."
+
+#: movil
+msgid "Falta indicar el registro."
+msgstr "The record is missing."
+
+#: movil
+msgid "Falta un valor."
+msgstr "A value is missing."
+
+#: movil
+msgid "Valor fuera de los límites."
+msgstr "Value out of bounds."
+
+#: movil
+msgid "Fecha no válida."
+msgstr "Invalid date."
+
+#: movil
+msgid "La fecha es demasiado antigua."
+msgstr "The date is too old."
+
+#: movil
+msgid "Fecha y hora no válidas."
+msgstr "Invalid date and time."
+
+#: movil
+msgid "Hora no válida."
+msgstr "Invalid time."
+
+#: movil
+msgid "Valoración no válida."
+msgstr "Invalid rating."
+
+#: movil
+msgid "El registro no existe o no es de este equipo."
+msgstr "The record does not exist or is not from this team."
+
+#: movil
+msgid "No se puede anotar un día futuro."
+msgstr "A future day cannot be recorded."
+
+#: movil
+msgid "La línea de la hoja no existe o no es de este equipo."
+msgstr "The sheet line does not exist or is not from this team."
+
+#: movil
+msgid "La administración no existe o no es de este equipo."
+msgstr "The dose does not exist or is not from this team."
+
+#: movil
+msgid "La actividad no existe o no es de este equipo."
+msgstr "The activity does not exist or is not from this team."
+
+#: movil
+msgid "Valores no válidos."
+msgstr "Invalid values."
+
+#: movil
+msgid "El control no tiene ningún valor."
+msgstr "The check has no values."
+
+#: movil
+msgid "El control no existe o no es de este equipo."
+msgstr "The check does not exist or is not from this team."
+
+#: movil
+msgid "Indica al menos un individuo."
+msgstr "Enter at least one individual."
+
+#: movil
+msgid "La sesión no existe o no es de este equipo."
+msgstr "The session does not exist or is not from this team."
+
+#: movil
+msgid "Tipo de actividad no válido."
+msgstr "Invalid activity type."
+
+#: movil
+msgid "La lesión no existe o no es de este equipo."
+msgstr "The injury does not exist or is not from this team."
+
+#: movil
+msgid "El seguimiento no existe o no es de este equipo."
+msgstr "The follow-up does not exist or is not from this team."
+
+#: movil
+msgid "La observación no existe o no es de este equipo."
+msgstr "The observation does not exist or is not from this team."
+
+#: movil
+msgid "Falta la foto."
+msgstr "The photo is missing."
+
+#: movil
+msgid "La foto no existe o no es de este equipo."
+msgstr "The photo does not exist or is not from this team."
+
+#: movil
+msgid "Operación no válida."
+msgstr "Invalid operation."
+
+#: movil
+msgid "Depende de otro registro que aún no se ha guardado o fue rechazado."
+msgstr "It depends on another record that has not been saved yet or was rejected."
+
+#: movil
+msgid "Falta la versión del registro."
+msgstr "The record version is missing."
+
+#: movil
+msgid "Identificador de operación no válido."
+msgstr "Invalid operation identifier."
+
+#: movil
+msgid "Obligatorio."
+msgstr "Required."
+
+#: movil
+msgid "Número no válido."
+msgstr "Invalid number."
+
+#: movil
+#, python-format
+msgid "Solo se pueden anotar los últimos %(n)s días."
+msgstr "Only the last %(n)s days can be recorded."
+
+#: movil
+msgid "El archivo no es una imagen válida."
+msgstr "The file is not a valid image."
+
+#: movil
+#, python-format
+msgid "Solo se pueden corregir registros de los últimos %(n)s días."
+msgstr "Only records from the last %(n)s days can be corrected."
+
+#: movil
+msgid "La persona que lo anotó ya no puede trabajar en esta tableta (sin PIN, de baja o sin acceso al equipo)."
+msgstr "The person who recorded it can no longer work on this tablet (no PIN, deactivated or no access to the team)."
+
+#: movil
+msgid "Tipo de operación desconocido."
+msgstr "Unknown operation type."
+
+#: movil
+#, python-format
+msgid "No tienes permiso para esta acción (%(p)s)."
+msgstr "You do not have permission for this action (%(p)s)."
+
+#: movil
+msgid "El individuo no es de este equipo o no está activo."
+msgstr "The individual is not from this team or is not active."
+
+#: movil
+msgid "La instalación no es de este equipo."
+msgstr "The facility is not from this team."
+
+#: movil
+#, python-format
+msgid "%(p)s es obligatorio."
+msgstr "%(p)s is required."
+
+#: movil
+msgid "Destino de la foto no válido."
+msgstr "Invalid photo target."
+
+#: movil
+msgid "Identificador de operación repetido."
+msgstr "Duplicate operation identifier."
+
+#: movil
+msgid "Otra persona cambió este registro mientras tanto."
+msgstr "Someone else changed this record in the meantime."
+
+#: movil
+msgid "Error inesperado al guardar."
+msgstr "Unexpected error while saving."
+
+#: movil
+msgid "Referencia no válida."
+msgstr "Invalid reference."
+
+#: movil
+msgid "Nivel de conducta no válido."
+msgstr "Invalid behaviour level."
+
+#: movil
+msgid "Valor no válido."
+msgstr "Invalid value."
+
+#: movil
+msgid "Conducta no válida."
+msgstr "Invalid behaviour."
+
+#: movil
+msgid "vinculado"
+msgstr "linked"
+
+#: movil
+msgid "último contacto"
+msgstr "last contact"
+
+#: movil
+msgid "revocado"
+msgstr "revoked"
+
+#: movil
+msgid "tableta"
+msgstr "tablet"
+
+#: movil
+msgid "tabletas"
+msgstr "tablets"
+
+#: movil
+msgid "PIN de tableta"
+msgstr "tablet PIN"
+
+#: movil
+msgid "operación de tableta"
+msgstr "tablet operation"
+
+#: movil
+msgid "operaciones de tabletas"
+msgstr "tablet operations"
+
+#: movil
+msgid "Por ejemplo: Tableta delfines 1."
+msgstr "For example: Dolphins tablet 1."
+
+#: movil
+msgid "Aplicada"
+msgstr "Applied"
+
+#: movil
+msgid "Rechazada"
+msgstr "Rejected"
+
+#: movil
+msgid "Tabletas sin conexión"
+msgstr "Offline tablets"
+
+#: movil
+msgid "observación"
+msgstr "observation"
+
+#: movil
+msgid "nota"
+msgstr "note"
+
+#: movil
+msgid "fotos"
+msgstr "photos"
+
+#: movil
+msgid "anotada por"
+msgstr "recorded by"
+
+#: movil
+msgid "Observaciones y fotos"
+msgstr "Observations and photos"
+
+#: movil
+msgid "Tabletas (trabajo sin conexión)"
+msgstr "Tablets (offline work)"
+
+#: movil
+msgid "Tabletas"
+msgstr "Tablets"
+
+#: movil
+msgid "Trabajo sin conexión"
+msgstr "Offline work"
+
+#: movil
+msgid "Cada tableta se vincula a un equipo. En la tableta, abre Chrome en la dirección de abajo, elige «Instalar aplicación» en el menú y escribe el código de vinculación que aparece al crear la tableta. Cada persona entra con su PIN (se configura en «Mi PIN de tableta», en el menú de tu cuenta)."
+msgstr "Each tablet is linked to a team. On the tablet, open Chrome at the address below, choose “Install app” from the menu and type the link code shown when the tablet is created. Each person signs in with their PIN (set under “My tablet PIN”, in your account menu)."
+
+#: movil
+msgid "Último contacto"
+msgstr "Last contact"
+
+#: movil
+msgid "Revocada"
+msgstr "Revoked"
+
+#: movil
+msgid "Vinculada"
+msgstr "Linked"
+
+#: movil
+msgid "Pendiente de vincular"
+msgstr "Waiting to be linked"
+
+#: movil
+msgid "Aún no hay tabletas."
+msgstr "No tablets yet."
+
+#: movil
+msgid "Volver a vincular"
+msgstr "Link again"
+
+#: movil
+msgid "Nuevo código"
+msgstr "New code"
+
+#: movil
+msgid "¿Revocar la tableta? Dejará de poder enviar y descargar datos. Lo que tenga sin enviar se quedará en ella hasta que se vuelva a vincular."
+msgstr "Revoke the tablet? It will no longer be able to send or download data. Anything unsent will stay on it until it is linked again."
+
+#: movil
+msgid "Revocar"
+msgstr "Revoke"
+
+#: movil
+msgid "Código de vinculación"
+msgstr "Link code"
+
+#: movil
+#, python-format
+msgid "Válido durante %(m)s minutos y una sola vez. No se volverá a mostrar."
+msgstr "Valid for %(m)s minutes and only once. It will not be shown again."
+
+#: movil
+msgid "En la tableta abre"
+msgstr "On the tablet open"
+
+#: movil
+msgid "Última IP"
+msgstr "Last IP"
+
+#: movil
+msgid "Personas que pueden usarla"
+msgstr "People who can use it"
+
+#: movil
+msgid "Nadie del equipo tiene PIN todavía."
+msgstr "Nobody in the team has a PIN yet."
+
+#: movil
+msgid "Aparecen quienes tienen acceso al equipo y han configurado su PIN."
+msgstr "Shows people with access to the team who have set their PIN."
+
+#: movil
+msgid "Últimas operaciones recibidas"
+msgstr "Latest operations received"
+
+#: movil
+msgid "Recibida"
+msgstr "Received"
+
+#: movil
+msgid "Anotada"
+msgstr "Recorded"
+
+#: movil
+msgid "Persona"
+msgstr "Person"
+
+#: movil
+msgid "Operación"
+msgstr "Operation"
+
+#: movil
+msgid "Sin operaciones."
+msgstr "No operations."
+
+#: movil
+msgid "Mi PIN de tableta"
+msgstr "My tablet PIN"
+
+#: movil
+msgid "Con este PIN te identificas en las tabletas de tu equipo para anotar datos sin conexión. Cada dato queda a tu nombre, así que no lo compartas."
+msgstr "This PIN identifies you on your team's tablets to record data offline. Every entry is saved under your name, so do not share it."
+
+#: movil
+#, python-format
+msgid "Ya tienes un PIN (cambiado el %(f)s). Puedes sustituirlo por otro."
+msgstr "You already have a PIN (changed on %(f)s). You can replace it with another one."
+
+#: movil
+msgid "Guardar PIN"
+msgstr "Save PIN"
+
+#: movil
+msgid "Quitar el PIN"
+msgstr "Remove the PIN"
+
+#: movil
+msgid "Dejarás de aparecer en las tabletas tras su próxima sincronización."
+msgstr "You will stop appearing on the tablets after their next sync."
+
+#: movil
+msgid "¿Quitar tu PIN de tableta?"
+msgstr "Remove your tablet PIN?"
+
+#: movil
+msgid "Quitar PIN"
+msgstr "Remove PIN"
+
+#: movil
+msgid "Sin observaciones."
+msgstr "No observations."

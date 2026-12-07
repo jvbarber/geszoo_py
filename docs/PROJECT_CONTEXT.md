@@ -46,6 +46,13 @@ Referencias: `jvbarber/geszoo` (PHP, legado), prototipo Flask de oct. 2026 (sust
   datos FICTICIOS (ver más abajo); en producción exige `--forzar`.
 - **CSP estricta** (`script-src 'self'`, `style-src 'self'`): nada de JS ni `style=` en
   línea en las plantillas; los comportamientos van por atributos `data-*` en `static/js`.
+- **Tabletas sin conexión** (lote 11, guía en `docs/TABLETAS.md`): PWA en `/movil/` (sin
+  tiendas), tabletas **del equipo** compartidas; cada persona entra con su **PIN**. Sin
+  conexión **solo se añaden datos** (nunca datos maestros) y lo anotado se corrige 7 días.
+  Cola local con UUID por operación (idempotente), referencias a registros creados sin
+  conexión (`ref`) y **conflicto** si el registro cambió (`base` = su `modificado`). La
+  tableta descarga una foto completa de su equipo (no diferencial). Permisos nuevos:
+  `observaciones.*` y `dispositivos.*`.
 
 ## Módulos y piezas clave
 
@@ -55,13 +62,14 @@ Referencias: `jvbarber/geszoo` (PHP, legado), prototipo Flask de oct. 2026 (sust
 | `organizacion` | Empresa → Sede → División → Departamento → Equipo |
 | `cuentas` | Usuario, Rol (global/empresa), Permiso (`catalogo.py`), excepciones, ámbitos, MFA, gestión de usuarios y roles, idioma |
 | `edicion` | Bloqueo lógico (Redis + WebSocket), `VistaEdicionBloqueada`, recursos bloqueables |
-| `individuos` | Ficha (foto servida por Django), identificaciones, equipo principal + compartidos, movimientos, gráficos |
+| `individuos` | Ficha (foto servida por Django), identificaciones, equipo principal + compartidos, movimientos, gráficos, observaciones y fotos de registros (`FotoRegistro`: lesión, seguimiento u observación) |
 | `alimentacion` | Alimentos, dietas versionadas con varias tomas, diario, **hoja diaria en vivo** (`/ws/hoja/`), tarea Celery que la genera con 4 días |
 | `salud` | Ficha médica, revisiones, lesiones + seguimiento, peso + umbrales, pautas de medicación/suplementación (prolongar, modificar, cancelar, histórico, administración diaria) |
 | `actividades` | Sesiones de actividad/entrenamiento con individuos y evaluación de conductas |
 | `enriquecimiento` | Actividades por división/equipo (5 tipos), planes, generador de calendario (`generador.py`: proporcional/equitativo/personalizado, round-robin ponderado, sin repetir tipo seguido) |
 | `instalaciones` | Animales / preparación / almacenamiento, parámetros configurables con rangos, controles, gráficos |
 | `almacenes` | Movimientos (entrada, traspaso, salida, merma, ajuste) y stock calculado, sin permitir stock negativo |
+| `movil` | Tabletas: `Dispositivo` (vinculación y token), `PinUsuario`, `OperacionSync`; API (`datos.py` foto del equipo, `operaciones.py` manejadores por tipo), gestión web y PWA (`static/movil/`: `almacen.js` IndexedDB, `sync.js` envío/descarga compartido con el service worker, `app.js` interfaz; textos en `movil/textos.py`) |
 
 ## Datos ficticios (`generar_demo`)
 
@@ -82,6 +90,7 @@ administraciones, 23.500 sesiones, 18.600 sesiones de enriquecimiento, 45.700 co
 | 2 | Interfaz Tabler, tablas remotas, bloqueo + versión | hecho y probado (tests de WebSocket incluidos) |
 | 3–9 | Individuos, alimentación, salud, actividades, enriquecimiento, instalaciones, almacenes, gráficos, panel | hecho y probado con datos de 5 años |
 | 10 | Despliegue real en el VPS | pendiente |
+| 11 | Tabletas sin conexión (PWA `/movil/`) | hecho y probado (35 tests + recorrido en Chrome con corte de red) |
 
 ## Cómo se ha probado (sesión de creación)
 
@@ -95,10 +104,27 @@ Tabulator 6.7.1, Chart.js 4.6.2; SHA-256 en `app/static/vendor/VERSIONES.txt`).
 Sin probar aún: la imagen Docker, TLS interno real, Daphne y Celery en marcha, y el
 aspecto en navegador.
 
+### Lote 11 (2026-12-07)
+
+Mismo entorno (dependencias por el MCP, PostgreSQL 16 y Redis locales). 35 tests (18 del
+lote 11: vinculación, revocación, alcance del equipo, verificador del PIN, idempotencia,
+conflictos, ventana de corrección, permisos, referencias entre operaciones, fotos). Recorrido
+completo en Chrome sin cabeza (Playwright) con `generar_demo --anios 2`: vincular, PIN
+erróneo y correcto, hoja diaria, **corte de red**, peso, observación con foto, control,
+entrenamiento, recarga sin conexión (la aplicación abre desde el service worker y conserva
+la cola), vuelta de la red y envío, peso duplicado bloqueado en la tableta, conflicto con
+la web resuelto con «Mantener lo mío», y los tres idiomas según la persona. Sin probar:
+tableta Android real, instalación desde Chrome y el envío en segundo plano (Background
+Sync) con la aplicación cerrada. Los `.mo` se compilaron con un compilador propio
+equivalente a msgfmt (la sesión no tenía gettext); conviene regenerarlos con
+`bash scripts/i18n.sh --compilar`.
+
 ## Pendiente
 - Construir y arrancar en Docker; desplegar en el VPS (`scripts/deploy.sh`, `scripts/edge_geszoo.sh`).
 - Passkeys (además de TOTP) para el superadministrador.
 - Revisión visual en móvil y escritorio.
+- Probar las tabletas en un Android real (instalación, cámara, envío en segundo plano).
+- `generar_demo --anios 1` falla (rango vacío al calcular nacimientos): usar 2 o más.
 
 ## Legado PHP: ideas a conservar
 

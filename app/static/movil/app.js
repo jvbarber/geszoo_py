@@ -724,6 +724,10 @@
       const s = (E.datos.enriquecimiento || []).find((x) => x.id === Number(d.id));
       if (s) detalle = s.actividad;
     }
+    if (clase === "sesion" && d.tipo) {
+      const tipo = E.datos.tipos_actividad.find((x) => x.id === Number(d.tipo));
+      detalle = [tipo?.nombre, ...(d.participantes || []).map((x) => nombreIndividuo(x.individuo))].filter(Boolean).join(", ");
+    }
     if (clase === "foto") detalle = t(`op_${d.destino}`);
     return `${nombre} · ${acc}${detalle ? ` · ${detalle}` : ""}`;
   }
@@ -1040,6 +1044,8 @@
       const r = p.id || p.ref ? buscarRegistro(V.pesos, p) : null;
       const n = numero(f.peso_kg);
       if (n === null || n <= 0) return aviso(t("peso_no_valido"), "error");
+      const mismoDia = V.pesos.find((x) => x !== r && x.individuo === Number(f.individuo) && x.fecha === f.fecha);
+      if (mismoDia) return aviso(t("peso_ya_existe"), "error");
       await guardarRegistro("peso", r, { individuo: Number(f.individuo), fecha: f.fecha, peso_kg: String(n), notas: f.notas || "" });
       const ind = individuo(f.individuo);
       let mensaje = t("guardado");

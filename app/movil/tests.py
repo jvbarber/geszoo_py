@@ -351,6 +351,8 @@ class WebTests(BaseMovil):
         r = self.client.get(reverse("movil:app"))
         self.assertContains(r, 'id="gz-config"')
         self.assertContains(r, "Vincular esta tableta")
+        self.assertContains(r, "Vincular esta tauleta")  # valencià
+        self.assertContains(r, "Link this tablet")       # english
         r = self.client.get(reverse("movil:sw"))
         self.assertEqual(r["Content-Type"], "text/javascript; charset=utf-8")
         self.assertIn(b"importScripts", r.content)

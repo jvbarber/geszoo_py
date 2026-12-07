@@ -2937,3 +2937,1032 @@ msgstr "Empreses"
 #: templates/parciales/menu.html
 msgid "Bloqueos activos"
 msgstr "Bloquejos actius"
+
+#. Lote 11: tabletas sin conexión (movil), observaciones y fotos
+#: movil
+msgid "Vincular esta tableta"
+msgstr "Vincular esta tauleta"
+
+#: movil
+msgid "Escribe el código de vinculación que aparece en la web, en Tabletas, al crear la tableta."
+msgstr "Escriu el codi de vinculació que apareix en la web, en Tauletes, en crear la tauleta."
+
+#: movil
+msgid "Vincular"
+msgstr "Vincular"
+
+#: movil
+msgid "Tableta vinculada."
+msgstr "Tauleta vinculada."
+
+#: movil
+#, python-format
+msgid "Hay %(n)s anotaciones sin enviar en esta tableta. Se enviarán al volver a vincularla."
+msgstr "Hi ha %(n)s anotacions sense enviar en esta tauleta. S'enviaran quan es torne a vincular."
+
+#: movil
+msgid "Tableta revocada"
+msgstr "Tauleta revocada"
+
+#: movil
+msgid "Esta tableta ya no está autorizada. Pide en la web un código nuevo para volver a vincularla."
+msgstr "Esta tauleta ja no està autoritzada. Demana en la web un codi nou per a tornar a vincular-la."
+
+#: movil
+msgid "Descargar los datos del equipo"
+msgstr "Descarregar les dades de l'equip"
+
+#: movil
+msgid "Hace falta conexión una vez para descargar los datos. Después se puede trabajar sin conexión."
+msgstr "Cal connexió una vegada per a descarregar les dades. Després es pot treballar sense connexió."
+
+#: movil
+msgid "Descargar datos"
+msgstr "Descarregar dades"
+
+#: movil
+msgid "¿Quién eres?"
+msgstr "Qui eres?"
+
+#: movil
+msgid "Nadie del equipo tiene PIN todavía. Cada persona lo configura en la web, en «Mi PIN de tableta»."
+msgstr "Ningú de l'equip té PIN encara. Cada persona el configura en la web, en «El meu PIN de tauleta»."
+
+#: movil
+msgid "Teclea tu PIN"
+msgstr "Tecleja el teu PIN"
+
+#: movil
+msgid "Cambiar de persona"
+msgstr "Canviar de persona"
+
+#: movil
+msgid "PIN incorrecto."
+msgstr "PIN incorrecte."
+
+#: movil
+#, python-format
+msgid "Demasiados intentos. Espera %(m)s minutos."
+msgstr "Massa intents. Espera %(m)s minuts."
+
+#: movil
+msgid "Tu usuario ya no puede trabajar en esta tableta."
+msgstr "El teu usuari ja no pot treballar en esta tauleta."
+
+#: movil
+#, python-format
+msgid "Hola, %(n)s"
+msgstr "Hola, %(n)s"
+
+#: movil
+msgid "Sincronizar"
+msgstr "Sincronitzar"
+
+#: movil
+msgid "Sincronizando…"
+msgstr "Sincronitzant…"
+
+#: movil
+msgid "Al día"
+msgstr "Al dia"
+
+#: movil
+#, python-format
+msgid "%(n)s sin enviar"
+msgstr "%(n)s sense enviar"
+
+#: movil
+#, python-format
+msgid "%(n)s por revisar"
+msgstr "%(n)s per revisar"
+
+#: movil
+msgid "Última sincronización:"
+msgstr "Última sincronització:"
+
+#: movil
+msgid "Sin conexión. Se enviará cuando vuelva la wifi."
+msgstr "Sense connexió. S'enviarà quan torne la wifi."
+
+#: movil
+msgid "Sin conexión"
+msgstr "Sense connexió"
+
+#: movil
+msgid "Todo al día."
+msgstr "Tot al dia."
+
+#: movil
+#, python-format
+msgid "Enviadas %(n)s anotaciones."
+msgstr "Enviades %(n)s anotacions."
+
+#: movil
+#, python-format
+msgid "%(n)s anotaciones necesitan revisión (Pendientes)."
+msgstr "%(n)s anotacions necessiten revisió (Pendents)."
+
+#: movil
+#, python-format
+msgid "%(a)s alimentos y %(m)s administraciones por anotar hoy"
+msgstr "%(a)s aliments i %(m)s administracions per anotar hui"
+
+#: movil
+#, python-format
+msgid "%(n)s individuos"
+msgstr "%(n)s individus"
+
+#: movil
+#, python-format
+msgid "%(n)s controles hoy"
+msgstr "%(n)s controls hui"
+
+#: movil
+#, python-format
+msgid "%(n)s sesiones recientes"
+msgstr "%(n)s sessions recents"
+
+#: movil
+#, python-format
+msgid "%(n)s por hacer hoy"
+msgstr "%(n)s per fer hui"
+
+#: movil
+#, python-format
+msgid "%(n)s en seguimiento"
+msgstr "%(n)s en seguiment"
+
+#: movil
+msgid "Pendientes"
+msgstr "Pendents"
+
+#: movil
+#, python-format
+msgid "%(n)s en la cola"
+msgstr "%(n)s en la cua"
+
+#: movil
+msgid "Ajustes"
+msgstr "Ajustos"
+
+#: movil
+msgid "Buscar…"
+msgstr "Cercar…"
+
+#: movil
+msgid "Guardado. Se enviará al haber conexión."
+msgstr "Guardat. S'enviarà quan hi haja connexió."
+
+#: movil
+msgid "Borrado."
+msgstr "Esborrat."
+
+#: movil
+msgid "Anotado."
+msgstr "Anotat."
+
+#: movil
+msgid "¿Borrar este registro?"
+msgstr "Esborrar este registre?"
+
+#: movil
+msgid "No se encuentra el registro."
+msgstr "No es troba el registre."
+
+#: movil
+msgid "Sin registros."
+msgstr "Sense registres."
+
+#: movil
+msgid "Con error"
+msgstr "Amb error"
+
+#: movil
+msgid "Conflicto"
+msgstr "Conflicte"
+
+#: movil
+msgid "Sin enviar"
+msgstr "Sense enviar"
+
+#: movil
+msgid "Hoy"
+msgstr "Hui"
+
+#: movil
+#, python-format
+msgid "Faltan: %(campos)s"
+msgstr "Falten: %(campos)s"
+
+#: movil
+msgid "No hay individuos en este equipo."
+msgstr "No hi ha individus en este equip."
+
+#: movil
+msgid "compartido"
+msgstr "compartit"
+
+#: movil
+#, python-format
+msgid "%(n)s años"
+msgstr "%(n)s anys"
+
+#: movil
+msgid "Observación"
+msgstr "Observació"
+
+#: movil
+msgid "Pesos recientes"
+msgstr "Pesos recents"
+
+#: movil
+msgid "Observaciones recientes"
+msgstr "Observacions recents"
+
+#: movil
+msgid "Sin lesiones."
+msgstr "Sense lesions."
+
+#: movil
+msgid "Corregir peso"
+msgstr "Corregir pes"
+
+#: movil
+msgid "El peso no es válido."
+msgstr "El pes no és vàlid."
+
+#: movil
+msgid "Ya hay un peso de ese día: corrígelo en lugar de añadir otro."
+msgstr "Ja hi ha un pes d'eixe dia: corregix-lo en lloc d'afegir-ne un altre."
+
+#: movil
+msgid "Guardado. Atención: el peso está fuera del umbral."
+msgstr "Guardat. Atenció: el pes està fora del llindar."
+
+#: movil
+msgid "Nueva observación"
+msgstr "Nova observació"
+
+#: movil
+msgid "Corregir observación"
+msgstr "Corregir observació"
+
+#: movil
+msgid "Comportamiento"
+msgstr "Comportament"
+
+#: movil
+msgid "Otra"
+msgstr "Altra"
+
+#: movil
+msgid "Fotos"
+msgstr "Fotos"
+
+#: movil
+msgid "Foto"
+msgstr "Foto"
+
+#: movil
+msgid "Hacer o elegir foto"
+msgstr "Fer o triar foto"
+
+#: movil
+msgid "Añadir fotos"
+msgstr "Afegir fotos"
+
+#: movil
+#, python-format
+msgid "%(n)s ya guardadas"
+msgstr "%(n)s ja guardades"
+
+#: movil
+msgid "Haz al menos una foto."
+msgstr "Fes almenys una foto."
+
+#: movil
+msgid "La foto ya no está en la tableta."
+msgstr "La foto ja no està en la tauleta."
+
+#: movil
+msgid "Corregir lesión"
+msgstr "Corregir lesió"
+
+#: movil
+msgid "Causa"
+msgstr "Causa"
+
+#: movil
+msgid "En seguimiento"
+msgstr "En seguiment"
+
+#: movil
+msgid "Altas recientes"
+msgstr "Altes recents"
+
+#: movil
+msgid "No hay lesiones en seguimiento."
+msgstr "No hi ha lesions en seguiment."
+
+#: movil
+msgid "Corregir seguimiento"
+msgstr "Corregir seguiment"
+
+#: movil
+msgid "Evolución"
+msgstr "Evolució"
+
+#: movil
+msgid "Tratamiento"
+msgstr "Tractament"
+
+#: movil
+msgid "Pautado"
+msgstr "Pautat"
+
+#: movil
+msgid "Todo lo pautado"
+msgstr "Tot el pautat"
+
+#: movil
+msgid "Toma anotada como consumida."
+msgstr "Presa anotada com a consumida."
+
+#: movil
+msgid "Día futuro: solo se puede consultar."
+msgstr "Dia futur: només es pot consultar."
+
+#: movil
+msgid "Este día ya no se puede anotar desde la tableta."
+msgstr "Este dia ja no es pot anotar des de la tauleta."
+
+#: movil
+msgid "No hay nada pautado este día."
+msgstr "No hi ha res pautat este dia."
+
+#: movil
+msgid "Corregir control"
+msgstr "Corregir control"
+
+#: movil
+msgid "Correcto"
+msgstr "Correcte"
+
+#: movil
+#, python-format
+msgid "%(n)s fuera de rango"
+msgstr "%(n)s fora de rang"
+
+#: movil
+msgid "Rango"
+msgstr "Rang"
+
+#: movil
+msgid "sin parámetros configurados"
+msgstr "sense paràmetres configurats"
+
+#: movil
+msgid "No hay instalaciones para este equipo."
+msgstr "No hi ha instal·lacions per a este equip."
+
+#: movil
+msgid "Corregir actividad"
+msgstr "Corregir activitat"
+
+#: movil
+msgid "Corregir entrenamiento"
+msgstr "Corregir entrenament"
+
+#: movil
+msgid "No hay sesiones recientes."
+msgstr "No hi ha sessions recents."
+
+#: movil
+msgid "Minutos"
+msgstr "Minuts"
+
+#: movil
+msgid "Participantes"
+msgstr "Participants"
+
+#: movil
+msgid "Conducta"
+msgstr "Conducta"
+
+#: movil
+msgid "Evaluar conducta"
+msgstr "Avaluar conducta"
+
+#: movil
+msgid "Elige al menos un individuo."
+msgstr "Tria almenys un individu."
+
+#: movil
+msgid "No responde"
+msgstr "No respon"
+
+#: movil
+msgid "En progreso"
+msgstr "En progrés"
+
+#: movil
+msgid "Casi consolidada"
+msgstr "Quasi consolidada"
+
+#: movil
+msgid "Consolidada"
+msgstr "Consolidada"
+
+#: movil
+msgid "Realizada"
+msgstr "Realitzada"
+
+#: movil
+msgid "No realizada"
+msgstr "No realitzada"
+
+#: movil
+msgid "Respuesta"
+msgstr "Resposta"
+
+#: movil
+msgid "No hay actividades de enriquecimiento este día."
+msgstr "No hi ha activitats d'enriquiment este dia."
+
+#: movil
+msgid "Enviar ahora"
+msgstr "Enviar ara"
+
+#: movil
+msgid "No hay nada pendiente: todo está enviado."
+msgstr "No hi ha res pendent: tot està enviat."
+
+#: movil
+msgid "Rechazadas: hay que corregirlas"
+msgstr "Rebutjades: cal corregir-les"
+
+#: movil
+msgid "En conflicto: otra persona cambió el registro"
+msgstr "En conflicte: una altra persona ha canviat el registre"
+
+#: movil
+msgid "Pendientes de enviar"
+msgstr "Pendents d'enviar"
+
+#: movil
+msgid "Corregir"
+msgstr "Corregir"
+
+#: movil
+msgid "Reintentar"
+msgstr "Tornar a intentar"
+
+#: movil
+msgid "Descartar"
+msgstr "Descartar"
+
+#: movil
+msgid "Mantener lo mío"
+msgstr "Mantindre el meu"
+
+#: movil
+msgid "Ahora en el servidor"
+msgstr "Ara en el servidor"
+
+#: movil
+msgid "¿Descartar esta anotación? No se enviará."
+msgstr "Descartar esta anotació? No s'enviarà."
+
+#: movil
+msgid "Descartado."
+msgstr "Descartat."
+
+#: movil
+msgid "Se volverá a enviar."
+msgstr "Es tornarà a enviar."
+
+#: movil
+msgid "El registro ya no existe en el servidor: descarta tu cambio."
+msgstr "El registre ja no existix en el servidor: descarta el teu canvi."
+
+#: movil
+msgid "Sesión"
+msgstr "Sessió"
+
+#: movil
+msgid "nuevo"
+msgstr "nou"
+
+#: movil
+msgid "corrección"
+msgstr "correcció"
+
+#: movil
+msgid "borrado"
+msgstr "esborrat"
+
+#: movil
+msgid "anotación"
+msgstr "anotació"
+
+#: movil
+msgid "subida"
+msgstr "pujada"
+
+#: movil
+msgid "Tableta"
+msgstr "Tauleta"
+
+#: movil
+msgid "persistente"
+msgstr "persistent"
+
+#: movil
+msgid "el navegador podría borrarlo si falta espacio"
+msgstr "el navegador podria esborrar-lo si falta espai"
+
+#: movil
+msgid "Idioma de la pantalla de inicio"
+msgstr "Idioma de la pantalla d'inici"
+
+#: movil
+msgid "Buscar actualización"
+msgstr "Buscar actualització"
+
+#: movil
+msgid "Si hay una versión nueva se instalará al reabrir la aplicación."
+msgstr "Si hi ha una versió nova s'instal·larà en tornar a obrir l'aplicació."
+
+#: movil
+msgid "La aplicación no está instalada correctamente."
+msgstr "L'aplicació no està instal·lada correctament."
+
+#: movil
+msgid "Desvincular tableta"
+msgstr "Desvincular tauleta"
+
+#: movil
+msgid "Hay anotaciones sin enviar: sincroniza antes de desvincular."
+msgstr "Hi ha anotacions sense enviar: sincronitza abans de desvincular."
+
+#: movil
+msgid "¿Desvincular la tableta? Se borrarán todos los datos guardados en ella."
+msgstr "Desvincular la tauleta? S'esborraran totes les dades guardades en ella."
+
+#: movil
+msgid "Código generado. El token anterior de la tableta deja de valer cuando se use."
+msgstr "Codi generat. El testimoni anterior de la tauleta deixa de valdre quan s'use."
+
+#: movil
+msgid "Tableta revocada: ya no puede enviar ni descargar datos."
+msgstr "Tauleta revocada: ja no pot enviar ni descarregar dades."
+
+#: movil
+msgid "Nueva tableta"
+msgstr "Nova tauleta"
+
+#: movil
+msgid "PIN nuevo"
+msgstr "PIN nou"
+
+#: movil
+msgid "De 4 a 8 cifras. Mejor 6 o más."
+msgstr "De 4 a 8 xifres. Millor 6 o més."
+
+#: movil
+msgid "Repite el PIN"
+msgstr "Repetix el PIN"
+
+#: movil
+msgid "PIN eliminado: ya no podrás trabajar en las tabletas hasta crear otro."
+msgstr "PIN eliminat: ja no podràs treballar en les tauletes fins que en cree un altre."
+
+#: movil
+msgid "PIN guardado. Las tabletas lo recibirán en su próxima sincronización."
+msgstr "PIN guardat. Les tauletes el rebran en la pròxima sincronització."
+
+#: movil
+msgid "Demasiados intentos. Espera unos minutos."
+msgstr "Massa intents. Espera uns minuts."
+
+#: movil
+msgid "El código no es válido o ha caducado."
+msgstr "El codi no és vàlid o ha caducat."
+
+#: movil
+msgid "Solo cifras."
+msgstr "Només xifres."
+
+#: movil
+msgid "Ese PIN es demasiado fácil de adivinar."
+msgstr "Eixe PIN és massa fàcil d'endevinar."
+
+#: movil
+msgid "Los dos PIN no coinciden."
+msgstr "Els dos PIN no coincidixen."
+
+#: movil
+msgid "Esta tableta no está vinculada o se ha revocado."
+msgstr "Esta tauleta no està vinculada o s'ha revocat."
+
+#: movil
+msgid "Falta indicar el registro."
+msgstr "Falta indicar el registre."
+
+#: movil
+msgid "Falta un valor."
+msgstr "Falta un valor."
+
+#: movil
+msgid "Valor fuera de los límites."
+msgstr "Valor fora dels límits."
+
+#: movil
+msgid "Fecha no válida."
+msgstr "Data no vàlida."
+
+#: movil
+msgid "La fecha es demasiado antigua."
+msgstr "La data és massa antiga."
+
+#: movil
+msgid "Fecha y hora no válidas."
+msgstr "Data i hora no vàlides."
+
+#: movil
+msgid "Hora no válida."
+msgstr "Hora no vàlida."
+
+#: movil
+msgid "Valoración no válida."
+msgstr "Valoració no vàlida."
+
+#: movil
+msgid "El registro no existe o no es de este equipo."
+msgstr "El registre no existix o no és d'este equip."
+
+#: movil
+msgid "No se puede anotar un día futuro."
+msgstr "No es pot anotar un dia futur."
+
+#: movil
+msgid "La línea de la hoja no existe o no es de este equipo."
+msgstr "La línia del full no existix o no és d'este equip."
+
+#: movil
+msgid "La administración no existe o no es de este equipo."
+msgstr "L'administració no existix o no és d'este equip."
+
+#: movil
+msgid "La actividad no existe o no es de este equipo."
+msgstr "L'activitat no existix o no és d'este equip."
+
+#: movil
+msgid "Valores no válidos."
+msgstr "Valors no vàlids."
+
+#: movil
+msgid "El control no tiene ningún valor."
+msgstr "El control no té cap valor."
+
+#: movil
+msgid "El control no existe o no es de este equipo."
+msgstr "El control no existix o no és d'este equip."
+
+#: movil
+msgid "Indica al menos un individuo."
+msgstr "Indica almenys un individu."
+
+#: movil
+msgid "La sesión no existe o no es de este equipo."
+msgstr "La sessió no existix o no és d'este equip."
+
+#: movil
+msgid "Tipo de actividad no válido."
+msgstr "Tipus d'activitat no vàlid."
+
+#: movil
+msgid "La lesión no existe o no es de este equipo."
+msgstr "La lesió no existix o no és d'este equip."
+
+#: movil
+msgid "El seguimiento no existe o no es de este equipo."
+msgstr "El seguiment no existix o no és d'este equip."
+
+#: movil
+msgid "La observación no existe o no es de este equipo."
+msgstr "L'observació no existix o no és d'este equip."
+
+#: movil
+msgid "Falta la foto."
+msgstr "Falta la foto."
+
+#: movil
+msgid "La foto no existe o no es de este equipo."
+msgstr "La foto no existix o no és d'este equip."
+
+#: movil
+msgid "Operación no válida."
+msgstr "Operació no vàlida."
+
+#: movil
+msgid "Depende de otro registro que aún no se ha guardado o fue rechazado."
+msgstr "Depén d'un altre registre que encara no s'ha guardat o va ser rebutjat."
+
+#: movil
+msgid "Falta la versión del registro."
+msgstr "Falta la versió del registre."
+
+#: movil
+msgid "Identificador de operación no válido."
+msgstr "Identificador d'operació no vàlid."
+
+#: movil
+msgid "Obligatorio."
+msgstr "Obligatori."
+
+#: movil
+msgid "Número no válido."
+msgstr "Número no vàlid."
+
+#: movil
+#, python-format
+msgid "Solo se pueden anotar los últimos %(n)s días."
+msgstr "Només es poden anotar els últims %(n)s dies."
+
+#: movil
+msgid "El archivo no es una imagen válida."
+msgstr "El fitxer no és una imatge vàlida."
+
+#: movil
+#, python-format
+msgid "Solo se pueden corregir registros de los últimos %(n)s días."
+msgstr "Només es poden corregir registres dels últims %(n)s dies."
+
+#: movil
+msgid "La persona que lo anotó ya no puede trabajar en esta tableta (sin PIN, de baja o sin acceso al equipo)."
+msgstr "La persona que ho va anotar ja no pot treballar en esta tauleta (sense PIN, de baixa o sense accés a l'equip)."
+
+#: movil
+msgid "Tipo de operación desconocido."
+msgstr "Tipus d'operació desconegut."
+
+#: movil
+#, python-format
+msgid "No tienes permiso para esta acción (%(p)s)."
+msgstr "No tens permís per a esta acció (%(p)s)."
+
+#: movil
+msgid "El individuo no es de este equipo o no está activo."
+msgstr "L'individu no és d'este equip o no està actiu."
+
+#: movil
+msgid "La instalación no es de este equipo."
+msgstr "La instal·lació no és d'este equip."
+
+#: movil
+#, python-format
+msgid "%(p)s es obligatorio."
+msgstr "%(p)s és obligatori."
+
+#: movil
+msgid "Destino de la foto no válido."
+msgstr "Destinació de la foto no vàlida."
+
+#: movil
+msgid "Identificador de operación repetido."
+msgstr "Identificador d'operació repetit."
+
+#: movil
+msgid "Otra persona cambió este registro mientras tanto."
+msgstr "Una altra persona ha canviat este registre mentrestant."
+
+#: movil
+msgid "Error inesperado al guardar."
+msgstr "Error inesperat en guardar."
+
+#: movil
+msgid "Referencia no válida."
+msgstr "Referència no vàlida."
+
+#: movil
+msgid "Nivel de conducta no válido."
+msgstr "Nivell de conducta no vàlid."
+
+#: movil
+msgid "Valor no válido."
+msgstr "Valor no vàlid."
+
+#: movil
+msgid "Conducta no válida."
+msgstr "Conducta no vàlida."
+
+#: movil
+msgid "vinculado"
+msgstr "vinculat"
+
+#: movil
+msgid "último contacto"
+msgstr "últim contacte"
+
+#: movil
+msgid "revocado"
+msgstr "revocat"
+
+#: movil
+msgid "tableta"
+msgstr "tauleta"
+
+#: movil
+msgid "tabletas"
+msgstr "tauletes"
+
+#: movil
+msgid "PIN de tableta"
+msgstr "PIN de tauleta"
+
+#: movil
+msgid "operación de tableta"
+msgstr "operació de tauleta"
+
+#: movil
+msgid "operaciones de tabletas"
+msgstr "operacions de tauletes"
+
+#: movil
+msgid "Por ejemplo: Tableta delfines 1."
+msgstr "Per exemple: Tauleta dofins 1."
+
+#: movil
+msgid "Aplicada"
+msgstr "Aplicada"
+
+#: movil
+msgid "Rechazada"
+msgstr "Rebutjada"
+
+#: movil
+msgid "Tabletas sin conexión"
+msgstr "Tauletes sense connexió"
+
+#: movil
+msgid "observación"
+msgstr "observació"
+
+#: movil
+msgid "nota"
+msgstr "nota"
+
+#: movil
+msgid "fotos"
+msgstr "fotos"
+
+#: movil
+msgid "anotada por"
+msgstr "anotada per"
+
+#: movil
+msgid "Observaciones y fotos"
+msgstr "Observacions i fotos"
+
+#: movil
+msgid "Tabletas (trabajo sin conexión)"
+msgstr "Tauletes (treball sense connexió)"
+
+#: movil
+msgid "Tabletas"
+msgstr "Tauletes"
+
+#: movil
+msgid "Trabajo sin conexión"
+msgstr "Treball sense connexió"
+
+#: movil
+msgid "Cada tableta se vincula a un equipo. En la tableta, abre Chrome en la dirección de abajo, elige «Instalar aplicación» en el menú y escribe el código de vinculación que aparece al crear la tableta. Cada persona entra con su PIN (se configura en «Mi PIN de tableta», en el menú de tu cuenta)."
+msgstr "Cada tauleta es vincula a un equip. En la tauleta, obri Chrome en l'adreça de baix, tria «Instal·lar aplicació» en el menú i escriu el codi de vinculació que apareix en crear la tauleta. Cada persona entra amb el seu PIN (es configura en «El meu PIN de tauleta», en el menú del teu compte)."
+
+#: movil
+msgid "Último contacto"
+msgstr "Últim contacte"
+
+#: movil
+msgid "Revocada"
+msgstr "Revocada"
+
+#: movil
+msgid "Vinculada"
+msgstr "Vinculada"
+
+#: movil
+msgid "Pendiente de vincular"
+msgstr "Pendent de vincular"
+
+#: movil
+msgid "Aún no hay tabletas."
+msgstr "Encara no hi ha tauletes."
+
+#: movil
+msgid "Volver a vincular"
+msgstr "Tornar a vincular"
+
+#: movil
+msgid "Nuevo código"
+msgstr "Codi nou"
+
+#: movil
+msgid "¿Revocar la tableta? Dejará de poder enviar y descargar datos. Lo que tenga sin enviar se quedará en ella hasta que se vuelva a vincular."
+msgstr "Revocar la tauleta? Deixarà de poder enviar i descarregar dades. El que tinga sense enviar es quedarà en ella fins que es torne a vincular."
+
+#: movil
+msgid "Revocar"
+msgstr "Revocar"
+
+#: movil
+msgid "Código de vinculación"
+msgstr "Codi de vinculació"
+
+#: movil
+#, python-format
+msgid "Válido durante %(m)s minutos y una sola vez. No se volverá a mostrar."
+msgstr "Vàlid durant %(m)s minuts i una sola vegada. No es tornarà a mostrar."
+
+#: movil
+msgid "En la tableta abre"
+msgstr "En la tauleta obri"
+
+#: movil
+msgid "Última IP"
+msgstr "Última IP"
+
+#: movil
+msgid "Personas que pueden usarla"
+msgstr "Persones que la poden utilitzar"
+
+#: movil
+msgid "Nadie del equipo tiene PIN todavía."
+msgstr "Ningú de l'equip té PIN encara."
+
+#: movil
+msgid "Aparecen quienes tienen acceso al equipo y han configurado su PIN."
+msgstr "Hi apareixen les persones que tenen accés a l'equip i han configurat el seu PIN."
+
+#: movil
+msgid "Últimas operaciones recibidas"
+msgstr "Últimes operacions rebudes"
+
+#: movil
+msgid "Recibida"
+msgstr "Rebuda"
+
+#: movil
+msgid "Anotada"
+msgstr "Anotada"
+
+#: movil
+msgid "Persona"
+msgstr "Persona"
+
+#: movil
+msgid "Operación"
+msgstr "Operació"
+
+#: movil
+msgid "Sin operaciones."
+msgstr "Sense operacions."
+
+#: movil
+msgid "Mi PIN de tableta"
+msgstr "El meu PIN de tauleta"
+
+#: movil
+msgid "Con este PIN te identificas en las tabletas de tu equipo para anotar datos sin conexión. Cada dato queda a tu nombre, así que no lo compartas."
+msgstr "Amb este PIN t'identifiques en les tauletes del teu equip per a anotar dades sense connexió. Cada dada queda al teu nom, així que no el compartisques."
+
+#: movil
+#, python-format
+msgid "Ya tienes un PIN (cambiado el %(f)s). Puedes sustituirlo por otro."
+msgstr "Ja tens un PIN (canviat el %(f)s). Pots substituir-lo per un altre."
+
+#: movil
+msgid "Guardar PIN"
+msgstr "Guardar PIN"
+
+#: movil
+msgid "Quitar el PIN"
+msgstr "Llevar el PIN"
+
+#: movil
+msgid "Dejarás de aparecer en las tabletas tras su próxima sincronización."
+msgstr "Deixaràs d'aparéixer en les tauletes després de la pròxima sincronització."
+
+#: movil
+msgid "¿Quitar tu PIN de tableta?"
+msgstr "Llevar el teu PIN de tauleta?"
+
+#: movil
+msgid "Quitar PIN"
+msgstr "Llevar PIN"
+
+#: movil
+msgid "Sin observaciones."
+msgstr "Sense observacions."

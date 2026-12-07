@@ -101,6 +101,7 @@ TEXTOS = {
     "editar_peso": _("Corregir peso"),
     "peso_kg": _("Peso (kg)"),
     "peso_no_valido": _("El peso no es válido."),
+    "peso_ya_existe": _("Ya hay un peso de ese día: corrígelo en lugar de añadir otro."),
     "peso_fuera_umbral": _("Guardado. Atención: el peso está fuera del umbral."),
     # Observaciones
     "nueva_observacion": _("Nueva observación"),

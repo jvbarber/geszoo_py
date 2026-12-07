@@ -140,3 +140,5 @@ body { font-size: 1.05rem; -webkit-tap-highlight-color: transparent; }
   .gz-teclado { grid-template-columns: repeat(3, 72px); }
   .gz-tecla { width: 72px; height: 72px; }
 }
+/* Icono + texto en los botones (los botones de Tabler son inline-flex). */
+.btn { gap: .4rem; }
