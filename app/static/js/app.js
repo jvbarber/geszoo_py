@@ -68,7 +68,7 @@
 
   const tablaRemota = (el) => {
     const columnas = JSON.parse(document.getElementById(el.dataset.columnasId)?.textContent || "[]");
-    return new Tabulator(el, {
+    el.tabla = new Tabulator(el, {
       ...opcionesComunes,
       ajaxURL: el.dataset.url,
       ajaxConfig: "GET",
@@ -80,10 +80,29 @@
       headerFilterLiveFilterDelay: 500,
       columns: columnas,
     });
+    return el.tabla;
+  };
+
+  // Exportar (CSV/PDF): con los filtros de la página o, en tablas remotas, con los
+  // filtros de cabecera y el orden que haya elegido el usuario.
+  const urlExportacion = (enlace) => {
+    const p = new URLSearchParams(location.search);
+    p.delete("exportar"); p.delete("pagina");
+    const tabla = enlace.dataset.tabla && document.getElementById(enlace.dataset.tabla)?.tabla;
+    if (tabla) {
+      tabla.getHeaderFilters().forEach((f, i) => { p.set(`filter[${i}][field]`, f.field); p.set(`filter[${i}][value]`, f.value); });
+      tabla.getSorters().forEach((s, i) => { p.set(`sort[${i}][field]`, s.field); p.set(`sort[${i}][dir]`, s.dir); });
+    }
+    p.set("exportar", enlace.dataset.exportar);
+    return `${location.pathname}?${p}`;
   };
 
   document.addEventListener("DOMContentLoaded", () => {
     // Selectores que envían su formulario al cambiar (sin JS en línea: lo prohíbe la CSP).
+    document.querySelectorAll("a[data-exportar]").forEach((a) => a.addEventListener("click", () => {
+      a.href = urlExportacion(a);
+    }));
+    document.querySelectorAll("[data-imprimir]").forEach((b) => b.addEventListener("click", () => window.print()));
     document.querySelectorAll("[data-autoenvio]").forEach((s) =>
       s.addEventListener("change", () => s.form?.submit()));
     // Formularios destructivos: piden confirmación antes de enviarse.

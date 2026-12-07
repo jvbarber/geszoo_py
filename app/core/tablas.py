@@ -31,6 +31,8 @@ from django.views import View
 
 from cuentas import ambito
 
+from .exportar import formato_pedido
+
 SI = {"si", "sí", "s", "yes", "y", "1", "true", "x"}
 NO = {"no", "n", "0", "false"}
 
@@ -165,6 +167,8 @@ class TablaRemota(LoginRequiredMixin, View):
         columnas = self.get_columnas()
         if request.GET.get("json"):
             return self.datos(request, columnas)
+        if formato_pedido(request):
+            return self.exportar(request, columnas, formato_pedido(request))
         ctx = {
             "titulo": self.titulo, "columnas": [c.definicion(i) for i, c in enumerate(columnas)],
             "url_datos": request.path + "?json=1", "tam_pagina": self.tam_pagina,
@@ -192,7 +196,8 @@ class TablaRemota(LoginRequiredMixin, View):
                 salida.setdefault(indice, {})[resto.rstrip("]")] = valor
         return [salida[k] for k in sorted(salida, key=lambda x: int(x) if x.isdigit() else 0)]
 
-    def datos(self, request, columnas):
+    def consulta(self, request, columnas):
+        """Queryset con los filtros y el orden que pide Tabulator (también para exportar)."""
         qs = self.filtrar(request, self.base(request))
         por_campo = {f"c{i}": c for i, c in enumerate(columnas)}
         for f in self.parametros(request, "filter"):
@@ -204,7 +209,28 @@ class TablaRemota(LoginRequiredMixin, View):
             col = por_campo.get(s.get("field"))
             if col and col.orden:
                 orden.append(("-" if s.get("dir") == "desc" else "") + col.campo)
-        qs = qs.order_by(*(orden or self.orden_defecto), "-pk")
+        return qs.order_by(*(orden or self.orden_defecto), "-pk")
+
+    def titulo_exportacion(self, request):
+        return str(self.titulo or getattr(self.modelo._meta, "verbose_name_plural", "") or "GesZoo")
+
+    def exportar(self, request, columnas, formato):
+        from .exportar import MAX_FILAS_PDF, Tabla, csv_respuesta, pdf_respuesta
+
+        qs = self.consulta(request, columnas)
+        por_campo = {f"c{i}": c for i, c in enumerate(columnas)}
+        filtros = [(str(por_campo[f["field"]].titulo), f.get("value")) for f in self.parametros(request, "filter")
+                   if f.get("field") in por_campo]
+        titulo = self.titulo_exportacion(request)
+        cabeceras = [c.titulo for c in columnas]
+        if formato == "csv":
+            return csv_respuesta(titulo, cabeceras, ([c.obtener(o) for c in columnas] for o in qs.iterator()))
+        filas = [[c.obtener(o) for c in columnas] for o in qs[:MAX_FILAS_PDF + 1]]
+        return pdf_respuesta(titulo, titulo, [Tabla(cabeceras, filas)], request=request, filtros=filtros,
+                             horizontal=len(columnas) > 6)
+
+    def datos(self, request, columnas):
+        qs = self.consulta(request, columnas)
         try:
             tam = min(max(int(request.GET.get("size", self.tam_pagina)), 5), 200)
             pagina = max(int(request.GET.get("page", 1)), 1)

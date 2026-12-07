@@ -67,5 +67,38 @@
     });
   };
 
-  document.addEventListener("DOMContentLoaded", () => { entrenadores(); steppers(); duraciones(); });
+  const comida = () => {
+    const caja = document.getElementById("comida");
+    if (!caja) return;
+    // «Todo»: rellena los gramos con lo que queda pendiente de esa toma.
+    caja.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-rellenar]");
+      if (b) { const i = document.getElementById(b.dataset.rellenar); if (i) { i.value = b.dataset.valor; i.focus(); } }
+      const q = e.target.closest("[data-quitar-extra]");
+      if (q) { q.closest("[data-extra]").remove(); renumerar(); }
+    });
+    const extras = document.getElementById("extras");
+    const plantilla = document.getElementById("plantilla-extra");
+    const renumerar = () => extras?.querySelectorAll("[data-extra]").forEach((fila, i) =>
+      fila.querySelectorAll("select, input").forEach((el) => { el.name = el.name.replace(/_(\d+|__N__)$/, `_${i + 1}`); }));
+    document.getElementById("anadir-extra")?.addEventListener("click", () => {
+      extras.append(plantilla.content.cloneNode(true));
+      renumerar();
+      extras.lastElementChild.querySelector("select")?.focus();
+    });
+    // Si cambia la fecha de una sesión nueva, se recarga para ver la comida de ese día.
+    const fecha = document.querySelector('input[name="fecha"]');
+    fecha?.addEventListener("change", () => {
+      if (!fecha.value || fecha.value === caja.dataset.fecha) return;
+      if (!document.querySelector('input[name="bloqueo_token"]')) {
+        const url = new URL(location.href);
+        url.searchParams.set("fecha", fecha.value);
+        location.href = url.toString();
+      } else {
+        window.alert(caja.dataset.txtOtroDia);
+      }
+    });
+  };
+
+  document.addEventListener("DOMContentLoaded", () => { entrenadores(); steppers(); duraciones(); comida(); });
 })();

@@ -242,7 +242,7 @@ services:
         - CMD
         - python
         - -c
-        - "import os, ssl, urllib.request as u; tls = os.environ.get('DAPHNE_TLS', 'true') == 'true'; ctx = ssl.create_default_context(cafile='/certs/ca.crt') if tls else None; u.build_opener(u.ProxyHandler({}), u.HTTPSHandler(context=ctx)).open(('https' if tls else 'http') + '://localhost:8000/salud/', timeout=5)"
+        - "import os, ssl, urllib.request as u; tls = os.environ.get('DAPHNE_TLS', 'true') == 'true'; ctx = ssl.create_default_context(cafile='/certs/ca.crt') if tls else None; u.build_opener(u.ProxyHandler({}), u.HTTPSHandler(context=ctx)).open(('https' if tls else 'http') + '://localhost:8000/salud-web/', timeout=5)"
       interval: 10s
       timeout: 10s
       retries: 6

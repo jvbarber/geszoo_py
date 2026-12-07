@@ -6,5 +6,5 @@ app_name = "core"
 
 urlpatterns = [
     path("", views.inicio, name="inicio"),
-    path("salud/", views.salud, name="salud"),
+    path("salud-web/", views.salud, name="salud"),
 ]

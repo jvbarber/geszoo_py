@@ -7,7 +7,7 @@ from django.contrib.auth import logout
 from django.shortcuts import redirect
 from django.urls import reverse
 
-RUTAS_LIBRES = ("/cuenta/", "/salud/", "/static/", "/admin-tecnico/login/")
+RUTAS_LIBRES = ("/cuenta/", "/salud-web/", "/static/", "/admin-tecnico/login/")
 
 
 def tiene_dispositivo(usuario):

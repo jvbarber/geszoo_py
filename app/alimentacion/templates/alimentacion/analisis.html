@@ -1,0 +1,77 @@
+{% extends "base.html" %}{% load i18n static geszoo %}
+{% block titulo %}{% translate "Consumo de alimento" %}{% endblock %}
+{% block migas %}<div class="page-pretitle">{% translate "Alimentación" %}</div>{% endblock %}
+{% block cabecera %}{% translate "Consumo de alimento" %}{% endblock %}
+{% block acciones %}
+  <a class="btn" href="{% url 'alimentacion:hoja' %}"><i class="ti ti-tools-kitchen-2 me-1"></i>{% translate "Alimentación del día" %}</a>
+  {% include "parciales/exportar.html" %}
+{% endblock %}
+{% block contenido %}
+<form method="get" class="card mb-3">
+  <div class="card-body">
+    <div class="gz-filtros mb-2">
+      <select name="equipo" class="form-select" aria-label="{% translate 'Equipo' %}" data-autoenvio>
+        <option value="">{% translate "Todos los equipos" %}</option>
+        {% for e in equipos %}<option value="{{ e.pk }}"{% if e.pk|stringformat:"s" == equipo %} selected{% endif %}>{{ e.nombre }}</option>{% endfor %}
+      </select>
+      <div class="btn-group" role="group" aria-label="{% translate 'Periodo' %}">
+        {% for clave, dias in rangos.items %}<input type="radio" class="btn-check" name="rango" id="r{{ clave }}" value="{{ clave }}"{% if clave == rango and not request.GET.desde %} checked{% endif %} data-autoenvio><label class="btn" for="r{{ clave }}">{% if dias < 365 %}{{ dias }} d{% else %}1 a{% endif %}</label>{% endfor %}
+      </div>
+      <input type="date" name="desde" value="{{ desde|date:'Y-m-d' }}" class="form-control" aria-label="{% translate 'Desde' %}">
+      <input type="date" name="hasta" value="{{ hasta|date:'Y-m-d' }}" class="form-control" aria-label="{% translate 'Hasta' %}">
+      <select name="agrupar" class="form-select" aria-label="{% translate 'Agrupar' %}" data-autoenvio>
+        <option value="dia"{% if agrupar == "dia" %} selected{% endif %}>{% translate "Por día" %}</option>
+        <option value="semana"{% if agrupar == "semana" %} selected{% endif %}>{% translate "Por semana" %}</option>
+        <option value="mes"{% if agrupar == "mes" %} selected{% endif %}>{% translate "Por mes" %}</option>
+      </select>
+      <button class="btn btn-primary" type="submit"><i class="ti ti-refresh me-1"></i>{% translate "Ver" %}</button>
+    </div>
+    <details{% if elegidos %} open{% endif %}>
+      <summary class="text-secondary small mb-2">{% translate "Elegir individuos concretos" %}{% if elegidos %} ({{ elegidos|length }}){% endif %}</summary>
+      <div class="d-flex flex-wrap gap-1">{% for i in todos %}<input type="checkbox" class="btn-check" name="individuo" value="{{ i.pk }}" id="i{{ i.pk }}"{% if i.pk in elegidos %} checked{% endif %}><label class="btn btn-sm" for="i{{ i.pk }}">{{ i.nombre }}</label>{% endfor %}</div>
+    </details>
+  </div>
+</form>
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-naranja"><i class="ti ti-percentage"></i></span><div><div class="gz-kpi-valor">{{ kpis.pct|default_if_none:"–" }} %</div><div class="gz-kpi-texto">{% translate "Consumo medio" %}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-verde"><i class="ti ti-fish"></i></span><div><div class="gz-kpi-valor">{{ kpis.consumido_kg|floatformat:0 }} kg</div><div class="gz-kpi-texto">{% blocktranslate with p=kpis.pautado_kg|floatformat:0 %}consumidos de {{ p }} kg{% endblocktranslate %}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-ambar"><i class="ti ti-flame"></i></span><div><div class="gz-kpi-valor">{{ kpis.kcal_dia|floatformat:0 }}</div><div class="gz-kpi-texto">{% translate "kcal consumidas al día" %}</div></div></div></div>
+  <div class="col-6 col-lg"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-rojo"><i class="ti ti-alert-triangle"></i></span><div><div class="gz-kpi-valor">{{ kpis.bajos }}</div><div class="gz-kpi-texto">{% blocktranslate %}días-individuo bajo el {{ umbral }} %{% endblocktranslate %}</div></div></div></div>
+</div>
+
+{{ graficos|json_script:"datos-consumo" }}
+<div class="row row-cards">
+  <div class="col-12 col-xl-8"><div class="card h-100">
+    <div class="card-header"><h3 class="card-title">{% translate "Consumo sobre lo pautado (%)" %}</h3></div>
+    <div class="card-body"><canvas id="g-pct" height="120"></canvas></div>
+  </div></div>
+  <div class="col-12 col-xl-4"><div class="card h-100">
+    <div class="card-header"><h3 class="card-title">{% translate "Consumo por alimento (kg)" %}</h3></div>
+    <div class="card-body"><canvas id="g-alimentos" height="220"></canvas></div>
+  </div></div>
+  <div class="col-12"><div class="card">
+    <div class="card-header"><h3 class="card-title">{% translate "kcal pautadas y consumidas" %}</h3></div>
+    <div class="card-body"><canvas id="g-kcal" height="70"></canvas></div>
+  </div></div>
+</div>
+
+<div class="card mt-3">
+  <div class="card-header"><h3 class="card-title">{% translate "Por individuo" %}</h3><div class="card-actions small text-secondary">{% translate "Primero los que menos comen" %}</div></div>
+  <div class="list-group list-group-flush">
+    {% for f in tabla %}
+    <a class="list-group-item list-group-item-action" href="{% url 'individuos:ficha' f.individuo.pk %}#alimentacion">
+      <div class="row g-2 align-items-center">
+        <div class="col-12 col-md-4 d-flex align-items-center gap-2">{% avatar f.individuo "sm" %}<div class="min-w-0"><div class="fw-bold text-truncate">{{ f.individuo.nombre }}</div><div class="small text-secondary text-truncate">{{ f.individuo.especie }}</div></div></div>
+        <div class="col-8 col-md-5"><progress class="gz-progreso{% if f.tono != 'ok' %} naranja{% endif %}" max="100" value="{{ f.pct|default:0 }}">{{ f.pct }} %</progress>
+          <div class="small text-secondary mt-1">{{ f.consumido_kg|floatformat:1 }} / {{ f.pautado_kg|floatformat:1 }} kg</div></div>
+        <div class="col-2 col-md-1 text-end"><span class="gz-chip {{ f.tono }}">{{ f.pct|default_if_none:"–" }} %</span></div>
+        <div class="col-2 col-md-2 text-end small">{% if f.bajos %}<span class="text-danger fw-bold">{% blocktranslate count n=f.bajos %}{{ n }} día bajo{% plural %}{{ n }} días bajos{% endblocktranslate %}</span>{% else %}<span class="text-secondary">—</span>{% endif %}</div>
+      </div>
+    </a>
+    {% empty %}<div class="list-group-item text-secondary">{% translate "Sin datos para los filtros elegidos." %}</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block js %}<script src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script><script src="{% static 'js/consumo.js' %}"></script>{% endblock %}

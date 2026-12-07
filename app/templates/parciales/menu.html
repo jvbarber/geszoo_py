@@ -19,8 +19,8 @@
 
         <li class="gz-menu-seccion">{% translate "Animales" %}</li>
         {% if "individuos.ver" in p %}<li class="nav-item{% if seccion == 'individuos' %} active{% endif %}"><a class="nav-link" href="{% url 'individuos:lista' %}"><span class="nav-link-icon"><i class="ti ti-paw"></i></span><span class="nav-link-title">{% translate "Individuos" %}</span></a></li>{% endif %}
-        {% if "peso.ver" in p %}<li class="nav-item{% if seccion == 'salud' and vista == 'pesos' %} active{% endif %}"><a class="nav-link" href="{% url 'salud:pesos' %}"><span class="nav-link-icon"><i class="ti ti-scale"></i></span><span class="nav-link-title">{% translate "Pesos" %}</span></a></li>{% endif %}
-        {% if "medicacion.ver" in p %}<li class="nav-item{% if seccion == 'salud' and vista != 'pesos' %} active{% endif %}"><a class="nav-link" href="{% url 'salud:pautas' %}"><span class="nav-link-icon"><i class="ti ti-pill"></i></span><span class="nav-link-title">{% translate "Medicación activa" %}</span></a></li>{% endif %}
+        {% if "fichas_medicas.ver" in p or "medicacion.ver" in p or "peso.ver" in p %}<li class="nav-item{% if seccion == 'salud' %} active{% endif %}"><a class="nav-link" href="{% url 'salud:panel' %}"><span class="nav-link-icon"><i class="ti ti-heartbeat"></i></span><span class="nav-link-title">{% translate "Salud" %}</span></a></li>{% endif %}
+        {% if "alimentacion.ver" in p %}<li class="nav-item{% if seccion == 'alimentacion' and vista == 'analisis' %} active{% endif %}"><a class="nav-link" href="{% url 'alimentacion:analisis' %}"><span class="nav-link-icon"><i class="ti ti-chart-bar"></i></span><span class="nav-link-title">{% translate "Consumo de alimento" %}</span></a></li>{% endif %}
         {% if "alimentacion.ver" in p %}<li class="nav-item{% if seccion == 'alimentacion' and vista == 'diario' %} active{% endif %}"><a class="nav-link" href="{% url 'alimentacion:diario' %}"><span class="nav-link-icon"><i class="ti ti-fish"></i></span><span class="nav-link-title">{% translate "Diario de alimentación" %}</span></a></li>{% endif %}
 
         <li class="gz-menu-seccion">{% translate "Instalaciones" %}</li>

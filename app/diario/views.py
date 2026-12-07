@@ -11,6 +11,7 @@ import datetime as dt
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.db import transaction
 from django.db.models import Avg, Count, Prefetch, Q
 from django.db.models.functions import TruncWeek
 from django.http import Http404, JsonResponse
@@ -85,7 +86,7 @@ def dia(request):
 
 # --- Formulario de sesión ------------------------------------------------------------------
 def _contexto_formulario(request, individuo, form, config, filas=None, valores=None, errores_valores=None,
-                         errores=None, sesion=None, token=None):
+                         errores=None, sesion=None, token=None, comida=None):
     posibles = list(servicios.entrenadores_posibles(individuo))
     roles = list(servicios.roles_posibles(individuo.empresa))
     if filas is None:
@@ -105,10 +106,35 @@ def _contexto_formulario(request, individuo, form, config, filas=None, valores=N
     for info, comps in config.por_bloque():
         bloques.append({"info": info, "comportamientos": [
             {"obj": c, "valor": valores.get(c.pk), "error": (errores_valores or {}).get(c.pk)} for c in comps]})
-    return {"individuo": individuo, "form": form, "config": config, "entrenadores": posibles, "roles": roles,
-            "filas": filas_form, "bloques": bloques, "errores": errores or [], "sesion": sesion,
-            "bloqueo_token": token, "max_filas": config.entrenadores_max,
-            "siguiente": _siguiente_individuo(individuo, form)}
+    ctx = {"individuo": individuo, "form": form, "config": config, "entrenadores": posibles, "roles": roles,
+           "filas": filas_form, "bloques": bloques, "errores": errores or [], "sesion": sesion,
+           "bloqueo_token": token, "max_filas": config.entrenadores_max,
+           "siguiente": _siguiente_individuo(individuo, form)}
+    ctx.update(_contexto_comida(request, individuo, form, sesion, comida))
+    return ctx
+
+
+def _contexto_comida(request, individuo, form, sesion, comida=None):
+    """Tomas del día del individuo para anotar la comida dada en la sesión."""
+    from alimentacion.models import Alimento
+
+    if not request.user.puede("alimentacion", "ver"):
+        return {}
+    fecha = sesion.fecha if sesion is not None else (parse_date(str(form["fecha"].value() or "")) or
+                                                     timezone.localdate())
+    registros = servicios.registros_del_dia(individuo, fecha)
+    propios = {a.registro_id: a.gramos for a in sesion.alimentos.all()} if sesion is not None else {}
+    dados, extras = comida if comida is not None else (propios, [])
+    filas = []
+    for r in registros:
+        de_esta = propios.get(r.pk, 0)
+        otros = (r.consumido_g or 0) - de_esta          # lo consumido sin contar esta sesión
+        pendiente = max(0, r.pautado_g - otros)
+        filas.append({"r": r, "valor": dados.get(r.pk, ""), "otros": otros, "pendiente": pendiente,
+                      "pct": round(float(otros) / float(r.pautado_g) * 100) if r.pautado_g else None})
+    return {"comida_fecha": fecha, "comida_filas": filas, "comida_extras": extras,
+            "puede_comida": request.user.puede("alimentacion", "editar"),
+            "alimentos": list(Alimento.objects.para(individuo.empresa).order_by("nombre"))}
 
 
 def _siguiente_individuo(individuo, form):
@@ -123,17 +149,35 @@ def _procesar(request, individuo, sesion, config, token=None):
     valores, errores_valores = servicios.leer_valores(request.POST, config.comportamientos)
     errores = servicios.validar_entrenadores(filas, config, servicios.entrenadores_posibles(individuo),
                                              servicios.roles_posibles(individuo.empresa))
+    comida = None
+    if request.user.puede("alimentacion", "editar"):
+        from alimentacion.models import Alimento
+
+        fecha = sesion.fecha if sesion.pk else (parse_date(request.POST.get("fecha_comida") or "") or None)
+        registros = servicios.registros_del_dia(individuo, fecha) if fecha else []
+        dados, extras, errores_comida = servicios.leer_comida(request.POST, registros,
+                                                               Alimento.objects.para(individuo.empresa))
+        comida = (dados, extras)
+        errores += errores_comida
     if form.is_valid() and not errores and not errores_valores:
         obj = form.save(commit=False)
         obj.individuo = individuo
-        try:
-            servicios.guardar(obj, form.cleaned_data.get("version_leida"), request.user, filas, valores)
-        except ConflictoVersion:
-            errores.append(MENSAJE_CONFLICTO)
+        if comida and (comida[0] or comida[1]) and fecha and obj.fecha != fecha:
+            errores.append(_("Has cambiado la fecha: la comida anotada era de otro día. Quítala o vuelve a "
+                             "abrir la sesión con la fecha correcta."))
         else:
-            return obj, None
+            try:
+                with transaction.atomic():
+                    servicios.guardar(obj, form.cleaned_data.get("version_leida"), request.user, filas, valores)
+                    tocados = servicios.aplicar_comida(obj, dict(comida[0]), comida[1], request.user) \
+                        if comida is not None else []
+            except ConflictoVersion:
+                errores.append(MENSAJE_CONFLICTO)
+            else:
+                servicios.avisar_hoja(tocados)
+                return obj, None
     return None, _contexto_formulario(request, individuo, form, config, filas, valores, errores_valores, errores,
-                                      sesion if sesion.pk else None, token)
+                                      sesion if sesion.pk else None, token, comida)
 
 
 def _destino_tras_guardar(request, obj):
@@ -210,6 +254,8 @@ def sesion(request, pk):
     otras = SesionDiario.objects.filter(individuo=s.individuo, fecha=s.fecha).order_by("numero")
     return render(request, "diario/sesion.html", {
         "s": s, "bloques": bloques, "otras": otras,
+        "comida": s.alimentos.select_related("registro__alimento") if request.user.puede("alimentacion", "ver")
+        else None,
         "participantes": s.participantes.select_related("personal", "rol")})
 
 
@@ -222,7 +268,10 @@ def sesion_borrar(request, pk):
         messages.error(request, MENSAJE_BLOQUEADO)
         return redirect(s.get_absolute_url())
     destino = reverse("diario:dia") + f"?equipo={s.equipo_id}&fecha={s.fecha:%Y-%m-%d}"
-    s.delete()
+    with transaction.atomic():
+        tocados = servicios.retirar_comida(s, request.user)
+        s.delete()
+    servicios.avisar_hoja([r for r in tocados if r.pk])
     messages.success(request, _("Sesión borrada."))
     return redirect(destino)
 

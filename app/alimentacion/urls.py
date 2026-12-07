@@ -1,10 +1,11 @@
 from django.urls import path
 
-from . import views
+from . import analisis, views
 
 app_name = "alimentacion"
 
 urlpatterns = [
+    path("analisis/", analisis.analisis, name="analisis"),
     path("hoja/", views.hoja, name="hoja"),
     path("hoja/anotar/", views.anotar, name="anotar"),
     path("hoja/completar/", views.completar_toma, name="completar"),

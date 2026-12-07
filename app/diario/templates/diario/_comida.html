@@ -1,0 +1,62 @@
+{% load i18n %}
+{% if comida_filas is not None %}
+<div class="card gz-bloque bloque-alimentacion mb-3" id="comida" data-fecha="{{ comida_fecha|date:'Y-m-d' }}"
+     data-txt-otro-dia="{% translate 'La comida que ves es del día original de la sesión. Si cambias la fecha, guarda primero y vuelve a abrirla.' %}">
+  <input type="hidden" name="fecha_comida" value="{{ comida_fecha|date:'Y-m-d' }}">
+  <div class="card-header">
+    <h3 class="card-title"><i class="ti ti-tools-kitchen-2 me-2"></i>{% translate "Comida en la sesión" %}</h3>
+    <div class="card-actions small text-secondary">{{ comida_fecha|date:"l j F" }}</div>
+  </div>
+  <div class="card-body py-2">
+    {% if not puede_comida %}<div class="small text-secondary mb-2">{% translate "No tienes permiso para anotar alimentación; solo se muestra lo pautado." %}</div>{% endif %}
+    {% for f in comida_filas %}
+    <div class="gz-comportamiento">
+      <div class="gz-c-nombre">
+        <strong>{{ f.r.alimento }}</strong>
+        <small>{{ f.r.toma }}{% if f.r.hora %} · {{ f.r.hora|time:"H:i" }}{% endif %} ·
+          {% if f.r.pautado_g %}{% blocktranslate with c=f.otros|floatformat:"-1" p=f.r.pautado_g|floatformat:"-1" %}{{ c }} de {{ p }} g dados{% endblocktranslate %}{% else %}{% translate "extra" %}{% endif %}</small>
+        {% if f.pct is not None %}<progress class="gz-progreso naranja mt-1" max="100" value="{{ f.pct }}">{{ f.pct }} %</progress>{% endif %}
+      </div>
+      {% if puede_comida %}
+      <div class="d-flex align-items-center gap-1">
+        {% if f.pendiente %}<button type="button" class="btn btn-sm btn-outline-warning d-none d-sm-inline-flex" data-rellenar="comida_{{ f.r.pk }}" data-valor="{{ f.pendiente|stringformat:'s' }}" title="{% translate 'Dar todo lo pendiente' %}">{% translate "Todo" %}</button>{% endif %}
+        <div class="input-group input-group-flat gz-gramos">
+          <input type="text" inputmode="decimal" name="comida_{{ f.r.pk }}" id="comida_{{ f.r.pk }}" value="{{ f.valor|stringformat:'s' }}" class="form-control text-end fw-bold" placeholder="0" aria-label="{% translate 'Gramos dados' %} · {{ f.r.alimento }}">
+          <span class="input-group-text">g</span>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    {% empty %}
+    <div class="text-secondary small py-2">{% translate "No hay tomas pautadas para este día. Puedes anotar un extra." %}</div>
+    {% endfor %}
+
+    {% if puede_comida %}
+    <div id="extras" class="d-flex flex-column gap-2 mt-2">
+      {% for alimento_id, gramos in comida_extras %}
+      <div class="gz-entrenador" data-extra>
+        <select name="extra_alimento_{{ forloop.counter }}" class="form-select" aria-label="{% translate 'Alimento' %}">
+          <option value="">{% translate "— Alimento —" %}</option>
+          {% for a in alimentos %}<option value="{{ a.pk }}"{% if a.pk == alimento_id %} selected{% endif %}>{{ a.nombre }}</option>{% endfor %}
+        </select>
+        <div class="input-group input-group-flat gz-gramos"><input type="text" inputmode="decimal" name="extra_gramos_{{ forloop.counter }}" value="{{ gramos|stringformat:'s' }}" class="form-control text-end fw-bold" placeholder="0" aria-label="{% translate 'Gramos' %}"><span class="input-group-text">g</span></div>
+        <button type="button" class="btn btn-icon btn-ghost-danger" data-quitar-extra aria-label="{% translate 'Quitar' %}"><i class="ti ti-x"></i></button>
+      </div>
+      {% endfor %}
+    </div>
+    <template id="plantilla-extra">
+      <div class="gz-entrenador" data-extra>
+        <select name="extra_alimento___N__" class="form-select" aria-label="{% translate 'Alimento' %}">
+          <option value="">{% translate "— Alimento —" %}</option>
+          {% for a in alimentos %}<option value="{{ a.pk }}">{{ a.nombre }}</option>{% endfor %}
+        </select>
+        <div class="input-group input-group-flat gz-gramos"><input type="text" inputmode="decimal" name="extra_gramos___N__" class="form-control text-end fw-bold" placeholder="0" aria-label="{% translate 'Gramos' %}"><span class="input-group-text">g</span></div>
+        <button type="button" class="btn btn-icon btn-ghost-danger" data-quitar-extra aria-label="{% translate 'Quitar' %}"><i class="ti ti-x"></i></button>
+      </div>
+    </template>
+    <button type="button" class="btn btn-sm btn-outline-warning w-100 mt-2" id="anadir-extra"><i class="ti ti-plus me-1"></i>{% translate "Añadir comida extra" %}</button>
+    <div class="small text-secondary mt-2"><i class="ti ti-info-circle me-1"></i>{% translate "Lo que anotes aquí se suma a la alimentación del día del individuo." %}</div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}

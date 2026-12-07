@@ -203,3 +203,22 @@ class ValorComportamiento(models.Model):
     class Meta:
         constraints = [models.UniqueConstraint(fields=["sesion", "comportamiento"], name="valor_unico")]
         indexes = [models.Index(fields=["comportamiento", "sesion"])]
+
+
+class AlimentoSesion(models.Model):
+    """Comida dada durante una sesión del diario. Cada línea suma lo dado al registro de
+    alimentación del día (la toma pautada o una toma «Entreno» si es un extra), de modo
+    que la alimentación del día refleja lo que se da en los entrenos sin salir del diario."""
+
+    sesion = models.ForeignKey(SesionDiario, on_delete=models.CASCADE, related_name="alimentos")
+    registro = models.ForeignKey("alimentacion.RegistroAlimentacion", on_delete=models.CASCADE,
+                                 related_name="aportes_sesion", verbose_name=_("toma"))
+    gramos = models.DecimalField(_("gramos"), max_digits=9, decimal_places=1)
+
+    class Meta:
+        verbose_name = _("comida en la sesión")
+        verbose_name_plural = _("comida en las sesiones")
+        constraints = [models.UniqueConstraint(fields=["sesion", "registro"], name="alimento_sesion_unico")]
+
+    def __str__(self):
+        return f"{self.registro.alimento} · {self.gramos} g"

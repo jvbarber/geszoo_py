@@ -1,12 +1,19 @@
 from django.urls import path
 
-from . import views
+from . import pesos, views, vistas_panel
 
 app_name = "salud"
 
 urlpatterns = [
-    path("pautas/", views.PautasActivas.as_view(), name="pautas"),
-    path("pesos/", views.ListaPesos.as_view(), name="pesos"),
+    path("", vistas_panel.panel, name="panel"),
+    path("lesiones/", vistas_panel.Lesiones.as_view(), name="lesiones"),
+    path("registros/", vistas_panel.Registros.as_view(), name="registros"),
+    path("pautas/", vistas_panel.medicacion, name="pautas"),
+    path("pautas/tabla/", views.PautasActivas.as_view(), name="pautas_tabla"),
+    path("pesos/", pesos.panel, name="pesos"),
+    path("pesos/tabla/", views.ListaPesos.as_view(), name="pesos_tabla"),
+    path("pesos/toma/", pesos.toma, name="pesos_toma"),
+    path("pesos/graficos/", pesos.graficos, name="pesos_graficos"),
     path("individuo/<int:pk>/peso/", views.NuevoPeso.as_view(), name="nuevo_peso"),
     path("individuo/<int:pk>/umbral/", views.NuevoUmbral.as_view(), name="nuevo_umbral"),
     path("individuo/<int:pk>/registro/", views.NuevoRegistro.as_view(), name="nuevo_registro"),

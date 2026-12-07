@@ -1,0 +1,54 @@
+{% extends "base.html" %}{% load i18n static geszoo %}
+{% block titulo %}{% translate "Evolución del peso" %}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'salud:pesos' %}"><i class="ti ti-arrow-left"></i> {% translate "Pesos" %}</a></div>{% endblock %}
+{% block cabecera %}{% translate "Evolución del peso" %}{% endblock %}
+{% block acciones %}{% include "parciales/exportar.html" %}{% endblock %}
+{% block contenido %}
+<form method="get" class="card mb-3" id="filtros-pesos">
+  <div class="card-body">
+    <div class="gz-filtros mb-2">
+      <select name="equipo" class="form-select" aria-label="{% translate 'Equipo' %}" data-autoenvio>
+        <option value="">{% translate "Elegir individuos" %}</option>
+        {% for e in equipos %}<option value="{{ e.pk }}"{% if e.pk|stringformat:"s" == equipo %} selected{% endif %}>{% translate "Equipo" %}: {{ e.nombre }}</option>{% endfor %}
+      </select>
+      <div class="btn-group" role="group" aria-label="{% translate 'Periodo' %}">
+        {% for clave, dias in rangos.items %}<input type="radio" class="btn-check" name="rango" id="r{{ clave }}" value="{{ clave }}"{% if clave == rango %} checked{% endif %} data-autoenvio><label class="btn" for="r{{ clave }}">{% if dias < 365 %}{{ dias }} d{% else %}{% widthratio dias 365 1 %} a{% endif %}</label>{% endfor %}
+      </div>
+      <input type="date" name="desde" value="{{ desde|date:'Y-m-d' }}" class="form-control" aria-label="{% translate 'Desde' %}">
+      <input type="date" name="hasta" value="{{ hasta|date:'Y-m-d' }}" class="form-control" aria-label="{% translate 'Hasta' %}">
+      <button class="btn btn-primary" type="submit"><i class="ti ti-refresh me-1"></i>{% translate "Ver" %}</button>
+    </div>
+    {% if not equipo %}
+    <details{% if not elegidos %} open{% endif %}>
+      <summary class="text-secondary small mb-2">{% blocktranslate count n=elegidos|length %}{{ n }} individuo elegido (máx. 20){% plural %}{{ n }} individuos elegidos (máx. 20){% endblocktranslate %}</summary>
+      <div class="d-flex flex-wrap gap-1">
+        {% for i in todos %}<input type="checkbox" class="btn-check" name="individuo" value="{{ i.pk }}" id="i{{ i.pk }}"{% if i.pk in elegidos %} checked{% endif %}><label class="btn btn-sm" for="i{{ i.pk }}">{{ i.nombre }}</label>{% endfor %}
+      </div>
+    </details>
+    {% endif %}
+  </div>
+</form>
+
+{{ series_json|json_script:"datos-pesos" }}
+<div class="row row-cards" id="graficos-pesos" data-txt-kg="kg">
+  {% for s in series %}
+  <div class="col-12 col-lg-6">
+    <div class="card h-100">
+      <div class="card-header">
+        <h3 class="card-title">{{ s.nombre }}</h3>
+        <div class="card-actions d-flex gap-2 small">
+          <span class="gz-chip">{{ s.ultimo|floatformat:"-2" }} kg</span>
+          <span class="gz-chip {% if s.cambio > 0 %}ok{% elif s.cambio < 0 %}aviso{% endif %}">{{ s.cambio|floatformat:1 }} %</span>
+        </div>
+      </div>
+      <div class="card-body"><canvas data-serie="{{ forloop.counter0 }}" height="150"></canvas>
+        <div class="d-flex justify-content-between small text-secondary mt-2"><span>{% translate "Mín." %} {{ s.min|floatformat:"-2" }} kg</span><span>{% blocktranslate count n=s.n %}{{ n }} pesaje{% plural %}{{ n }} pesajes{% endblocktranslate %}</span><span>{% translate "Máx." %} {{ s.max|floatformat:"-2" }} kg</span></div>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="empty"><div class="empty-icon"><i class="ti ti-chart-line"></i></div><p class="empty-title">{% translate "No hay pesajes en este periodo" %}</p></div></div>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block js %}<script src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script><script src="{% static 'js/pesos_graficos.js' %}"></script>{% endblock %}

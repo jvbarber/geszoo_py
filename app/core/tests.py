@@ -18,4 +18,4 @@ class VersionadoTests(TestCase):
         self.assertEqual(HistorialCambio.objects.filter(objeto_id=e.pk).count(), 2)
 
     def test_salud(self):
-        self.assertEqual(self.client.get("/salud/").status_code, 200)
+        self.assertEqual(self.client.get("/salud-web/").status_code, 200)

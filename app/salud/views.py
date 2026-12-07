@@ -220,6 +220,9 @@ class PautasActivas(TablaRemota):
     def filtrar(self, request, qs):
         return qs.filter(estado="activa")
 
+    def contexto(self, request):
+        return {"miga": _("Salud"), "subnav": "salud/_nav.html"}
+
 
 class ListaPesos(TablaRemota):
     modelo = Peso
@@ -237,6 +240,9 @@ class ListaPesos(TablaRemota):
         Columna("peso_kg", gettext_lazy("Peso (kg)"), "numero", prioridad=0),
         Columna("notas", gettext_lazy("Notas")),
     ]
+
+    def contexto(self, request):
+        return {"miga": _("Salud"), "subnav": "salud/_nav.html"}
 
 
 @login_required

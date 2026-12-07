@@ -1,0 +1,54 @@
+{% extends "base.html" %}{% load i18n geszoo %}
+{% block titulo %}{% translate "Medicación y suplementación activas" %}{% endblock %}
+{% block migas %}<div class="page-pretitle">{% translate "Salud" %}</div>{% endblock %}
+{% block cabecera %}{% translate "Medicación y suplementación activas" %}{% endblock %}
+{% block acciones %}
+  <a class="btn" href="{% url 'salud:pautas_tabla' %}"><i class="ti ti-table me-1"></i>{% translate "Ver como tabla" %}</a>
+  {% include "parciales/exportar.html" %}
+{% endblock %}
+{% block contenido %}
+{% include "salud/_nav.html" %}
+<div class="row g-3 mb-3">
+  <div class="col-6 col-md-3"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-rojo"><i class="ti ti-pill"></i></span><div><div class="gz-kpi-valor">{{ n_pautas }}</div><div class="gz-kpi-texto">{% translate "Pautas activas" %}</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-ambar"><i class="ti ti-clock"></i></span><div><div class="gz-kpi-valor">{{ pendientes }}</div><div class="gz-kpi-texto">{% translate "Tomas pendientes hoy" %}</div></div></div></div>
+  <div class="col-12 col-md-6">
+    <form method="get" class="card card-body h-100 justify-content-center"><div class="gz-filtros">
+      <div class="input-icon"><span class="input-icon-addon"><i class="ti ti-search"></i></span><input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% translate 'Individuo o producto…' %}" aria-label="{% translate 'Buscar' %}"></div>
+      <select name="tipo" class="form-select" data-autoenvio aria-label="{% translate 'Tipo' %}"><option value="">{% translate "Todo" %}</option>{% for c, n in tipos %}<option value="{{ c }}"{% if c == tipo %} selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+    </div></form>
+  </div>
+</div>
+<div class="row row-cards">
+  {% for ind, pautas in grupos %}
+  <div class="col-12 col-md-6 col-xl-4">
+    <div class="card h-100">
+      <div class="card-header gap-2">
+        <a href="{% url 'individuos:ficha' ind.pk %}#medicacion">{% avatar ind "md" %}</a>
+        <div class="min-w-0"><a class="fw-bold text-reset d-block text-truncate" href="{% url 'individuos:ficha' ind.pk %}#medicacion">{{ ind.nombre }}</a><div class="small text-secondary text-truncate">{{ ind.especie }} · {{ ind.equipo.nombre }}</div></div>
+      </div>
+      <div class="list-group list-group-flush">
+        {% for p in pautas %}
+        <div class="list-group-item">
+          <div class="d-flex align-items-start gap-2">
+            <span class="gz-kpi-icono {% if p.tipo == 'medicacion' %}gz-tono-rojo{% else %}gz-tono-verde{% endif %} flex-shrink-0"><i class="ti {% if p.tipo == 'medicacion' %}ti-pill{% else %}ti-leaf{% endif %}"></i></span>
+            <div class="flex-fill min-w-0">
+              <div class="fw-bold">{{ p.producto }}</div>
+              <div class="small">{{ p.pauta_texto }}{% if p.toma %} · {% translate "con" %} {{ p.toma }}{% endif %}</div>
+              <div class="small text-secondary">{{ p.get_via_display }} · {% translate "desde" %} {{ p.fecha_inicio|date:"SHORT_DATE_FORMAT" }}{% if p.fecha_fin %} · {% blocktranslate count n=p.dias_restantes %}queda {{ n }} día{% plural %}quedan {{ n }} días{% endblocktranslate %}{% else %} · {% translate "sin fin" %}{% endif %}</div>
+              {% if p.motivo %}<div class="small text-secondary fst-italic text-truncate">{{ p.motivo }}</div>{% endif %}
+              {% if p.hoy %}<div class="d-flex flex-wrap gap-1 mt-2">{% for a in p.hoy %}
+                {% if a.administrada %}<span class="gz-chip ok"><i class="ti ti-check"></i>{{ a.hora_real|time:"H:i" }}</span>{% elif a.administrada is False %}<span class="gz-chip alerta"><i class="ti ti-x"></i>{% translate "No dada" %}</span>{% else %}<span class="gz-chip aviso"><i class="ti ti-clock"></i>{% translate "Pendiente" %}</span>{% endif %}
+              {% endfor %}</div>{% endif %}
+            </div>
+            {% if "medicacion.editar" in permisos %}<a class="btn btn-sm btn-icon btn-ghost-secondary" href="{% url 'salud:editar_pauta' p.pk %}" title="{% translate 'Modificar' %}" aria-label="{% translate 'Modificar' %}"><i class="ti ti-pencil"></i></a>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="empty"><div class="empty-icon"><i class="ti ti-pill"></i></div><p class="empty-title">{% translate "No hay medicación ni suplementación activa" %}</p></div></div>
+  {% endfor %}
+</div>
+{% endblock %}
