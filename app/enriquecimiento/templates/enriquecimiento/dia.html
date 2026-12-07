@@ -1,0 +1,69 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Registro del día" %} · {% translate "Enriquecimiento" %}{% endblock %}
+{% block migas %}<div class="page-pretitle">{% translate "Enriquecimiento" %}</div>{% endblock %}
+{% block cabecera %}{% translate "Registro del día" %}{% endblock %}
+{% block acciones %}{% include "parciales/exportar.html" with sin_csv=1 sin_pdf=1 %}{% endblock %}
+{% block contenido %}
+{% include "enriquecimiento/_nav.html" %}
+<div class="card mb-3"><div class="card-body">
+  <form method="get" class="row g-2 align-items-center">
+    <div class="col-12 col-md-auto"><div class="btn-group w-100">
+      <a class="btn btn-icon" href="?fecha={{ anterior|date:'Y-m-d' }}&equipo={{ equipo }}" aria-label="{% translate 'Día anterior' %}"><i class="ti ti-chevron-left"></i></a>
+      <input type="date" name="fecha" value="{{ fecha|date:'Y-m-d' }}" class="form-control rounded-0 text-center fw-bold" data-autoenvio aria-label="{% translate 'Fecha' %}">
+      <a class="btn btn-icon" href="?fecha={{ siguiente|date:'Y-m-d' }}&equipo={{ equipo }}" aria-label="{% translate 'Día siguiente' %}"><i class="ti ti-chevron-right"></i></a>
+    </div></div>
+    {% if fecha != hoy %}<div class="col-auto"><a class="btn btn-ghost-primary" href="?equipo={{ equipo }}">{% translate "Hoy" %}</a></div>{% endif %}
+    <div class="col-12 col-md"><select name="equipo" class="form-select" data-autoenvio aria-label="{% translate 'Equipo' %}"><option value="">{% translate "Todos los equipos" %}</option>{% for e in equipos %}<option value="{{ e.pk }}"{% if e.pk|stringformat:"s" == equipo %} selected{% endif %}>{{ e.nombre }}</option>{% endfor %}</select></div>
+    <div class="col-12 col-md-4">
+      <div class="d-flex justify-content-between small fw-bold mb-1"><span class="text-capitalize">{{ fecha|date:"l j F" }}</span><span class="text-secondary">{% blocktranslate %}{{ hechas }} de {{ total }} anotadas{% endblocktranslate %}</span></div>
+      <progress class="gz-progreso" max="100" value="{{ pct }}">{{ pct }} %</progress>
+    </div>
+  </form>
+</div></div>
+
+<form method="post">{% csrf_token %}
+<input type="hidden" name="fecha" value="{{ fecha|date:'Y-m-d' }}">
+{% for plan, sesiones in grupos %}
+<h3 class="mt-3 mb-2"><a class="text-reset" href="{{ plan.get_absolute_url }}">{{ plan.nombre }}</a> <span class="small text-secondary fw-normal">· {{ plan.equipo|default:plan.division }}</span></h3>
+<div class="row row-cards">
+  {% for s in sesiones %}
+  <div class="col-12 col-md-6 col-xl-4">
+    <div class="card h-100 gz-enr tipo-borde-{{ s.actividad.tipo }}">
+      <div class="card-body">
+        <div class="d-flex align-items-start gap-2 mb-2">
+          <span class="gz-kpi-icono tipo-{{ s.actividad.tipo }}"><i class="ti {% for c, i in iconos.items %}{% if c == s.actividad.tipo %}{{ i }}{% endif %}{% endfor %}"></i></span>
+          <div class="min-w-0 flex-fill"><div class="fw-bold">{{ s.actividad.nombre }}</div><div class="small text-secondary">{{ s.actividad.get_tipo_display }}{% if s.actividad.duracion_min %} · {{ s.actividad.duracion_min }} min{% endif %}</div></div>
+        </div>
+        {% if s.actividad.descripcion %}<p class="small mb-1">{{ s.actividad.descripcion|truncatechars:160 }}</p>{% endif %}
+        {% if s.actividad.materiales %}<p class="small text-secondary mb-2"><i class="ti ti-box me-1"></i>{{ s.actividad.materiales }}</p>{% endif %}
+        <div class="btn-group w-100 mb-2" role="group" aria-label="{% translate '¿Realizada?' %}">
+          <input type="radio" class="btn-check" name="realizada_{{ s.pk }}" id="si{{ s.pk }}" value="si"{% if s.realizada %} checked{% endif %}{% if not puede_editar %} disabled{% endif %}>
+          <label class="btn btn-outline-success" for="si{{ s.pk }}"><i class="ti ti-check me-1"></i>{% translate "Hecha" %}</label>
+          <input type="radio" class="btn-check" name="realizada_{{ s.pk }}" id="no{{ s.pk }}" value="no"{% if s.realizada is False %} checked{% endif %}{% if not puede_editar %} disabled{% endif %}>
+          <label class="btn btn-outline-danger" for="no{{ s.pk }}"><i class="ti ti-x me-1"></i>{% translate "No hecha" %}</label>
+          <input type="radio" class="btn-check" name="realizada_{{ s.pk }}" id="pend{{ s.pk }}" value=""{% if s.realizada is None %} checked{% endif %}{% if not puede_editar %} disabled{% endif %}>
+          <label class="btn btn-outline-secondary" for="pend{{ s.pk }}">{% translate "Pendiente" %}</label>
+        </div>
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="small text-secondary">{% translate "Respuesta" %}</span>
+          <div class="gz-estrellas" role="radiogroup" aria-label="{% translate 'Respuesta del animal (1-5)' %}">
+            {% for n in "54321" %}<input type="radio" name="valoracion_{{ s.pk }}" id="v{{ s.pk }}-{{ n }}" value="{{ n }}"{% if s.valoracion|stringformat:"s" == n %} checked{% endif %}{% if not puede_editar %} disabled{% endif %}><label for="v{{ s.pk }}-{{ n }}" title="{{ n }}"><i class="ti ti-star"></i></label>{% endfor %}
+          </div>
+        </div>
+        <input type="text" name="notas_{{ s.pk }}" value="{{ s.notas }}" maxlength="250" class="form-control form-control-sm" placeholder="{% translate 'Notas (opcional)' %}" aria-label="{% translate 'Notas' %}"{% if not puede_editar %} disabled{% endif %}>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% empty %}
+<div class="empty"><div class="empty-icon"><i class="ti ti-puzzle"></i></div><p class="empty-title">{% translate "No hay enriquecimiento planificado para este día" %}</p>
+  <div class="empty-action"><a class="btn" href="{% url 'enriquecimiento:planes' %}">{% translate "Ver planes" %}</a></div></div>
+{% endfor %}
+{% if total and puede_editar %}
+<div class="card gz-barra-final mt-3"><div class="card-body p-3"><div class="d-flex gap-2 justify-content-end">
+  <button class="btn btn-primary" type="submit"><i class="ti ti-device-floppy me-1"></i>{% translate "Guardar el día" %}</button>
+</div></div></div>
+{% endif %}
+</form>
+{% endblock %}

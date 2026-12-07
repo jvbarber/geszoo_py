@@ -1,0 +1,10 @@
+{% load i18n %}
+<div class="card mb-3 d-print-none"><div class="card-body py-2 overflow-auto">
+  <ul class="nav nav-pills flex-nowrap">
+    <li class="nav-item"><a class="nav-link{% if vista == 'calendario' %} active{% endif %}" href="{% url 'enriquecimiento:calendario' %}"><i class="ti ti-calendar-month me-1"></i>{% translate "Calendario" %}</a></li>
+    <li class="nav-item"><a class="nav-link{% if vista == 'dia' %} active{% endif %}" href="{% url 'enriquecimiento:dia' %}"><i class="ti ti-checklist me-1"></i>{% translate "Registro del día" %}</a></li>
+    <li class="nav-item"><a class="nav-link{% if vista == 'individuos' or vista == 'individuo' %} active{% endif %}" href="{% url 'enriquecimiento:individuos' %}"><i class="ti ti-paw me-1"></i>{% translate "Por individuo" %}</a></li>
+    <li class="nav-item"><a class="nav-link{% if 'plan' in vista %} active{% endif %}" href="{% url 'enriquecimiento:planes' %}"><i class="ti ti-list-details me-1"></i>{% translate "Planes" %}</a></li>
+    <li class="nav-item"><a class="nav-link{% if 'actividad' in vista %} active{% endif %}" href="{% url 'enriquecimiento:actividades' %}"><i class="ti ti-puzzle me-1"></i>{% translate "Actividades" %}</a></li>
+  </ul>
+</div></div>

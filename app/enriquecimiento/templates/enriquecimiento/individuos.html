@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n geszoo %}
+{% block titulo %}{% translate "Enriquecimiento por individuo" %}{% endblock %}
+{% block migas %}<div class="page-pretitle">{% translate "Enriquecimiento" %}</div>{% endblock %}
+{% block cabecera %}{% translate "Por individuo" %}{% endblock %}
+{% block contenido %}
+{% include "enriquecimiento/_nav.html" %}
+<div class="row row-cards">
+  {% for ind in individuos %}
+  <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+    <a class="card gz-animal" href="{% url 'enriquecimiento:individuo' ind.pk %}">
+      {% avatar ind "lg" %}
+      <div class="gz-nombre text-truncate w-100">{{ ind.nombre }}</div>
+      <div class="gz-especie text-truncate w-100">{{ ind.especie }}</div>
+      <div class="gz-chips"><span class="gz-chip"><i class="ti ti-users-group"></i>{{ ind.equipo.nombre }}</span></div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
