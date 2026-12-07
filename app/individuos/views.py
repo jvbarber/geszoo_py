@@ -17,10 +17,11 @@ from django.views.decorators.http import require_POST
 from core.models import HistorialCambio
 from core.tablas import Columna, TablaRemota
 from core.vistas import CrearRegistro
+from core.vistas_individuo import CrearDeIndividuo
 from edicion.vistas import VistaEdicionBloqueada
 
 from .forms import IdentificacionForm, IndividuoForm, individuos_visibles
-from .models import Identificacion, Individuo, MovimientoIndividuo
+from .models import FotoRegistro, Identificacion, Individuo, MovimientoIndividuo
 
 
 def obtener(request, pk, accion="ver", modulo="individuos"):
@@ -119,6 +120,8 @@ def ficha(request, pk):
         ctx["pautas_activas"] = Pauta.objects.filter(individuo=ind, estado="activa").select_related("producto")
         ctx["pautas_historial"] = (Pauta.objects.filter(individuo=ind).exclude(estado="activa")
                                    .select_related("producto")[:30])
+    if u.puede("observaciones", "ver"):
+        ctx["observaciones"] = ind.observaciones.select_related("usuario").prefetch_related("fotos")[:30]
     if u.puede("actividades", "ver") or u.puede("entrenamientos", "ver"):
         ctx["participaciones"] = (ind.participaciones.select_related("sesion__tipo")
                                   .prefetch_related("evaluaciones__conducta").order_by("-sesion__fecha")[:20])
@@ -143,6 +146,17 @@ def foto(request, pk):
         raise Http404
     tipo = mimetypes.guess_type(ind.foto.name)[0] or "application/octet-stream"
     respuesta = FileResponse(ind.foto.open("rb"), content_type=tipo)
+    respuesta["Cache-Control"] = "private, max-age=3600"
+    return respuesta
+
+
+@login_required
+def foto_registro(request, pk):
+    """Foto de una lesión, seguimiento u observación: se entrega tras comprobar que el
+    usuario ve el individuo y tiene permiso de consulta del módulo correspondiente."""
+    foto = get_object_or_404(FotoRegistro.objects.select_related("individuo"), pk=pk)
+    obtener(request, foto.individuo_id, "ver", foto.modulo)
+    respuesta = FileResponse(foto.imagen.open("rb"), content_type="image/jpeg")
     respuesta["Cache-Control"] = "private, max-age=3600"
     return respuesta
 
@@ -214,3 +228,33 @@ def graficos(request, pk):
 
 def url_ficha(pestana):
     return lambda o: reverse("individuos:ficha", args=[o.pk]) + f"#{pestana}"
+
+
+class NuevaObservacion(CrearDeIndividuo):
+    modulo = "observaciones"
+    pestana = "observaciones"
+    titulo = gettext_lazy("Nueva observación")
+
+    @property
+    def form_class(self):
+        from .forms import ObservacionForm
+
+        return ObservacionForm
+
+    def get_initial(self, request):
+        return {"fecha_hora": timezone.localtime().replace(second=0, microsecond=0)}
+
+    def despues(self, request, obj):
+        archivo = request.FILES.get("foto")
+        if archivo:
+            from movil.operaciones import ErrorOperacion, preparar_foto
+
+            try:
+                imagen = preparar_foto(archivo)
+            except ErrorOperacion as e:
+                messages.warning(request, e.mensaje)
+                return
+            foto = FotoRegistro(individuo=obj.individuo, observacion=obj, usuario=request.user,
+                                fecha_hora=obj.fecha_hora)
+            foto.imagen.save("foto.jpg", imagen, save=False)
+            foto.save()

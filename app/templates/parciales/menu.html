@@ -23,6 +23,7 @@
         {% if "controles.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'instalaciones:controles' %}"><span class="nav-link-icon"><i class="ti ti-temperature"></i></span><span class="nav-link-title">{% translate "Controles" %}</span></a></li>{% endif %}
         {% if "almacenes.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'almacenes:resumen' %}"><span class="nav-link-icon"><i class="ti ti-building-warehouse"></i></span><span class="nav-link-title">{% translate "Almacenes" %}</span></a></li>{% endif %}
         {% if "catalogos.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'alimentacion:alimentos' %}"><span class="nav-link-icon"><i class="ti ti-apple"></i></span><span class="nav-link-title">{% translate "Alimentos" %}</span></a></li>{% endif %}
+        {% if "dispositivos.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'movil:tabletas' %}"><span class="nav-link-icon"><i class="ti ti-device-tablet"></i></span><span class="nav-link-title">{% translate "Tabletas" %}</span></a></li>{% endif %}
         {% if "organizacion.ver" in p or "usuarios.ver" in p or user.es_admin_global %}
         <li class="nav-item mt-3"><span class="nav-link disabled text-uppercase small">{% translate "Administración" %}</span></li>
         {% if "organizacion.ver" in p %}<li class="nav-item"><a class="nav-link" href="{% url 'organizacion:arbol' %}"><span class="nav-link-icon"><i class="ti ti-sitemap"></i></span><span class="nav-link-title">{% translate "Organigrama" %}</span></a></li>{% endif %}

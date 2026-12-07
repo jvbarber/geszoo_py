@@ -1,0 +1,24 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f7d4f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>GesZoo</title>
+  <link rel="manifest" href="{% url 'movil:manifest' %}">
+  <link rel="icon" href="{% static 'movil/icono-192.png' %}" type="image/png">
+  <link rel="apple-touch-icon" href="{% static 'movil/icono-192.png' %}">
+  <link rel="stylesheet" href="{% static 'vendor/tabler/css/tabler.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/tabler-icons/tabler-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'movil/movil.css' %}">
+</head>
+<body>
+  <div id="app" class="gz-app"><div class="gz-cargando"><div class="spinner-border text-success"></div></div></div>
+  <div id="aviso" class="gz-aviso" role="status" aria-live="polite"></div>
+  {{ config|json_script:"gz-config" }}
+  <script src="{% static 'movil/almacen.js' %}"></script>
+  <script src="{% static 'movil/sync.js' %}"></script>
+  <script src="{% static 'movil/app.js' %}"></script>
+</body>
+</html>

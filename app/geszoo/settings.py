@@ -81,6 +81,7 @@ INSTALLED_APPS = [
     "actividades",
     "enriquecimiento",
     "almacenes",
+    "movil",
 ]
 
 # Daphne (runserver ASGI) solo si está instalado: en la imagen siempre; en un entorno de
@@ -252,6 +253,14 @@ OTP_TOTP_ISSUER = "GesZoo"
 # --- Bloqueo lógico de edición ------------------------------------------------
 BLOQUEO_TTL_SEGUNDOS = int(env("BLOQUEO_TTL_SEGUNDOS", "60"))
 BLOQUEO_TTL_DESCONEXION = int(env("BLOQUEO_TTL_DESCONEXION", "15"))
+
+# --- Tabletas sin conexión (movil) ----------------------------------------------
+MOVIL_CODIGO_MINUTOS = int(env("MOVIL_CODIGO_MINUTOS", "30"))      # validez del código de vinculación
+MOVIL_DIAS_CORRECCION = int(env("MOVIL_DIAS_CORRECCION", "7"))     # días en que se puede corregir un registro
+MOVIL_DIAS_ATRAS = int(env("MOVIL_DIAS_ATRAS", "2"))               # hoja diaria: días anteriores descargados
+MOVIL_DIAS_ADELANTE = int(env("MOVIL_DIAS_ADELANTE", "3"))         # hoja diaria: días siguientes descargados
+MOVIL_BLOQUEO_MINUTOS = int(env("MOVIL_BLOQUEO_MINUTOS", "5"))     # bloqueo de la tableta por inactividad
+MOVIL_FOTO_MAX_BYTES = int(env("MOVIL_FOTO_MAX_MB", "6")) * 1024 * 1024
 
 # --- Correo -------------------------------------------------------------------
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"

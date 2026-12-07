@@ -37,6 +37,7 @@ class Sesion(AsignadoOrganizacion):
     descripcion = models.TextField(_("descripción"), blank=True)
     individuos = models.ManyToManyField("individuos.Individuo", through="Participacion", related_name="sesiones")
     creado = models.DateTimeField(auto_now_add=True)
+    modificado = models.DateTimeField(auto_now=True)
 
     class Meta:
         verbose_name = _("sesión")

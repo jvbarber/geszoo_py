@@ -73,6 +73,9 @@ class Lesion(DeIndividuo):
     descripcion = models.TextField(_("descripción"))
     gravedad = models.CharField(_("gravedad"), max_length=10, choices=GRAVEDAD, default="leve")
     causa = models.CharField(_("causa"), max_length=150, blank=True)
+    creado_por = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
+                                   related_name="+")
+    modificado = models.DateTimeField(auto_now=True)
 
     class Meta:
         verbose_name = _("lesión")
@@ -89,6 +92,9 @@ class SeguimientoLesion(models.Model):
     fecha = models.DateField(_("fecha"), default=timezone.localdate)
     evolucion = models.TextField(_("evolución"))
     tratamiento = models.CharField(_("tratamiento"), max_length=200, blank=True)
+    creado_por = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
+                                   related_name="+")
+    modificado = models.DateTimeField(auto_now=True)
 
     class Meta:
         ordering = ["fecha"]
@@ -101,6 +107,7 @@ class Peso(DeIndividuo):
     notas = models.CharField(_("notas"), max_length=200, blank=True)
     usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
                                 related_name="+")
+    modificado = models.DateTimeField(auto_now=True)
 
     class Meta:
         verbose_name = _("peso")
@@ -265,6 +272,7 @@ class AdministracionPauta(models.Model):
     notas = models.CharField(max_length=200, blank=True)
     usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
                                 related_name="+")
+    modificado = models.DateTimeField(auto_now=True)
 
     class Meta:
         ordering = ["fecha", "numero"]

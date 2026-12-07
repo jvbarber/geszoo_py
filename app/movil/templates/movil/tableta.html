@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{{ disp.nombre }}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'movil:tabletas' %}">{% translate "Tabletas" %}</a></div>{% endblock %}
+{% block cabecera %}{{ disp.nombre }} {% if not disp.activo %}<span class="badge bg-red-lt">{% translate "Revocada" %}</span>{% elif disp.token_hash %}<span class="badge bg-green-lt">{% translate "Vinculada" %}</span>{% else %}<span class="badge bg-yellow-lt">{% translate "Pendiente de vincular" %}</span>{% endif %}{% endblock %}
+{% block acciones %}{% if puede_editar %}
+<form method="post" action="{% url 'movil:tableta_codigo' disp.pk %}" class="d-inline">{% csrf_token %}<button class="btn"><i class="ti ti-key me-1"></i>{% if disp.token_hash %}{% translate "Volver a vincular" %}{% else %}{% translate "Nuevo código" %}{% endif %}</button></form>
+{% if disp.activo %}<form method="post" action="{% url 'movil:tableta_revocar' disp.pk %}" class="d-inline" data-confirmar="{% translate '¿Revocar la tableta? Dejará de poder enviar y descargar datos. Lo que tenga sin enviar se quedará en ella hasta que se vuelva a vincular.' %}">{% csrf_token %}<button class="btn btn-danger"><i class="ti ti-ban me-1"></i>{% translate "Revocar" %}</button></form>{% endif %}
+{% endif %}{% endblock %}
+{% block contenido %}
+{% if codigo %}
+<div class="card mb-3 border-primary">
+  <div class="card-body text-center">
+    <div class="text-secondary">{% translate "Código de vinculación" %}</div>
+    <div class="display-5 fw-bold font-monospace my-2">{{ codigo }}</div>
+    <div class="text-secondary">{% blocktranslate with m=minutos %}Válido durante {{ m }} minutos y una sola vez. No se volverá a mostrar.{% endblocktranslate %}</div>
+    <div class="mt-2">{% translate "En la tableta abre" %} <code>{{ url_app }}</code></div>
+  </div>
+</div>
+{% endif %}
+<div class="row g-3">
+  <div class="col-12 col-lg-4">
+    <div class="card"><div class="card-body">
+      <dl class="row mb-0">
+        <dt class="col-5">{% translate "Equipo" %}</dt><dd class="col-7">{{ disp.equipo.ruta }}</dd>
+        <dt class="col-5">{% translate "Vinculada" %}</dt><dd class="col-7">{{ disp.vinculado|date:"SHORT_DATETIME_FORMAT"|default:"—" }}</dd>
+        <dt class="col-5">{% translate "Último contacto" %}</dt><dd class="col-7">{{ disp.ultimo_contacto|date:"SHORT_DATETIME_FORMAT"|default:"—" }}</dd>
+        <dt class="col-5">{% translate "Última IP" %}</dt><dd class="col-7">{{ disp.ultima_ip|default:"—" }}</dd>
+        <dt class="col-5">{% translate "Alta" %}</dt><dd class="col-7">{{ disp.creado|date:"SHORT_DATE_FORMAT" }}{% if disp.creado_por %} · {{ disp.creado_por }}{% endif %}</dd>
+        {% if disp.revocado %}<dt class="col-5">{% translate "Revocada" %}</dt><dd class="col-7">{{ disp.revocado|date:"SHORT_DATETIME_FORMAT" }}{% if disp.revocado_por %} · {{ disp.revocado_por }}{% endif %}</dd>{% endif %}
+      </dl>
+    </div></div>
+    <div class="card mt-3">
+      <div class="card-header"><h3 class="card-title">{% translate "Personas que pueden usarla" %}</h3></div>
+      <div class="list-group list-group-flush">
+        {% for u in usuarios %}<div class="list-group-item">{{ u.nombre_mostrar }}</div>
+        {% empty %}<div class="list-group-item text-secondary">{% translate "Nadie del equipo tiene PIN todavía." %}</div>{% endfor %}
+      </div>
+      <div class="card-footer text-secondary small">{% translate "Aparecen quienes tienen acceso al equipo y han configurado su PIN." %}</div>
+    </div>
+  </div>
+  <div class="col-12 col-lg-8">
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">{% translate "Últimas operaciones recibidas" %}</h3>
+        <div class="card-actions text-secondary small">{% for estado, n in resumen.items %}{{ estado }}: {{ n }}{% if not forloop.last %} · {% endif %}{% endfor %}</div></div>
+      <div class="table-responsive">
+        <table class="table table-sm table-vcenter card-table">
+          <thead><tr><th>{% translate "Recibida" %}</th><th>{% translate "Anotada" %}</th><th>{% translate "Persona" %}</th><th>{% translate "Operación" %}</th><th>{% translate "Resultado" %}</th></tr></thead>
+          <tbody>
+          {% for op in operaciones %}
+            <tr>
+              <td class="text-nowrap">{{ op.recibida|date:"SHORT_DATETIME_FORMAT" }}</td>
+              <td class="text-nowrap">{{ op.momento|date:"SHORT_DATETIME_FORMAT"|default:"—" }}</td>
+              <td>{{ op.usuario|default:"—" }}</td>
+              <td><code>{{ op.tipo }}</code></td>
+              <td>{% if op.estado == "aplicada" %}<span class="badge bg-green-lt">{{ op.get_estado_display }}</span>{% elif op.estado == "conflicto" %}<span class="badge bg-orange-lt">{{ op.get_estado_display }}</span>{% else %}<span class="badge bg-red-lt">{{ op.get_estado_display }}</span>{% endif %}
+                {% if op.resultado.error %}<div class="small text-secondary">{{ op.resultado.error }}</div>{% endif %}</td>
+            </tr>
+          {% empty %}<tr><td colspan="5" class="text-secondary">{% translate "Sin operaciones." %}</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -138,3 +138,71 @@ class MovimientoIndividuo(models.Model):
         verbose_name = _("movimiento")
         verbose_name_plural = _("movimientos")
         ordering = ["-fecha", "-creado"]
+
+
+class Observacion(models.Model):
+    """Observación anotada sobre un individuo (en la web o desde una tableta), con fotos."""
+
+    CATEGORIAS = [("comportamiento", _("Comportamiento")), ("salud", _("Salud")),
+                  ("alimentacion", _("Alimentación")), ("instalacion", _("Instalación")), ("otra", _("Otra"))]
+    individuo = models.ForeignKey(Individuo, on_delete=models.CASCADE, related_name="observaciones")
+    empresa = models.ForeignKey("organizacion.Empresa", on_delete=models.CASCADE, related_name="+", editable=False)
+    fecha_hora = models.DateTimeField(_("fecha y hora"), default=timezone.now)
+    categoria = models.CharField(_("categoría"), max_length=15, choices=CATEGORIAS, default="comportamiento")
+    texto = models.TextField(_("observación"))
+    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
+                                related_name="+", verbose_name=_("anotada por"))
+    creado = models.DateTimeField(auto_now_add=True)
+    modificado = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("observación")
+        verbose_name_plural = _("observaciones")
+        ordering = ["-fecha_hora"]
+        indexes = [models.Index(fields=["individuo", "-fecha_hora"])]
+
+    def save(self, *args, **kwargs):
+        self.empresa_id = self.individuo.empresa_id
+        super().save(*args, **kwargs)
+
+
+def ruta_foto_registro(instancia, nombre):
+    extension = Path(nombre).suffix.lower()[:5] or ".jpg"
+    return f"empresas/{instancia.empresa_id}/registros/{uuid.uuid4().hex}{extension}"
+
+
+class FotoRegistro(models.Model):
+    """Foto de una lesión, de un seguimiento de lesión o de una observación. Las entrega
+    Django tras comprobar el ámbito y el permiso del módulo al que pertenece."""
+
+    individuo = models.ForeignKey(Individuo, on_delete=models.CASCADE, related_name="fotos_registros")
+    empresa = models.ForeignKey("organizacion.Empresa", on_delete=models.CASCADE, related_name="+", editable=False)
+    lesion = models.ForeignKey("salud.Lesion", on_delete=models.CASCADE, null=True, blank=True, related_name="fotos")
+    seguimiento = models.ForeignKey("salud.SeguimientoLesion", on_delete=models.CASCADE, null=True, blank=True,
+                                    related_name="fotos")
+    observacion = models.ForeignKey(Observacion, on_delete=models.CASCADE, null=True, blank=True,
+                                    related_name="fotos")
+    imagen = models.ImageField(_("foto"), upload_to=ruta_foto_registro)
+    fecha_hora = models.DateTimeField(_("fecha y hora"), default=timezone.now)
+    nota = models.CharField(_("nota"), max_length=200, blank=True)
+    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
+                                related_name="+")
+    creado = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("foto")
+        verbose_name_plural = _("fotos")
+        ordering = ["fecha_hora"]
+        constraints = [models.CheckConstraint(
+            condition=(models.Q(lesion__isnull=False) | models.Q(seguimiento__isnull=False)
+                       | models.Q(observacion__isnull=False)),
+            name="foto_con_destino")]
+
+    @property
+    def modulo(self):
+        """Permiso que hace falta para verla: salud para lesiones, observaciones para el resto."""
+        return "observaciones" if self.observacion_id else "fichas_medicas"
+
+    def save(self, *args, **kwargs):
+        self.empresa_id = self.individuo.empresa_id
+        super().save(*args, **kwargs)

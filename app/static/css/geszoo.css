@@ -17,3 +17,6 @@
 .tipo-estructural { background: rgba(12,166,120,.12) !important; color: #0a8560 !important; }
 .tipo-cognitivo { background: rgba(214,51,108,.12) !important; color: #ab2956 !important; }
 .celda-consumo { width: 8.5rem; }
+
+/* Miniaturas de fotos de lesiones y observaciones */
+.gz-miniatura { width: 96px; height: 96px; object-fit: cover; border-radius: 6px; border: 1px solid var(--tblr-border-color); }

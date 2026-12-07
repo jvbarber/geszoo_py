@@ -19,6 +19,7 @@
       {% if "peso.ver" in permisos %}<li class="nav-item"><a href="#peso" class="nav-link" data-bs-toggle="tab">{% translate "Peso" %}</a></li>{% endif %}
       {% if "fichas_medicas.ver" in permisos %}<li class="nav-item"><a href="#salud" class="nav-link" data-bs-toggle="tab">{% translate "Salud" %}</a></li>{% endif %}
       {% if "medicacion.ver" in permisos %}<li class="nav-item"><a href="#medicacion" class="nav-link" data-bs-toggle="tab">{% translate "Medicación y suplementos" %}</a></li>{% endif %}
+      {% if observaciones is not None %}<li class="nav-item"><a href="#observaciones" class="nav-link" data-bs-toggle="tab">{% translate "Observaciones" %}</a></li>{% endif %}
       {% if participaciones is not None %}<li class="nav-item"><a href="#actividades" class="nav-link" data-bs-toggle="tab">{% translate "Actividades" %}</a></li>{% endif %}
       <li class="nav-item"><a href="#historial" class="nav-link" data-bs-toggle="tab">{% translate "Historial" %}</a></li>
     </ul>
@@ -177,6 +178,24 @@
       {% endif %}
 
       {# ---------------- Actividades ---------------- #}
+      {% if observaciones is not None %}
+      <div class="tab-pane" id="observaciones">
+        <div class="d-flex flex-wrap gap-2 mb-2">
+          <h3 class="mb-0 me-auto">{% translate "Observaciones" %}</h3>
+          {% if "observaciones.crear" in permisos %}<a class="btn btn-primary" href="{% url 'individuos:nueva_observacion' ind.pk %}"><i class="ti ti-eye me-1"></i>{% translate "Nueva observación" %}</a>{% endif %}
+        </div>
+        <div class="list-group">
+        {% for o in observaciones %}
+          <div class="list-group-item">
+            <div class="d-flex gap-2"><strong>{{ o.fecha_hora|date:"SHORT_DATETIME_FORMAT" }}</strong><span class="badge bg-azure-lt">{{ o.get_categoria_display }}</span><span class="ms-auto text-secondary small">{{ o.usuario|default:"" }}</span></div>
+            <div class="mt-1">{{ o.texto|linebreaksbr }}</div>
+            {% if o.fotos.all %}<div class="d-flex flex-wrap gap-2 mt-2">{% for f in o.fotos.all %}<a href="{% url 'individuos:foto_registro' f.pk %}" target="_blank" rel="noopener"><img class="gz-miniatura" src="{% url 'individuos:foto_registro' f.pk %}" alt="{% translate 'Foto' %}" loading="lazy"></a>{% endfor %}</div>{% endif %}
+          </div>
+        {% empty %}<div class="list-group-item text-secondary">{% translate "Sin observaciones." %}</div>{% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
       {% if participaciones is not None %}
       <div class="tab-pane" id="actividades">
         <h3>{% translate "Últimas sesiones" %}</h3>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Tabletas" %}{% endblock %}
+{% block cabecera %}{% translate "Tabletas" %}{% endblock %}
+{% block acciones %}{% if puede_crear %}<a class="btn btn-primary" href="{% url 'movil:nueva_tableta' %}"><i class="ti ti-plus me-1"></i>{% translate "Nueva tableta" %}</a>{% endif %}{% endblock %}
+{% block contenido %}
+<div class="alert alert-info">
+  <div class="d-flex gap-3">
+    <i class="ti ti-device-tablet fs-1"></i>
+    <div>
+      <h4 class="alert-title">{% translate "Trabajo sin conexión" %}</h4>
+      <div>{% blocktranslate %}Cada tableta se vincula a un equipo. En la tableta, abre Chrome en la dirección de abajo, elige «Instalar aplicación» en el menú y escribe el código de vinculación que aparece al crear la tableta. Cada persona entra con su PIN (se configura en «Mi PIN de tableta», en el menú de tu cuenta).{% endblocktranslate %}</div>
+      <div class="mt-2"><code>{{ url_app }}</code></div>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-vcenter card-table">
+      <thead><tr><th>{% translate "Tableta" %}</th><th>{% translate "Equipo" %}</th><th>{% translate "Estado" %}</th><th>{% translate "Último contacto" %}</th><th></th></tr></thead>
+      <tbody>
+      {% for t in tabletas %}
+        <tr>
+          <td><a href="{% url 'movil:tableta' t.pk %}">{{ t.nombre }}</a></td>
+          <td>{{ t.equipo.ruta }}</td>
+          <td>{% if not t.activo %}<span class="badge bg-red-lt">{% translate "Revocada" %}</span>{% elif t.token_hash %}<span class="badge bg-green-lt">{% translate "Vinculada" %}</span>{% else %}<span class="badge bg-yellow-lt">{% translate "Pendiente de vincular" %}</span>{% endif %}</td>
+          <td>{% if t.ultimo_contacto %}{{ t.ultimo_contacto|date:"SHORT_DATETIME_FORMAT" }} <span class="text-secondary">({{ t.ultimo_contacto|timesince }})</span>{% else %}—{% endif %}</td>
+          <td class="text-end"><a class="btn btn-sm" href="{% url 'movil:tableta' t.pk %}">{% translate "Ver" %}</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="text-secondary">{% translate "Aún no hay tabletas." %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

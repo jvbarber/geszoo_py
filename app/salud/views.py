@@ -189,13 +189,15 @@ def lesion(request, pk):
         if request.method == "POST" and form.is_valid():
             seg = form.save(commit=False)
             seg.lesion = obj
+            seg.creado_por = request.user
             seg.save()
             if form.cleaned_data["alta"]:
-                Lesion.objects.filter(pk=obj.pk).update(fecha_fin=seg.fecha)
+                Lesion.objects.filter(pk=obj.pk).update(fecha_fin=seg.fecha, modificado=timezone.now())
             messages.success(request, _("Seguimiento añadido."))
             return redirect("salud:lesion", pk=obj.pk)
-    return render(request, "salud/lesion.html", {"lesion": obj, "form": form,
-                                                 "seguimientos": obj.seguimientos.all()})
+    return render(request, "salud/lesion.html", {
+        "lesion": obj, "form": form, "seguimientos": obj.seguimientos.select_related("creado_por").prefetch_related("fotos"),
+        "fotos": obj.fotos.filter(seguimiento__isnull=True)})
 
 
 class PautasActivas(TablaRemota):

@@ -5,7 +5,7 @@ from core.forms import EstiloTabler, Fecha, FormAmbito
 from cuentas import ambito
 from edicion.vistas import FormularioVersionado
 
-from .models import Identificacion, Individuo
+from .models import Identificacion, Individuo, Observacion
 
 CAMPOS = ["nombre", "especie", "sexo", "fecha_nacimiento", "nacimiento_aproximado", "lugar_nacimiento", "origen",
           "equipo", "equipos_compartidos", "instalacion", "foto", "estado", "fecha_baja", "notas"]
@@ -60,3 +60,14 @@ class IdentificacionForm(EstiloTabler, forms.ModelForm):
 
 def individuos_visibles(usuario, empresa=None):
     return ambito.filtrar(Individuo.objects.all(), usuario, compartidos="equipos_compartidos", empresa=empresa)
+
+
+class ObservacionForm(FormAmbito):
+    foto = forms.ImageField(label=_("Foto"), required=False,
+                            widget=forms.ClearableFileInput(attrs={"accept": "image/*", "capture": "environment"}))
+
+    class Meta:
+        model = Observacion
+        fields = ["fecha_hora", "categoria", "texto"]
+        widgets = {"fecha_hora": forms.DateTimeInput(attrs={"type": "datetime-local"}, format="%Y-%m-%dT%H:%M"),
+                   "texto": forms.Textarea(attrs={"rows": 4})}

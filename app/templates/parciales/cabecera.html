@@ -12,6 +12,10 @@
           </div>
         </a>
         <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+          {% if not user.es_admin_global %}
+          <a href="{% url 'movil:pin' %}" class="dropdown-item"><i class="ti ti-device-tablet me-2"></i>{% translate "Mi PIN de tableta" %}</a>
+          <div class="dropdown-divider"></div>
+          {% endif %}
           {% if user.requiere_mfa %}
           <a href="{% url 'cuentas:mfa_configurar' %}" class="dropdown-item"><i class="ti ti-shield-lock me-2"></i>{% translate "Segundo factor" %}</a>
           <div class="dropdown-divider"></div>

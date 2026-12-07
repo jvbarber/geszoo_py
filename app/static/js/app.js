@@ -68,6 +68,10 @@
     document.querySelectorAll("a[data-volver]").forEach((a) => a.addEventListener("click", (e) => {
       if (history.length > 1) { e.preventDefault(); history.back(); }
     }));
+    // Formularios que piden confirmación antes de enviarse.
+    document.querySelectorAll("form[data-confirmar]").forEach((f) => f.addEventListener("submit", (e) => {
+      if (!window.confirm(f.dataset.confirmar)) e.preventDefault();
+    }));
     if (!window.Tabulator) return;
     document.querySelectorAll("table[data-tabla]").forEach(tablaHtml);
     document.querySelectorAll("div[data-tabla-remota]").forEach(tablaRemota);

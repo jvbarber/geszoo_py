@@ -127,6 +127,7 @@ def evaluar(request, pk, participacion):
     if not request.user.puede(MODULO[s.tipo.categoria], "editar"):
         raise PermissionDenied
     p = get_object_or_404(Participacion, pk=participacion, sesion=s)
+    Sesion.objects.filter(pk=s.pk).update(modificado=timezone.now())
     if "valoracion" in request.POST:
         valor = request.POST.get("valoracion")
         p.valoracion = int(valor) if valor in {"1", "2", "3", "4", "5"} else None

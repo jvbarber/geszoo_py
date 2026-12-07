@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Mi PIN de tableta" %}{% endblock %}
+{% block cabecera %}{% translate "Mi PIN de tableta" %}{% endblock %}
+{% block contenido %}
+<div class="row g-3">
+  <div class="col-12 col-lg-6">
+    <div class="card"><form method="post" novalidate>{% csrf_token %}
+      <div class="card-body">
+        <p>{% blocktranslate %}Con este PIN te identificas en las tabletas de tu equipo para anotar datos sin conexión. Cada dato queda a tu nombre, así que no lo compartas.{% endblocktranslate %}</p>
+        {% if actual %}<div class="alert alert-success">{% blocktranslate with f=actual.modificado|date:"SHORT_DATETIME_FORMAT" %}Ya tienes un PIN (cambiado el {{ f }}). Puedes sustituirlo por otro.{% endblocktranslate %}</div>{% endif %}
+        {% for campo in form %}{% include "parciales/campo.html" with campo=campo %}{% endfor %}
+      </div>
+      <div class="card-footer d-flex justify-content-end"><button class="btn btn-primary" type="submit">{% translate "Guardar PIN" %}</button></div>
+    </form></div>
+  </div>
+  {% if actual %}<div class="col-12 col-lg-6">
+    <div class="card"><div class="card-body">
+      <h3 class="card-title">{% translate "Quitar el PIN" %}</h3>
+      <p class="text-secondary">{% translate "Dejarás de aparecer en las tabletas tras su próxima sincronización." %}</p>
+      <form method="post" data-confirmar="{% translate '¿Quitar tu PIN de tableta?' %}">{% csrf_token %}<input type="hidden" name="accion" value="quitar"><button class="btn btn-outline-danger">{% translate "Quitar PIN" %}</button></form>
+    </div></div>
+  </div>{% endif %}
+</div>
+{% endblock %}

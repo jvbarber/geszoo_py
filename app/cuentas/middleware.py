@@ -8,6 +8,12 @@ from django.shortcuts import redirect
 from django.urls import reverse
 
 RUTAS_LIBRES = ("/cuenta/", "/salud/", "/static/", "/admin-tecnico/login/")
+# Aplicación de las tabletas: no usa la sesión web (se autentica con el token del dispositivo).
+RUTAS_TABLETA = ("/movil/api/", "/movil/sw.js", "/movil/manifest.webmanifest")
+
+
+def es_ruta_tableta(ruta):
+    return ruta == "/movil/" or ruta.startswith(RUTAS_TABLETA)
 
 
 def tiene_dispositivo(usuario):
@@ -25,7 +31,7 @@ class MFARequeridoMiddleware:
 
     def __call__(self, request):
         usuario = request.user
-        if usuario.is_authenticated:
+        if usuario.is_authenticated and not es_ruta_tableta(request.path):
             ahora = time.time()
             ultima = request.session.get("ultima_actividad")
             if ultima and ahora - ultima > settings.SESSION_INACTIVIDAD_MINUTOS * 60:

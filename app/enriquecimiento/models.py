@@ -81,6 +81,7 @@ class SesionEnriquecimiento(models.Model):
     notas = models.CharField(_("notas"), max_length=250, blank=True)
     usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True,
                                 related_name="+")
+    modificado = models.DateTimeField(auto_now=True)
 
     class Meta:
         verbose_name = _("sesión de enriquecimiento")

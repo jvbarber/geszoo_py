@@ -103,6 +103,7 @@ class Control(models.Model):
                                 related_name="+", verbose_name=_("realizado por"))
     notas = models.TextField(_("notas"), blank=True)
     incidencias = models.PositiveSmallIntegerField(_("valores fuera de rango"), default=0, editable=False)
+    modificado = models.DateTimeField(auto_now=True)
 
     class Meta:
         verbose_name = _("control")
