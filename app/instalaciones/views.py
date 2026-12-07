@@ -153,8 +153,12 @@ def nuevo_control(request, pk):
         else:
             messages.success(request, _("Control guardado."))
         return redirect(inst.get_absolute_url())
-    return render(request, "comun/formulario.html", {"form": form, "titulo": _("Nuevo control"), "miga": inst,
-                                                     "url_cancelar": inst.get_absolute_url()})
+    from .visual import ICONOS, TONOS, ultimos_valores
+
+    return render(request, "instalaciones/control.html", {
+        "form": form, "inst": inst, "icono": ICONOS.get(inst.subtipo, "ti-building"), "tono": TONOS.get(inst.tipo, ""),
+        "ultimos": {v["conf"].parametro_id: v for v in ultimos_valores([inst]).get(inst.pk, [])},
+        "volver": request.GET.get("volver") or inst.get_absolute_url()})
 
 
 class Controles(TablaRemota):

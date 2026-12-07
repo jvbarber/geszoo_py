@@ -1,0 +1,58 @@
+{% extends "base.html" %}{% load i18n geszoo %}
+{% block titulo %}{{ ind.nombre }} · {% translate "Enriquecimiento" %}{% endblock %}
+{% block cabecera_pagina %}
+<div class="page-header d-print-none"><div class="container-xl"><div class="row g-2 align-items-center">
+  <div class="col d-flex align-items-center gap-3 min-w-0">
+    <a href="{% url 'individuos:ficha' ind.pk %}">{% avatar ind "lg" %}</a>
+    <div class="min-w-0"><div class="page-pretitle"><a href="{% url 'enriquecimiento:individuos' %}"><i class="ti ti-arrow-left"></i> {% translate "Enriquecimiento" %}</a></div>
+      <h2 class="page-title text-truncate">{{ ind.nombre }}</h2><div class="text-secondary small">{{ ind.especie }} · {{ ind.equipo }}</div></div>
+  </div>
+  <div class="col-12 col-md-auto"><div class="btn-list">
+    <div class="btn-group">
+      <a class="btn{% if dias == 30 %} btn-primary{% endif %}" href="?dias=30">30 d</a><a class="btn{% if dias == 90 %} btn-primary{% endif %}" href="?dias=90">90 d</a><a class="btn{% if dias == 365 %} btn-primary{% endif %}" href="?dias=365">1 a</a>
+    </div>
+    {% include "parciales/exportar.html" %}
+  </div></div>
+</div></div></div>
+{% endblock %}
+{% block contenido %}
+<div class="row g-3 mb-3">
+  {% for t in por_tipo %}
+  <div class="col-6 col-md-4 col-xl"><div class="card card-body h-100">
+    <div class="d-flex align-items-center gap-2 mb-2"><span class="gz-kpi-icono tipo-{% cycle 'motriz' 'sensorial' 'alimentacion' 'estructural' 'cognitivo' %}"><i class="ti {{ t.icono }}"></i></span><div class="fw-bold">{{ t.nombre }}</div></div>
+    <div class="gz-kpi-valor">{{ t.hechas }}<small class="fs-5 text-secondary"> / {{ t.total }}</small></div>
+    <progress class="gz-progreso mt-1" max="100" value="{{ t.pct|default:0 }}">{{ t.pct }}</progress>
+    <div class="small text-secondary mt-1">{% if t.media %}{% translate "Respuesta media" %} {{ t.media|floatformat:1 }} / 5{% else %}{% translate "Sin valoraciones" %}{% endif %}</div>
+  </div></div>
+  {% endfor %}
+</div>
+<div class="row row-cards align-items-start">
+  <div class="col-12 col-lg-7"><div class="card">
+    <div class="card-header"><h3 class="card-title">{% translate "Historial" %}</h3></div>
+    <div class="list-group list-group-flush">
+      {% for s in pasadas %}
+      <div class="list-group-item d-flex align-items-center gap-2">
+        <span class="badge tipo-{{ s.actividad.tipo }}">{{ s.actividad.get_tipo_display }}</span>
+        <div class="flex-fill min-w-0"><div class="fw-bold text-truncate">{{ s.actividad.nombre }}</div><div class="small text-secondary">{{ s.fecha|date:"SHORT_DATE_FORMAT" }} · {{ s.plan.nombre }}{% if s.notas %} · {{ s.notas }}{% endif %}</div></div>
+        {% if s.valoracion %}<span class="gz-chip"><i class="ti ti-star"></i>{{ s.valoracion }}</span>{% endif %}
+        {% if s.realizada %}<span class="gz-chip ok"><i class="ti ti-check"></i></span>{% elif s.realizada is False %}<span class="gz-chip alerta"><i class="ti ti-x"></i></span>{% else %}<span class="gz-chip">—</span>{% endif %}
+      </div>
+      {% empty %}<div class="list-group-item text-secondary">{% translate "Sin actividades en este periodo." %}</div>
+      {% endfor %}
+    </div>
+  </div></div>
+  <div class="col-12 col-lg-5">
+    {% if top %}<div class="card mb-3">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-star me-2 text-warning"></i>{% translate "Lo que mejor funciona" %}</h3></div>
+      <div class="list-group list-group-flush">{% for t in top %}<div class="list-group-item d-flex align-items-center gap-2"><span class="badge tipo-{{ t.actividad__tipo }}">&nbsp;</span><span class="flex-fill">{{ t.actividad__nombre }}</span><strong>{{ t.media|floatformat:1 }}</strong><span class="small text-secondary">({{ t.n }})</span></div>{% endfor %}</div>
+    </div>{% endif %}
+    <div class="card">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-calendar-month me-2 text-primary"></i>{% translate "Próximas dos semanas" %}</h3></div>
+      <div class="list-group list-group-flush">
+        {% for s in proximas %}<div class="list-group-item d-flex align-items-center gap-2"><span class="small text-secondary text-nowrap text-capitalize">{{ s.fecha|date:"D j" }}</span><span class="badge tipo-{{ s.actividad.tipo }}">{{ s.actividad.get_tipo_display }}</span><span class="text-truncate">{{ s.actividad.nombre }}</span></div>
+        {% empty %}<div class="list-group-item text-secondary">{% translate "Nada planificado." %}</div>{% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

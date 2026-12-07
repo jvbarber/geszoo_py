@@ -1,0 +1,12 @@
+{% load i18n %}
+<div class="card mb-3 d-print-none"><div class="card-body py-2 overflow-auto">
+  <ul class="nav nav-pills flex-nowrap gz-subnav">
+    <li class="nav-item"><a class="nav-link{% if vista == 'panel' %} active{% endif %}" href="{% url 'salud:panel' %}"><i class="ti ti-heartbeat me-1"></i>{% translate "Resumen" %}</a></li>
+    {% if "medicacion.ver" in permisos %}<li class="nav-item"><a class="nav-link{% if 'pauta' in vista %} active{% endif %}" href="{% url 'salud:pautas' %}"><i class="ti ti-pill me-1"></i>{% translate "Medicación" %}</a></li>{% endif %}
+    {% if "peso.ver" in permisos %}<li class="nav-item"><a class="nav-link{% if 'peso' in vista %} active{% endif %}" href="{% url 'salud:pesos' %}"><i class="ti ti-scale me-1"></i>{% translate "Pesos" %}</a></li>{% endif %}
+    {% if "fichas_medicas.ver" in permisos %}
+    <li class="nav-item"><a class="nav-link{% if vista == 'lesiones' or vista == 'lesion' %} active{% endif %}" href="{% url 'salud:lesiones' %}"><i class="ti ti-bandage me-1"></i>{% translate "Lesiones" %}</a></li>
+    <li class="nav-item"><a class="nav-link{% if vista == 'registros' %} active{% endif %}" href="{% url 'salud:registros' %}"><i class="ti ti-stethoscope me-1"></i>{% translate "Registros" %}</a></li>
+    {% endif %}
+  </ul>
+</div></div>

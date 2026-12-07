@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Alimentos" %}{% endblock %}
+{% block migas %}<div class="page-pretitle">{% translate "Alimentación" %}</div>{% endblock %}
+{% block cabecera %}{% translate "Alimentos" %}{% endblock %}
+{% block acciones %}
+  <a class="btn" href="?vista=tabla"><i class="ti ti-table me-1"></i>{% translate "Ver como tabla" %}</a>
+  {% include "parciales/exportar.html" %}
+  {% if url_nuevo %}<a class="btn btn-primary" href="{{ url_nuevo }}"><i class="ti ti-plus me-1"></i>{% translate "Nuevo alimento" %}</a>{% endif %}
+{% endblock %}
+{% block contenido %}
+<form method="get" class="card card-body mb-3"><div class="gz-filtros">
+  <div class="input-icon"><span class="input-icon-addon"><i class="ti ti-search"></i></span><input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% translate 'Alimento o grupo…' %}" aria-label="{% translate 'Buscar' %}"></div>
+  <select name="conservacion" class="form-select" data-autoenvio aria-label="{% translate 'Conservación' %}"><option value="">{% translate "Cualquier conservación" %}</option>{% for c, n in conservaciones %}<option value="{{ c }}"{% if c == conservacion %} selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+  <button class="btn btn-primary" type="submit"><i class="ti ti-search me-1"></i>{% translate "Buscar" %}</button>
+</div></form>
+{% for grupo, lista in grupos %}
+<h3 class="mt-3 mb-2">{{ grupo.nombre }} <span class="badge bg-teal-lt">{{ lista|length }}</span></h3>
+<div class="row row-cards">
+  {% for x in lista %}
+  <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
+    <div class="card h-100"><div class="card-body">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="gz-kpi-icono {% if x.a.conservacion == 'congelado' %}gz-tono-azul{% elif x.a.conservacion == 'refrigerado' %}gz-tono-verde{% else %}gz-tono-ambar{% endif %}"><i class="ti {{ x.icono }}"></i></span>
+        <div class="min-w-0 flex-fill"><div class="fw-bold text-truncate">{{ x.a.nombre }}</div><div class="small text-secondary">{{ x.a.get_conservacion_display }}{% if not x.a.empresa_id %} · {% translate "Común" %}{% endif %}</div></div>
+      </div>
+      <div class="row g-2 text-center">
+        <div class="col-4"><div class="gz-dato"><div class="gz-dato-titulo">kcal/kg</div><div class="gz-dato-valor">{{ x.a.kcal_kg|floatformat:0 }}</div></div></div>
+        <div class="col-4"><div class="gz-dato"><div class="gz-dato-titulo">{% translate "Dietas" %}</div><div class="gz-dato-valor">{{ x.individuos }}</div></div></div>
+        <div class="col-4"><div class="gz-dato"><div class="gz-dato-titulo">{% translate "30 días" %}</div><div class="gz-dato-valor">{{ x.consumo_kg|floatformat:0 }} <small class="fs-6">kg</small></div></div></div>
+      </div>
+      {% if x.stock is not None %}
+      <div class="d-flex justify-content-between align-items-center mt-3 small">
+        <span><i class="ti ti-package me-1"></i>{% translate "Stock" %}: <strong>{{ x.stock|floatformat:0 }} kg</strong></span>
+        {% if x.dias_stock is not None %}<span class="gz-chip {% if x.dias_stock < 7 %}alerta{% elif x.dias_stock < 21 %}aviso{% else %}ok{% endif %}">{% blocktranslate count n=x.dias_stock %}{{ n }} día{% plural %}{{ n }} días{% endblocktranslate %}</span>{% endif %}
+      </div>
+      {% endif %}
+    </div></div>
+  </div>
+  {% endfor %}
+</div>
+{% empty %}
+<div class="empty"><div class="empty-icon"><i class="ti ti-apple"></i></div><p class="empty-title">{% translate "No hay alimentos que coincidan" %}</p></div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}{% load i18n geszoo %}
+{% block titulo %}{% translate "Salud" %}{% endblock %}
+{% block cabecera %}{% translate "Salud" %}{% endblock %}
+{% block acciones %}
+<form method="get" class="d-flex gap-2">
+  <select name="equipo" class="form-select" data-autoenvio aria-label="{% translate 'Equipo' %}">
+    <option value="">{% translate "Todos los equipos" %}</option>
+    {% for e in equipos %}<option value="{{ e.pk }}"{% if e.pk|stringformat:"s" == equipo %} selected{% endif %}>{{ e.nombre }}</option>{% endfor %}
+  </select>
+</form>
+{% endblock %}
+{% block contenido %}
+{% include "salud/_nav.html" %}
+<div class="row g-3 mb-3">
+  {% if lesiones is not None %}<div class="col-6 col-lg-3"><a class="gz-accion" href="{% url 'salud:lesiones' %}"><span class="gz-kpi-icono gz-tono-ambar"><i class="ti ti-bandage"></i></span><span><span class="gz-kpi-valor d-block">{{ lesiones|length }}</span><small>{% translate "Lesiones en seguimiento" %}</small></span></a></div>{% endif %}
+  {% if administraciones is not None %}<div class="col-6 col-lg-3"><a class="gz-accion" href="{% url 'salud:pautas' %}"><span class="gz-kpi-icono gz-tono-rojo"><i class="ti ti-pill"></i></span><span><span class="gz-kpi-valor d-block">{{ adm_hechas }}/{{ administraciones|length }}</span><small>{% translate "Tomas de medicación hoy" %}</small></span></a></div>{% endif %}
+  {% if pesos_alerta is not None %}<div class="col-6 col-lg-3"><a class="gz-accion" href="{% url 'salud:pesos' %}?solo=alertas"><span class="gz-kpi-icono gz-tono-azul"><i class="ti ti-scale"></i></span><span><span class="gz-kpi-valor d-block">{{ pesos_alerta|length }}</span><small>{% translate "Pesos fuera de umbral" %}</small></span></a></div>{% endif %}
+  {% if revisiones_30 is not None %}<div class="col-6 col-lg-3"><a class="gz-accion" href="{% url 'salud:registros' %}"><span class="gz-kpi-icono gz-tono-verde"><i class="ti ti-stethoscope"></i></span><span><span class="gz-kpi-valor d-block">{{ revisiones_30 }}</span><small>{% translate "Registros en 30 días" %}</small></span></a></div>{% endif %}
+</div>
+
+<div class="row row-cards align-items-start">
+  {% if administraciones %}
+  <div class="col-12 col-xl-6"><div class="card">
+    <div class="card-header"><h3 class="card-title"><i class="ti ti-pill me-2 text-danger"></i>{% translate "Medicación de hoy" %}</h3></div>
+    <div class="list-group list-group-flush">
+      {% for a in administraciones %}
+      <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="{% url 'individuos:ficha' a.pauta.individuo_id %}#medicacion">
+        {% avatar a.pauta.individuo "sm" %}
+        <div class="flex-fill min-w-0"><div class="fw-bold text-truncate">{{ a.pauta.individuo.nombre }}</div><div class="small text-secondary text-truncate">{{ a.pauta.producto }} · {{ a.pauta.pauta_texto }}</div></div>
+        {% if a.administrada %}<span class="gz-chip ok"><i class="ti ti-check"></i>{{ a.hora_real|time:"H:i" }}</span>
+        {% elif a.administrada is False %}<span class="gz-chip alerta"><i class="ti ti-x"></i>{% translate "No dada" %}</span>
+        {% else %}<span class="gz-chip aviso"><i class="ti ti-clock"></i>{{ a.toma|default:_("Pendiente") }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </div></div>
+  {% endif %}
+
+  {% if lesiones %}
+  <div class="col-12 col-xl-6"><div class="card">
+    <div class="card-header"><h3 class="card-title"><i class="ti ti-bandage me-2 text-warning"></i>{% translate "Lesiones en seguimiento" %}</h3></div>
+    <div class="list-group list-group-flush">
+      {% for l in lesiones %}
+      <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="{% url 'salud:lesion' l.pk %}">
+        {% avatar l.individuo "sm" %}
+        <div class="flex-fill min-w-0"><div class="fw-bold text-truncate">{{ l.individuo.nombre }} · {{ l.zona }}</div><div class="small text-secondary">{% blocktranslate with d=l.fecha_inicio|timesince %}hace {{ d }}{% endblocktranslate %}</div></div>
+        <span class="gz-chip {% if l.gravedad == 'grave' %}alerta{% elif l.gravedad == 'moderada' %}aviso{% endif %}">{{ l.get_gravedad_display }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div></div>
+  {% endif %}
+
+  {% if pesos_alerta %}
+  <div class="col-12 col-xl-6"><div class="card">
+    <div class="card-header"><h3 class="card-title"><i class="ti ti-scale me-2 text-primary"></i>{% translate "Pesos fuera de umbral" %}</h3></div>
+    <div class="list-group list-group-flush">
+      {% for d in pesos_alerta %}
+      <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="{% url 'individuos:ficha' d.individuo.pk %}#peso">
+        {% avatar d.individuo "sm" %}<span class="flex-fill fw-bold">{{ d.individuo.nombre }}</span>
+        <span class="fw-bold">{{ d.ultimo.peso_kg|floatformat:"-2" }} kg</span>
+        <span class="gz-chip {% if d.alerta == 'bajo' %}aviso{% else %}alerta{% endif %}">{% if d.alerta == "bajo" %}{% translate "bajo" %}{% else %}{% translate "alto" %}{% endif %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div></div>
+  {% endif %}
+
+  {% if registros %}
+  <div class="col-12 col-xl-6"><div class="card">
+    <div class="card-header"><h3 class="card-title"><i class="ti ti-stethoscope me-2 text-primary"></i>{% translate "Últimos registros de salud" %}</h3></div>
+    <div class="list-group list-group-flush">
+      {% for r in registros %}
+      <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="{% url 'individuos:ficha' r.individuo_id %}#salud">
+        {% avatar r.individuo "sm" %}
+        <div class="flex-fill min-w-0"><div class="fw-bold text-truncate">{{ r.individuo.nombre }} · {{ r.titulo }}</div><div class="small text-secondary">{{ r.get_tipo_display }} · {{ r.fecha|date:"SHORT_DATE_FORMAT" }}</div></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div></div>
+  {% endif %}
+</div>
+
+<h3 class="mt-4 mb-2">{% translate "Ir a la salud de un individuo" %}</h3>
+<div class="row g-2">
+  {% for ind in individuos %}
+  <div class="col-6 col-md-4 col-lg-3 col-xxl-2">
+    <a class="card card-body d-flex flex-row align-items-center gap-2 p-2 gz-animal-mini" href="{% url 'individuos:ficha' ind.pk %}#salud">
+      {% avatar ind "sm" %}<span class="min-w-0"><span class="fw-bold d-block text-truncate">{{ ind.nombre }}</span><span class="small text-secondary d-block text-truncate">{{ ind.especie }}</span></span>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

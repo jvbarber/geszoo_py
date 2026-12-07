@@ -37,7 +37,7 @@
         <table class="table table-sm mb-3"><tbody>
         {% for l in toma.lineas %}
           <tr>
-            <td>{{ l.alimento }}</td>
+            <td>{{ l.alimento }}{% if l.en_entreno %} <span class="gz-chip ok" title="{% translate 'Dado en sesiones del diario' %}"><i class="ti ti-target-arrow"></i>{{ l.en_entreno|floatformat:"-1" }} g</span>{% endif %}</td>
             <td class="text-end text-secondary text-nowrap">{{ l.pautado_g|floatformat:0 }} g</td>
             <td class="celda-consumo">
               <div class="input-group input-group-sm">

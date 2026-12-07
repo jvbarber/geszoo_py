@@ -1,0 +1,64 @@
+{% extends "base.html" %}{% load i18n geszoo %}
+{% block titulo %}{% translate "Controles" %}{% endblock %}
+{% block migas %}<div class="page-pretitle">{% translate "Instalaciones" %}</div>{% endblock %}
+{% block cabecera %}{% translate "Controles" %}{% endblock %}
+{% block acciones %}
+  <a class="btn" href="?vista=tabla"><i class="ti ti-table me-1"></i>{% translate "Todos los controles" %}</a>
+  <div class="dropdown d-print-none">
+    <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown"><i class="ti ti-download me-1"></i>{% translate "Informe" %}</button>
+    <div class="dropdown-menu dropdown-menu-end">
+      <h6 class="dropdown-header">PDF ({% translate "con gráficos" %})</h6>
+      <a class="dropdown-item" href="?exportar=pdf&dias=7&tipo={{ tipo }}" target="_blank" rel="noopener"><i class="ti ti-file-type-pdf me-2 text-danger"></i>{% translate "Últimos 7 días" %}</a>
+      <a class="dropdown-item" href="?exportar=pdf&dias=30&tipo={{ tipo }}" target="_blank" rel="noopener"><i class="ti ti-file-type-pdf me-2 text-danger"></i>{% translate "Últimos 30 días" %}</a>
+      <a class="dropdown-item" href="?exportar=pdf&dias=90&tipo={{ tipo }}" target="_blank" rel="noopener"><i class="ti ti-file-type-pdf me-2 text-danger"></i>{% translate "Últimos 90 días" %}</a>
+      <h6 class="dropdown-header">CSV</h6>
+      <a class="dropdown-item" href="?exportar=csv&dias=30&tipo={{ tipo }}"><i class="ti ti-file-type-csv me-2 text-success"></i>{% translate "Últimos 30 días" %}</a>
+      <a class="dropdown-item" href="?exportar=csv&dias=365&tipo={{ tipo }}"><i class="ti ti-file-type-csv me-2 text-success"></i>{% translate "Último año" %}</a>
+      <div class="dropdown-divider"></div>
+      <button class="dropdown-item" type="button" data-imprimir><i class="ti ti-printer me-2"></i>{% translate "Imprimir" %}</button>
+    </div>
+  </div>
+{% endblock %}
+{% block contenido %}
+<form method="get" class="card card-body mb-3"><div class="gz-filtros">
+  <div class="input-icon"><span class="input-icon-addon"><i class="ti ti-search"></i></span><input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% translate 'Instalación o código…' %}" aria-label="{% translate 'Buscar' %}"></div>
+  <select name="tipo" class="form-select" data-autoenvio aria-label="{% translate 'Tipo' %}"><option value="">{% translate "Todos los tipos" %}</option>{% for c, n in tipos %}<option value="{{ c }}"{% if c == tipo %} selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+  <select name="solo" class="form-select" data-autoenvio aria-label="{% translate 'Mostrar' %}">
+    <option value="">{% translate "Todas" %}</option>
+    <option value="alertas"{% if solo == "alertas" %} selected{% endif %}>{% translate "Con valores fuera de rango" %}</option>
+    <option value="atrasados"{% if solo == "atrasados" %} selected{% endif %}>{% translate "Control atrasado o sin controles" %}</option>
+  </select>
+  <div class="ms-auto d-flex gap-2"><span class="gz-chip alerta"><i class="ti ti-alert-triangle"></i>{{ n_alertas }}</span><span class="gz-chip aviso"><i class="ti ti-clock"></i>{{ n_atrasados }}</span></div>
+</div></form>
+
+<div class="row row-cards">
+  {% for t in tarjetas %}
+  <div class="col-12 col-md-6 col-xl-4">
+    <div class="card h-100 gz-control gz-control-{{ t.estado }}">
+      <div class="card-header gap-2">
+        <span class="gz-kpi-icono {{ t.tono }}"><i class="ti {{ t.icono }}"></i></span>
+        <div class="min-w-0 flex-fill"><a class="fw-bold text-reset d-block text-truncate" href="{{ t.inst.get_absolute_url }}">{{ t.inst.nombre }}</a>
+          <div class="small text-secondary text-truncate">{{ t.inst.get_subtipo_display }}{% if t.inst.codigo %} · {{ t.inst.codigo }}{% endif %}</div></div>
+        <span class="gz-chip {% if t.estado == 'ok' %}ok{% elif t.estado == 'alerta' %}alerta{% else %}aviso{% endif %}">{{ t.estado_texto }}</span>
+      </div>
+      <div class="card-body py-2">
+        {% for v in t.valores %}
+        <div class="d-flex align-items-center gap-2 py-1 gz-valor-control">
+          <span class="flex-fill small text-truncate">{{ v.conf.parametro.nombre }}</span>
+          {% if v.serie|length > 1 %}{% if v.fuera %}{% minigrafica v.serie "#e03131" 70 22 %}{% else %}{% minigrafica v.serie "#0d8078" 70 22 %}{% endif %}{% endif %}
+          <span class="fw-bold text-nowrap{% if v.fuera %} text-danger{% endif %}">{{ v.texto|default:"—" }} <small class="text-secondary fw-normal">{{ v.conf.parametro.unidad }}</small></span>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="card-footer py-2 d-flex align-items-center gap-2">
+        <span class="small text-secondary flex-fill">{% if t.ultimo %}<i class="ti ti-clock"></i> {{ t.ultimo.fecha_hora|timesince }}{% else %}{% translate "Nunca" %}{% endif %}</span>
+        <a class="btn btn-sm btn-icon" href="{% url 'instalaciones:informe' t.inst.pk %}?dias=30" target="_blank" rel="noopener" title="{% translate 'Informe PDF' %}" aria-label="{% translate 'Informe PDF' %}"><i class="ti ti-file-type-pdf"></i></a>
+        {% if "controles.crear" in permisos %}<a class="btn btn-sm btn-primary" href="{% url 'instalaciones:nuevo_control' t.inst.pk %}"><i class="ti ti-plus me-1"></i>{% translate "Control" %}</a>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="empty"><div class="empty-icon"><i class="ti ti-temperature"></i></div><p class="empty-title">{% translate "No hay instalaciones con controles configurados" %}</p></div></div>
+  {% endfor %}
+</div>
+{% endblock %}

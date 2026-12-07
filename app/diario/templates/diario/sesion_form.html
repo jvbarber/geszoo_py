@@ -108,6 +108,7 @@
     </div>
 
     <div class="col-12 col-lg-7">
+      {% include "diario/_comida.html" %}
       {% for b in bloques %}
       <div class="card gz-bloque bloque-{{ b.info.codigo }} mb-3">
         <div class="card-header">

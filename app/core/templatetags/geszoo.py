@@ -52,3 +52,34 @@ def minutos(valor):
         return ""
     h, m = divmod(valor, 60)
     return f"{h} h {m} min" if h and m else (f"{h} h" if h else f"{m} min")
+
+
+@register.simple_tag
+def minigrafica(serie, color="#0d8078", ancho=120, alto=34):
+    """Minigráfica SVG (sin JS ni estilos en línea, compatible con la CSP) a partir de
+    «v1,v2,…» o de una lista de números."""
+    if isinstance(serie, str):
+        valores = [float(v) for v in serie.split(",") if v.strip()]
+    else:
+        valores = [float(v) for v in (serie or []) if v is not None]
+    if len(valores) < 2:
+        return ""
+    mn, mx = min(valores), max(valores)
+    rango = (mx - mn) or 1
+    paso = (ancho - 4) / (len(valores) - 1)
+    puntos = " ".join(f"{2 + i * paso:.1f},{alto - 3 - (v - mn) / rango * (alto - 6):.1f}"
+                      for i, v in enumerate(valores))
+    ultimo = puntos.split(" ")[-1].split(",")
+    return format_html(
+        '<svg class="gz-minigrafica" viewBox="0 0 {a} {h}" width="{a}" height="{h}" aria-hidden="true">'
+        '<polyline fill="none" stroke="{c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" '
+        'points="{p}"/><circle cx="{x}" cy="{y}" r="3" fill="{c}"/></svg>',
+        a=ancho, h=alto, c=color, p=puntos, x=ultimo[0], y=ultimo[1])
+
+
+@register.filter
+def porcentaje(parte, total):
+    try:
+        return round(float(parte) / float(total) * 100) if float(total) else 0
+    except (TypeError, ValueError):
+        return 0

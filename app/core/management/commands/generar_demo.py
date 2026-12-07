@@ -26,7 +26,7 @@ from alimentacion.models import Alimento, Dieta, GrupoAlimento, LineaDieta, Regi
 from almacenes.models import MovimientoAlimento
 from cuentas.catalogo import sincronizar_permisos
 from cuentas.models import AmbitoUsuario, AsignacionRol, Permiso, Rol, Usuario
-from diario.models import (Comportamiento, ConfiguracionDiario, ParticipanteSesion, ReglaComportamiento,
+from diario.models import (AlimentoSesion, Comportamiento, ConfiguracionDiario, ParticipanteSesion, ReglaComportamiento,
                            RolEntrenador, SesionDiario, ValorComportamiento)
 from enriquecimiento.generador import generar as generar_calendario
 from enriquecimiento.models import ActividadEnriquecimiento, PlanEnriquecimiento, SesionEnriquecimiento
@@ -818,6 +818,22 @@ class Command(BaseCommand):
                 valores.append(ValorComportamiento(sesion=s, comportamiento=c, valor=v))
         ParticipanteSesion.objects.bulk_create(participantes, batch_size=LOTE)
         ValorComportamiento.objects.bulk_create(valores, batch_size=LOTE)
+        # Parte de la ración se da en los entrenos (últimos 6 meses): ya está incluida en lo consumido.
+        if perfil in ("marino", "terrestre"):
+            desde = self.hoy - dt.timedelta(days=180)
+            primera = {}
+            for r in (RegistroAlimentacion.objects.filter(individuo__in=individuos, fecha__gte=desde, pautado_g__gt=0,
+                                                          consumido_g__gt=0)
+                      .order_by("individuo_id", "fecha", "orden_toma").only("pk", "individuo_id", "fecha",
+                                                                            "consumido_g")):
+                primera.setdefault((r.individuo_id, r.fecha), r)
+            aportes = []
+            for s in sesiones:
+                r = primera.get((s.individuo_id, s.fecha))
+                if r is not None and s.numero == 1 and self.rng.random() < 0.7:
+                    aportes.append(AlimentoSesion(sesion=s, registro=r,
+                                                  gramos=(r.consumido_g * D("0.3")).quantize(D("1"))))
+            AlimentoSesion.objects.bulk_create(aportes, batch_size=LOTE)
 
     # --- enriquecimiento --------------------------------------------------------------------
     def _enriquecimiento(self, equipo, individuos):

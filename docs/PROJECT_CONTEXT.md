@@ -59,6 +59,9 @@ Referencias: `jvbarber/geszoo` (PHP, legado), prototipo Flask de oct. 2026 (sust
 | `alimentacion` | Alimentos, dietas versionadas con varias tomas, diario, **hoja diaria en vivo** (`/ws/hoja/`), tarea Celery que la genera con 4 días |
 | `salud` | Ficha médica, revisiones, lesiones + seguimiento, peso + umbrales, pautas de medicación/suplementación (prolongar, modificar, cancelar, histórico, administración diaria) |
 | `diario` | **Diario de entrenos/actividades** como en el PHP: sesiones por individuo y día (hora de inicio, duración, comentario con formato saneado en `core/html_seguro.py`, entrenadores obligatorios del personal del equipo con mínimo ≥1 y máximo, «guardar y seguir con el siguiente individuo»). Bloques global/control/social/individual/salud/alimentación con comportamientos valorados con un número (mín./máx./incremento). Configuración heredada departamento → equipo → individuo (`configuracion.resolver`), editable con `diario_config.*` (supervisores y por encima). Gráficos semanales por bloque en la ficha |
+| Exportación | `core/exportar.py`: CSV (BOM, «;») e informes PDF con ReportLab (cabecera con empresa y filtros, indicadores, gráficos de líneas/barras, tablas, pie con fecha y página). Toda `TablaRemota` exporta con `?exportar=csv|pdf` respetando filtros y orden de Tabulator; las vistas visuales tienen su propio informe. Botón «Imprimir» con hoja de estilos de impresión. Informe PDF del individuo (`/individuos/<id>/informe/`) para veterinarios externos e informe de controles por instalación para inspecciones |
+| Vistas visuales | Salud (`/salud/`: resumen, medicación en tarjetas, pesos en tarjetas con minigráfica y umbral, «Pesar equipo», gráficos de peso, lesiones, registros), consumo de alimento (`/alimentacion/analisis/`, tarjeta hoy/ayer en «Hoy»), enriquecimiento (calendario, registro del día, por individuo), controles e instalaciones en tarjetas, alimentos en tarjetas con stock y días de cobertura. `core.vistas.visual_o_tabla`: misma URL, tarjetas por defecto y tabla con `?vista=tabla` |
+| Comida en el entreno | `diario.AlimentoSesion`: gramos dados en una sesión de una toma pautada o como extra (toma «Entreno»); suma/resta en `RegistroAlimentacion.consumido_g`, avisa en vivo a la hoja de alimentación y se descuenta al borrar la sesión |
 | `actividades` | Retirada: sustituida por `diario` (la app queda solo por su migración 0003 que borra las tablas) |
 | `enriquecimiento` | Actividades por división/equipo (5 tipos), planes, generador de calendario (`generador.py`: proporcional/equitativo/personalizado, round-robin ponderado, sin repetir tipo seguido) |
 | `instalaciones` | Animales / preparación / almacenamiento, parámetros configurables con rangos, controles, gráficos |
@@ -96,6 +99,11 @@ render en los tres idiomas. Frontend vendorizado (Tabler 1.7.5, Tabler Icons 3.5
 Tabulator 6.7.1, Chart.js 4.6.2; SHA-256 en `app/static/vendor/VERSIONES.txt`).
 Sin probar aún: la imagen Docker, TLS interno real, Daphne y Celery en marcha, y el
 aspecto en navegador.
+
+## Cambios de despliegue
+
+- El healthcheck de Django pasa de `/salud/` a `/salud-web/` (la sección Salud usa `/salud/`); `docker-compose.yml` ya está actualizado.
+- Nueva dependencia: `reportlab` (en `requirements.txt`; se instala al construir la imagen).
 
 ## Pendiente
 - Construir y arrancar en Docker; desplegar en el VPS (`scripts/deploy.sh`, `scripts/edge_geszoo.sh`).

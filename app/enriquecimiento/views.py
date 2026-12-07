@@ -41,8 +41,7 @@ class Actividades(TablaRemota):
     ]
 
     def contexto(self, request):
-        return {"acciones_extra": [{"url": reverse("enriquecimiento:planes"), "texto": _("Planes"),
-                                    "icono": "ti-calendar"}]}
+        return {"miga": _("Enriquecimiento"), "subnav": "enriquecimiento/_nav.html"}
 
 
 class NuevaActividad(CrearRegistro):
@@ -74,6 +73,9 @@ class Planes(TablaRemota):
         Columna("fecha_fin", gettext_lazy("Hasta"), "fecha"),
         Columna("modo", gettext_lazy("Reparto"), "opcion", opciones=PlanEnriquecimiento.MODOS),
     ]
+
+    def contexto(self, request):
+        return {"miga": _("Enriquecimiento"), "subnav": "enriquecimiento/_nav.html"}
 
 
 class NuevoPlan(CrearRegistro):

@@ -1,0 +1,40 @@
+{% extends "base.html" %}{% load i18n geszoo %}
+{% block titulo %}{% translate "Instalaciones" %}{% endblock %}
+{% block cabecera %}{% translate "Instalaciones" %}{% endblock %}
+{% block acciones %}
+  <a class="btn" href="?vista=tabla"><i class="ti ti-table me-1"></i>{% translate "Ver como tabla" %}</a>
+  {% include "parciales/exportar.html" %}
+  {% if url_nuevo %}<a class="btn btn-primary" href="{{ url_nuevo }}"><i class="ti ti-plus me-1"></i>{% translate "Nueva" %}</a>{% endif %}
+{% endblock %}
+{% block contenido %}
+<form method="get" class="card card-body mb-3"><div class="gz-filtros">
+  <div class="input-icon"><span class="input-icon-addon"><i class="ti ti-search"></i></span><input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% translate 'Nombre, código o descripción…' %}" aria-label="{% translate 'Buscar' %}"></div>
+  <select name="tipo" class="form-select" data-autoenvio aria-label="{% translate 'Tipo' %}"><option value="">{% translate "Todos los tipos" %}</option>{% for c, n in tipos %}<option value="{{ c }}"{% if c == tipo %} selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+  <button class="btn btn-primary" type="submit"><i class="ti ti-search me-1"></i>{% translate "Buscar" %}</button>
+</div></form>
+{% for nombre, tarjetas in grupos %}
+<h3 class="mt-3 mb-2">{{ nombre }} <span class="badge bg-teal-lt">{{ tarjetas|length }}</span></h3>
+<div class="row row-cards">
+  {% for t in tarjetas %}
+  <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
+    <a class="card h-100 gz-animal text-start align-items-stretch" href="{{ t.inst.get_absolute_url }}">
+      <div class="d-flex align-items-center gap-2">
+        <span class="gz-kpi-icono {{ t.tono }}"><i class="ti {{ t.icono }}"></i></span>
+        <div class="min-w-0 flex-fill"><div class="fw-bold text-truncate">{{ t.inst.nombre }}</div><div class="small text-secondary text-truncate">{{ t.inst.get_subtipo_display }}{% if t.inst.codigo %} · {{ t.inst.codigo }}{% endif %}</div></div>
+        {% if t.alerta %}<span class="gz-chip alerta" title="{% translate 'Valores fuera de rango' %}"><i class="ti ti-alert-triangle"></i></span>{% endif %}
+      </div>
+      {% if t.animales %}<div class="d-flex flex-wrap gap-1 mt-3">{% for ind in t.animales|slice:":8" %}{% avatar ind "sm" %}{% endfor %}{% if t.animales|length > 8 %}<span class="avatar avatar-sm rounded-circle">+{{ t.animales|length|add:"-8" }}</span>{% endif %}</div>{% endif %}
+      <div class="gz-chips justify-content-start">
+        {% if t.inst.equipo %}<span class="gz-chip"><i class="ti ti-users-group"></i>{{ t.inst.equipo.nombre }}</span>{% endif %}
+        {% if t.inst.acuatica %}<span class="gz-chip"><i class="ti ti-ripple"></i>{% translate "Agua" %}</span>{% endif %}
+        {% if t.stock is not None %}<span class="gz-chip ok"><i class="ti ti-package"></i>{{ t.stock|floatformat:0 }} kg</span>{% endif %}
+        {% if t.inst.ultimo %}<span class="gz-chip"><i class="ti ti-clock"></i>{{ t.inst.ultimo|timesince }}</span>{% endif %}
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% empty %}
+<div class="empty"><div class="empty-icon"><i class="ti ti-building-cottage"></i></div><p class="empty-title">{% translate "No hay instalaciones que coincidan" %}</p></div>
+{% endfor %}
+{% endblock %}

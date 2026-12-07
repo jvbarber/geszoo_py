@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Enriquecimiento" %}{% endblock %}
+{% block cabecera %}{% translate "Enriquecimiento" %}{% endblock %}
+{% block acciones %}
+  <a class="btn btn-primary" href="{% url 'enriquecimiento:dia' %}{% if equipo %}?equipo={{ equipo }}{% endif %}"><i class="ti ti-checklist me-1"></i>{% translate "Registrar hoy" %}</a>
+  {% include "parciales/exportar.html" %}
+{% endblock %}
+{% block contenido %}
+{% include "enriquecimiento/_nav.html" %}
+<div class="card mb-3"><div class="card-body">
+  <form method="get" class="gz-filtros">
+    <input type="hidden" name="anio" value="{{ mes.year }}"><input type="hidden" name="mes" value="{{ mes.month }}">
+    <div class="btn-group">
+      <a class="btn btn-icon" href="?anio={{ anterior.year }}&mes={{ anterior.month }}&equipo={{ equipo }}&tipo={{ tipo }}" aria-label="{% translate 'Mes anterior' %}"><i class="ti ti-chevron-left"></i></a>
+      <span class="btn fw-bold text-capitalize gz-mes">{{ mes|date:"F Y" }}</span>
+      <a class="btn btn-icon" href="?anio={{ siguiente.year }}&mes={{ siguiente.month }}&equipo={{ equipo }}&tipo={{ tipo }}" aria-label="{% translate 'Mes siguiente' %}"><i class="ti ti-chevron-right"></i></a>
+    </div>
+    {% if mes.month != hoy.month or mes.year != hoy.year %}<a class="btn btn-ghost-primary" href="?equipo={{ equipo }}&tipo={{ tipo }}">{% translate "Hoy" %}</a>{% endif %}
+    <select name="equipo" class="form-select" data-autoenvio aria-label="{% translate 'Equipo' %}"><option value="">{% translate "Todos los equipos" %}</option>{% for e in equipos %}<option value="{{ e.pk }}"{% if e.pk|stringformat:"s" == equipo %} selected{% endif %}>{{ e.nombre }}</option>{% endfor %}</select>
+    <select name="tipo" class="form-select" data-autoenvio aria-label="{% translate 'Tipo' %}"><option value="">{% translate "Todos los tipos" %}</option>{% for c, n in tipos %}<option value="{{ c }}"{% if c == tipo %} selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+    <div class="ms-auto d-flex gap-3 small">
+      <span><strong>{{ total }}</strong> {% translate "planificadas" %}</span>
+      <span class="text-success"><strong>{{ hechas }}</strong> {% translate "realizadas" %}</span>
+      {% if pendientes %}<span class="text-danger"><strong>{{ pendientes }}</strong> {% translate "sin marcar" %}</span>{% endif %}
+    </div>
+  </form>
+  <div class="d-flex flex-wrap gap-2 mt-2 small">{% for c, n in tipos %}<span class="badge tipo-{{ c }}">{{ n }}</span>{% endfor %}</div>
+</div></div>
+
+<div class="card"><div class="table-responsive">
+  <table class="table table-bordered mb-0 gz-calendario">
+    <thead><tr>{% for d in dias_semana %}<th class="text-center text-capitalize">{{ d }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for semana in semanas %}<tr>
+        {% for d in semana %}
+        <td class="{% if d.fuera %}gz-cal-fuera{% endif %}{% if d.hoy %} gz-cal-hoy{% endif %}">
+          <a class="gz-cal-num" href="{% url 'enriquecimiento:dia' %}?fecha={{ d.fecha|date:'Y-m-d' }}&equipo={{ equipo }}">{{ d.fecha.day }}</a>
+          {% for s in d.sesiones|slice:":4" %}
+          <div class="gz-cal-act tipo-{{ s.actividad.tipo }}{% if s.realizada %} hecha{% elif s.realizada is False %} no-hecha{% elif d.pasado %} sin-marcar{% endif %}" title="{{ s.actividad.nombre }} · {{ s.plan.nombre }}">
+            {% if s.realizada %}<i class="ti ti-check"></i>{% elif s.realizada is False %}<i class="ti ti-x"></i>{% endif %}{{ s.actividad.nombre }}
+          </div>
+          {% endfor %}
+          {% if d.sesiones|length > 4 %}<a class="small text-secondary" href="{% url 'enriquecimiento:dia' %}?fecha={{ d.fecha|date:'Y-m-d' }}&equipo={{ equipo }}">+{{ d.sesiones|length|add:"-4" }}</a>{% endif %}
+        </td>
+        {% endfor %}
+      </tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}

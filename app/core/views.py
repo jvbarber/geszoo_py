@@ -61,6 +61,12 @@ def inicio(request):
         total = q.count()
         ctx["hoja_total"], ctx["hoja_hecho"] = total, q.filter(consumido_g__isnull=False).count()
         ctx["hoja_pct"] = round(100 * ctx["hoja_hecho"] / total) if total else 0
+        from alimentacion.analisis import resumen_panel
+        from individuos.models import Individuo as IndConsumo
+
+        ctx["consumo"] = resumen_panel(request, ambito.filtrar(
+            IndConsumo.objects.filter(estado="activo"), u, "", "equipos_compartidos", empresa)
+            .select_related("especie", "equipo").order_by("nombre"))
     if u.puede("medicacion", "ver"):
         from salud.models import AdministracionPauta, Pauta
 

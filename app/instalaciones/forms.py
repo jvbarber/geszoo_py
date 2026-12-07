@@ -77,9 +77,14 @@ class ControlForm(forms.Form):
                 ayuda = _("Rango: %(min)s – %(max)s") % {"min": c.minimo if c.minimo is not None else "…",
                                                         "max": c.maximo if c.maximo is not None else "…"}
             if p.tipo == Parametro.NUMERO:
+                atributos = {"class": "form-control form-control-lg text-end fw-bold", "step": "any",
+                             "inputmode": "decimal", "data-rango": "1"}
+                if c.minimo is not None:
+                    atributos["data-min"] = str(c.minimo)
+                if c.maximo is not None:
+                    atributos["data-max"] = str(c.maximo)
                 campo = forms.DecimalField(label=str(p), max_digits=10, decimal_places=3, required=c.obligatorio,
-                                           help_text=ayuda, widget=forms.NumberInput(
-                                               attrs={"class": "form-control", "step": "any", "inputmode": "decimal"}))
+                                           help_text=ayuda, widget=forms.NumberInput(attrs=atributos))
             elif p.tipo == Parametro.SI_NO:
                 campo = forms.TypedChoiceField(label=str(p), choices=[("", "—"), ("1", _("Sí")), ("0", _("No"))],
                                                coerce=lambda v: v == "1", empty_value=None, required=c.obligatorio,

@@ -12,6 +12,102 @@ msgstr ""
 msgid "Actividades y entrenamientos"
 msgstr "Activities and training"
 
+#: alimentacion/analisis.py:180
+msgid "kcal"
+msgstr "kcal"
+
+#: alimentacion/analisis.py:185
+msgid "Consumo medio"
+msgstr "Average intake"
+
+#: alimentacion/analisis.py:186
+msgid "Consumido"
+msgstr "Eaten"
+
+#: alimentacion/analisis.py:186
+msgid "Pautado"
+msgstr "Planned"
+
+#: alimentacion/analisis.py:187
+msgid "kcal/día"
+msgstr "kcal/day"
+
+#: alimentacion/analisis.py:188
+msgid "Consumo sobre lo pautado (%)"
+msgstr "Intake vs. plan (%)"
+
+#: alimentacion/analisis.py:190
+msgid "kcal pautadas y consumidas"
+msgstr "Planned and eaten kcal"
+
+#: alimentacion/analisis.py:191
+msgid "Pautadas"
+msgstr "Planned"
+
+#: alimentacion/analisis.py:191
+msgid "Consumidas"
+msgstr "Eaten"
+
+#: alimentacion/analisis.py:193
+msgid "Consumo por alimento (kg)"
+msgstr "Intake by food (kg)"
+
+#: alimentacion/analisis.py:197
+msgid "Pautado (kg)"
+msgstr "Planned (kg)"
+
+#: alimentacion/analisis.py:197
+msgid "Consumido (kg)"
+msgstr "Eaten (kg)"
+
+#: alimentacion/analisis.py:197
+msgid "%"
+msgstr "%"
+
+#: alimentacion/analisis.py:198
+msgid "Días con datos"
+msgstr "Days with data"
+
+#: alimentacion/analisis.py:198
+msgid "Días bajo el 80 %"
+msgstr "Days below 80 %"
+
+#: alimentacion/analisis.py:210
+msgid "Total"
+msgstr "Total"
+
+#: alimentacion/analisis.py:210
+msgid "kcal pautadas"
+msgstr "planned kcal"
+
+#: alimentacion/analisis.py:211
+msgid "kg pautados"
+msgstr "planned kg"
+
+#: alimentacion/analisis.py:211
+msgid "kg consumidos"
+msgstr "eaten kg"
+
+#: alimentacion/analisis.py:269
+msgid "kcal/kg"
+msgstr "kcal/kg"
+
+#: alimentacion/analisis.py:269
+msgid "Individuos con él en la dieta"
+msgstr "Individuals with it in their diet"
+
+#: alimentacion/analisis.py:270
+msgid "Consumido en 30 días (kg)"
+msgstr "Eaten in 30 days (kg)"
+
+#: alimentacion/analisis.py:270
+msgid "Stock (kg)"
+msgstr "Stock (kg)"
+
+#: alimentacion/analisis.py:270
+msgid "Días de stock"
+msgstr "Days of stock"
+
 #: alimentacion/forms.py:17
 msgid "Toma"
 msgstr "Feeding"
@@ -136,17 +232,95 @@ msgstr "time"
 msgid "tomas"
 msgstr "feedings"
 
-#: alimentacion/templates/alimentacion/hoja.html
-msgid "Día anterior"
-msgstr "Previous day"
+#: alimentacion/templates/alimentacion/alimentos.html
+msgid "Ver como tabla"
+msgstr "View as table"
+
+#: alimentacion/templates/alimentacion/alimentos.html
+msgid "Alimento o grupo…"
+msgstr "Food or group…"
+
+#: alimentacion/templates/alimentacion/alimentos.html
+msgid "Buscar"
+msgstr "Search"
+
+#: alimentacion/templates/alimentacion/alimentos.html
+msgid "Cualquier conservación"
+msgstr "Any storage"
+
+#: alimentacion/templates/alimentacion/alimentos.html
+msgid "30 días"
+msgstr "30 days"
+
+#: alimentacion/templates/alimentacion/alimentos.html
+msgid "No hay alimentos que coincidan"
+msgstr "No matching foods"
+
+#: alimentacion/templates/alimentacion/alimentos.html
+msgid "%(n)s día"
+msgid_plural "%(n)s días"
+msgstr[0] "%(n)s day"
+msgstr[1] "%(n)s days"
+
+#: alimentacion/templates/alimentacion/analisis.html
+msgid "Periodo"
+msgstr "Period"
+
+#: alimentacion/templates/alimentacion/analisis.html
+msgid "Agrupar"
+msgstr "Group by"
+
+#: alimentacion/templates/alimentacion/analisis.html
+msgid "Por día"
+msgstr "By day"
+
+#: alimentacion/templates/alimentacion/analisis.html
+msgid "Por semana"
+msgstr "By week"
+
+#: alimentacion/templates/alimentacion/analisis.html
+msgid "Por mes"
+msgstr "By month"
+
+#: alimentacion/templates/alimentacion/analisis.html
+msgid "Elegir individuos concretos"
+msgstr "Choose specific individuals"
+
+#: alimentacion/templates/alimentacion/analisis.html
+#, python-format
+msgid "consumidos de %(p)s kg"
+msgstr "eaten of %(p)s kg"
+
+#: alimentacion/templates/alimentacion/analisis.html
+msgid "kcal consumidas al día"
+msgstr "kcal eaten per day"
+
+#: alimentacion/templates/alimentacion/analisis.html
+#, python-format
+msgid "días-individuo bajo el %(umbral)s %%"
+msgstr "individual-days below %(umbral)s %%"
+
+#: alimentacion/templates/alimentacion/analisis.html
+msgid "Consumo sobre lo pautado (%%)"
+msgstr "Intake vs. plan (%%)"
+
+#: alimentacion/templates/alimentacion/analisis.html
+msgid "Primero los que menos comen"
+msgstr "Lowest intake first"
+
+#: alimentacion/templates/alimentacion/analisis.html
+msgid "Sin datos para los filtros elegidos."
+msgstr "No data for the chosen filters."
+
+#: alimentacion/templates/alimentacion/analisis.html
+msgid "%(n)s día bajo"
+msgid_plural "%(n)s días bajos"
+msgstr[0] "%(n)s low day"
+msgstr[1] "%(n)s low days"
 
 #: alimentacion/templates/alimentacion/hoja.html
 msgid "Ver"
 msgstr "View"
-
-#: alimentacion/templates/alimentacion/hoja.html
-msgid "Día siguiente"
-msgstr "Next day"
 
 #: alimentacion/templates/alimentacion/hoja.html
 msgid "No se ha podido guardar. Revisa la conexión."
@@ -159,6 +333,10 @@ msgstr "Mark everything prescribed as eaten"
 #: alimentacion/templates/alimentacion/hoja.html
 msgid "Todo"
 msgstr "All"
+
+#: alimentacion/templates/alimentacion/hoja.html
+msgid "Dado en sesiones del diario"
+msgstr "Given in log sessions"
 
 #: alimentacion/templates/alimentacion/hoja.html
 msgid "Medicación y suplementos"
@@ -221,59 +399,59 @@ msgstr "Add food item"
 msgid "Guardar dieta"
 msgstr "Save diet"
 
-#: alimentacion/views.py:105
+#: alimentacion/views.py:106
 msgid "Cantidad no válida."
 msgstr "Invalid quantity."
 
-#: alimentacion/views.py:158
+#: alimentacion/views.py:159
 msgid "Individuo"
 msgstr "Individual"
 
-#: alimentacion/views.py:162
+#: alimentacion/views.py:163
 msgid "Pautado (g)"
 msgstr "Prescribed (g)"
 
-#: alimentacion/views.py:163
+#: alimentacion/views.py:164
 msgid "Consumido (g)"
 msgstr "Eaten (g)"
 
-#: alimentacion/views.py:164
+#: alimentacion/views.py:165
 msgid "Kcal"
 msgstr "Kcal"
 
-#: alimentacion/views.py:165
+#: alimentacion/views.py:166
 msgid "Observaciones"
 msgstr "Remarks"
 
-#: alimentacion/views.py:179
+#: alimentacion/views.py:180
 msgid "Hoja diaria"
 msgstr "Daily sheet"
 
-#: alimentacion/views.py:227
+#: alimentacion/views.py:228
 msgid "Dieta guardada. La anterior queda en el historial."
 msgstr "Diet saved. The previous one stays in the history."
 
-#: alimentacion/views.py:242
+#: alimentacion/views.py:243
 msgid "Grupo"
 msgstr "Group"
 
-#: alimentacion/views.py:243
+#: alimentacion/views.py:244
 msgid "Kcal/kg"
 msgstr "Kcal/kg"
 
-#: alimentacion/views.py:244
+#: alimentacion/views.py:245
 msgid "Conservación"
 msgstr "Storage"
 
-#: alimentacion/views.py:245
+#: alimentacion/views.py:246
 msgid "Propio de"
 msgstr "Owned by"
 
-#: alimentacion/views.py:245
+#: alimentacion/views.py:246
 msgid "Común"
 msgstr "Shared"
 
-#: alimentacion/views.py:255
+#: alimentacion/views.py:256
 msgid "Nuevo alimento"
 msgstr "New food item"
 
@@ -395,10 +573,6 @@ msgstr "There are no stores within your scope."
 msgid "Movimientos de alimento"
 msgstr "Food movements"
 
-#: almacenes/views.py:42
-msgid "Fecha"
-msgstr "Date"
-
 #: almacenes/views.py:44
 msgid "Alimento"
 msgstr "Food item"
@@ -435,6 +609,22 @@ msgstr "Stock"
 msgid "Nuevo movimiento de alimento"
 msgstr "New food movement"
 
+#: core/exportar.py:194
+#, python-format
+msgid "Generado el %(fecha)s"
+msgstr "Generated on %(fecha)s"
+
+#: core/exportar.py:196
+#, python-format
+msgid "Página %(n)s"
+msgstr "Page %(n)s"
+
+#: core/exportar.py:243
+#, python-format
+msgid ""
+"Se muestran las primeras %(n)s filas; usa CSV para el listado completo."
+msgstr "Showing the first %(n)s rows; use CSV for the full list."
+
 #: core/models.py:102
 msgid "cambio"
 msgstr "change"
@@ -467,7 +657,7 @@ msgstr "modified by"
 msgid "versión"
 msgstr "version"
 
-#: core/tablas.py:85
+#: core/tablas.py:87
 msgid "sí / no"
 msgstr "yes / no"
 
@@ -832,6 +1022,18 @@ msgstr "trainer"
 msgid "valor"
 msgstr "value"
 
+#: diario/models.py:216
+msgid "gramos"
+msgstr "grams"
+
+#: diario/models.py:219
+msgid "comida en la sesión"
+msgstr "food in the session"
+
+#: diario/models.py:220
+msgid "comida en las sesiones"
+msgstr "food in sessions"
+
 #: diario/models.py:27
 msgid "Global"
 msgstr "Global"
@@ -896,6 +1098,14 @@ msgstr "minimum trainers"
 msgid "máximo de entrenadores"
 msgstr "maximum trainers"
 
+#: diario/servicios.py:166
+msgid "Cantidad de comida no válida."
+msgstr "Invalid food amount."
+
+#: diario/servicios.py:169
+msgid "Elige el alimento del extra."
+msgstr "Choose the extra food."
+
 #: diario/servicios.py:50
 msgid "Número no válido."
 msgstr "Invalid number."
@@ -926,6 +1136,56 @@ msgstr "Enter at least %(n)s trainer(s)."
 #, python-format
 msgid "Como máximo puede haber %(n)s entrenador(es)."
 msgstr "There can be at most %(n)s trainer(s)."
+
+#: diario/templates/diario/_comida.html
+msgid ""
+"La comida que ves es del día original de la sesión. Si cambias la fecha, "
+"guarda primero y vuelve a abrirla."
+msgstr ""
+"The food shown is for the session's original day. If you change the date, "
+"save first and reopen it."
+
+#: diario/templates/diario/_comida.html
+msgid ""
+"No tienes permiso para anotar alimentación; solo se muestra lo pautado."
+msgstr "You can't record feeding; only the plan is shown."
+
+#: diario/templates/diario/_comida.html
+#, python-format
+msgid "%(c)s de %(p)s g dados"
+msgstr "%(c)s of %(p)s g given"
+
+#: diario/templates/diario/_comida.html
+msgid "extra"
+msgstr "extra"
+
+#: diario/templates/diario/_comida.html
+msgid "Dar todo lo pendiente"
+msgstr "Give everything pending"
+
+#: diario/templates/diario/_comida.html
+msgid "Gramos dados"
+msgstr "Grams given"
+
+#: diario/templates/diario/_comida.html
+msgid "No hay tomas pautadas para este día. Puedes anotar un extra."
+msgstr "No planned feeds for this day. You can add an extra."
+
+#: diario/templates/diario/_comida.html
+msgid "— Alimento —"
+msgstr "— Food —"
+
+#: diario/templates/diario/_comida.html
+msgid "Gramos"
+msgstr "Grams"
+
+#: diario/templates/diario/_comida.html
+msgid "Añadir comida extra"
+msgstr "Add extra food"
+
+#: diario/templates/diario/_comida.html
+msgid "Lo que anotes aquí se suma a la alimentación del día del individuo."
+msgstr "What you enter here is added to the individual's feeding for the day."
 
 #: diario/templates/diario/configuracion.html
 msgid "Comportamientos"
@@ -972,10 +1232,6 @@ msgid "Heredado:"
 msgstr "Inherited:"
 
 #: diario/templates/diario/configuracion_editar.html
-msgid "Resultado"
-msgstr "Result"
-
-#: diario/templates/diario/configuracion_editar.html
 #, python-format
 msgid "Entrenadores: de %(mn)s a %(mx)s"
 msgstr "Trainers: %(mn)s to %(mx)s"
@@ -1019,10 +1275,6 @@ msgstr[0] "%(n)s behaviour"
 msgstr[1] "%(n)s behaviours"
 
 #: diario/templates/diario/dia.html
-msgid "Historial"
-msgstr "History"
-
-#: diario/templates/diario/dia.html
 msgid "Día"
 msgstr "Day"
 
@@ -1034,10 +1286,6 @@ msgstr "%(hechos)s of %(total)s with a session"
 #: diario/templates/diario/dia.html
 msgid "No tienes equipos asignados"
 msgstr "You have no teams assigned"
-
-#: diario/templates/diario/dia.html
-msgid "Este equipo no tiene individuos activos"
-msgstr "This team has no active individuals"
 
 #: diario/templates/diario/dia.html
 msgid "Sin sesión"
@@ -1086,6 +1334,10 @@ msgstr "Interactions"
 #: diario/templates/diario/sesion.html
 msgid "Sin comentarios."
 msgstr "No comments."
+
+#: diario/templates/diario/sesion.html
+msgid "Comida en la sesión"
+msgstr "Food in the session"
 
 #: diario/templates/diario/sesion.html
 msgid "Sesiones de ese día"
@@ -1167,68 +1419,68 @@ msgid_plural "%(n)s obligatorios"
 msgstr[0] "%(n)s required"
 msgstr[1] "%(n)s required"
 
-#: diario/views.py:144
+#: diario/views.py:166
+msgid ""
+"Has cambiado la fecha: la comida anotada era de otro día. Quítala o vuelve a"
+" abrir la sesión con la fecha correcta."
+msgstr ""
+"You changed the date: the food entered was for another day. Remove it or "
+"reopen the session with the right date."
+
+#: diario/views.py:188
 msgid "Era el último individuo del equipo."
 msgstr "That was the last individual in the team."
 
-#: diario/views.py:156
+#: diario/views.py:200
 #, python-format
 msgid "Sesión %(n)s de %(nombre)s guardada."
 msgstr "Session %(n)s for %(nombre)s saved."
 
-#: diario/views.py:226
+#: diario/views.py:275
 msgid "Sesión borrada."
 msgstr "Session deleted."
 
-#: diario/views.py:233
+#: diario/views.py:282
 msgid "Historial del diario"
 msgstr "Log history"
 
-#: diario/views.py:241
+#: diario/views.py:290
 msgid "Sesión"
 msgstr "Session"
 
-#: diario/views.py:244
+#: diario/views.py:293
 msgid "Entrenadores"
 msgstr "Trainers"
 
-#: diario/views.py:258
+#: diario/views.py:307
 msgid "Diario del día"
 msgstr "Today's log"
 
-#: diario/views.py:367
+#: diario/views.py:416
 msgid "Configuración guardada."
 msgstr "Settings saved."
 
-#: diario/views.py:385
+#: diario/views.py:434
 msgid "Comportamientos del diario"
 msgstr "Log behaviours"
 
-#: diario/views.py:390
+#: diario/views.py:439
 msgid "Comportamiento"
 msgstr "Behaviour"
 
-#: diario/views.py:392
+#: diario/views.py:441
 msgid "Bloque"
 msgstr "Block"
 
-#: diario/views.py:394
-msgid "Mín."
-msgstr "Min."
-
-#: diario/views.py:395
-msgid "Máx."
-msgstr "Max."
-
-#: diario/views.py:405
+#: diario/views.py:454
 msgid "Configuración"
 msgstr "Settings"
 
-#: diario/views.py:407
+#: diario/views.py:456
 msgid "Roles de entrenador"
 msgstr "Trainer roles"
 
-#: diario/views.py:415
+#: diario/views.py:464
 msgid "Nuevo comportamiento"
 msgstr "New behaviour"
 
@@ -1425,6 +1677,139 @@ msgstr "enrichment session"
 msgid "calendario de enriquecimiento"
 msgstr "enrichment calendar"
 
+#: enriquecimiento/templates/enriquecimiento/_nav.html
+msgid "Calendario"
+msgstr "Calendar"
+
+#: enriquecimiento/templates/enriquecimiento/_nav.html
+msgid "Planes"
+msgstr "Plans"
+
+#: enriquecimiento/templates/enriquecimiento/calendario.html
+msgid "Registrar hoy"
+msgstr "Record today"
+
+#: enriquecimiento/templates/enriquecimiento/calendario.html
+msgid "Todos los tipos"
+msgstr "All types"
+
+#: enriquecimiento/templates/enriquecimiento/calendario.html
+msgid "planificadas"
+msgstr "planned"
+
+#: enriquecimiento/templates/enriquecimiento/calendario.html
+msgid "realizadas"
+msgstr "done"
+
+#: enriquecimiento/templates/enriquecimiento/calendario.html
+msgid "sin marcar"
+msgstr "unmarked"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "Registro del día"
+msgstr "Daily record"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "Día anterior"
+msgstr "Previous day"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "Día siguiente"
+msgstr "Next day"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "Hoy"
+msgstr "Today"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "Equipo"
+msgstr "Team"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "Todos los equipos"
+msgstr "All teams"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+#, python-format
+msgid "%(hechas)s de %(total)s anotadas"
+msgstr "%(hechas)s of %(total)s recorded"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "¿Realizada?"
+msgstr "Done?"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "Hecha"
+msgstr "Done"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "No hecha"
+msgstr "Not done"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "Pendiente"
+msgstr "Pending"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "Respuesta"
+msgstr "Response"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "Respuesta del animal (1-5)"
+msgstr "Animal's response (1-5)"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "Notas (opcional)"
+msgstr "Notes (optional)"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "No hay enriquecimiento planificado para este día"
+msgstr "No enrichment planned for this day"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "Ver planes"
+msgstr "See plans"
+
+#: enriquecimiento/templates/enriquecimiento/dia.html
+msgid "Guardar el día"
+msgstr "Save the day"
+
+#: enriquecimiento/templates/enriquecimiento/individuo.html
+msgid "Respuesta media"
+msgstr "Average response"
+
+#: enriquecimiento/templates/enriquecimiento/individuo.html
+msgid "Sin valoraciones"
+msgstr "No ratings"
+
+#: enriquecimiento/templates/enriquecimiento/individuo.html
+msgid "Historial"
+msgstr "History"
+
+#: enriquecimiento/templates/enriquecimiento/individuo.html
+msgid "Sin actividades en este periodo."
+msgstr "No activities in this period."
+
+#: enriquecimiento/templates/enriquecimiento/individuo.html
+msgid "Lo que mejor funciona"
+msgstr "What works best"
+
+#: enriquecimiento/templates/enriquecimiento/individuo.html
+msgid "Próximas dos semanas"
+msgstr "Next two weeks"
+
+#: enriquecimiento/templates/enriquecimiento/individuo.html
+msgid "Nada planificado."
+msgstr "Nothing planned."
+
+#: enriquecimiento/templates/enriquecimiento/individuos.html
+msgid "Enriquecimiento por individuo"
+msgstr "Enrichment by individual"
+
+#: enriquecimiento/templates/enriquecimiento/individuos.html
+msgid "Por individuo"
+msgstr "By individual"
+
 #: enriquecimiento/templates/enriquecimiento/plan.html
 msgid "Rehace las fechas futuras no anotadas"
 msgstr "Rebuilds future dates that have not been recorded"
@@ -1446,20 +1831,12 @@ msgid "Mes siguiente"
 msgstr "Next month"
 
 #: enriquecimiento/templates/enriquecimiento/plan.html
-msgid "Hecha"
-msgstr "Done"
-
-#: enriquecimiento/templates/enriquecimiento/plan.html
-msgid "No hecha"
-msgstr "Not done"
-
-#: enriquecimiento/templates/enriquecimiento/plan.html
 msgid "%(n)s actividad al día"
 msgid_plural "%(n)s actividades al día"
 msgstr[0] "%(n)s activity a day"
 msgstr[1] "%(n)s activities a day"
 
-#: enriquecimiento/views.py:141
+#: enriquecimiento/views.py:143
 #, python-format
 msgid "Calendario regenerado desde hoy: %(n)s actividades."
 msgstr "Calendar regenerated from today: %(n)s activities."
@@ -1467,14 +1844,6 @@ msgstr "Calendar regenerated from today: %(n)s activities."
 #: enriquecimiento/views.py:30
 msgid "Actividades de enriquecimiento"
 msgstr "Enrichment activities"
-
-#: enriquecimiento/views.py:36
-msgid "Actividad"
-msgstr "Activity"
-
-#: enriquecimiento/views.py:37
-msgid "Tipo"
-msgstr "Type"
 
 #: enriquecimiento/views.py:38
 msgid "De"
@@ -1489,41 +1858,112 @@ msgid "Activa"
 msgstr "Active"
 
 #: enriquecimiento/views.py:44
-msgid "Planes"
-msgstr "Plans"
+msgid "Enriquecimiento"
+msgstr "Enrichment"
 
-#: enriquecimiento/views.py:51
+#: enriquecimiento/views.py:50
 msgid "Nueva actividad de enriquecimiento"
 msgstr "New enrichment activity"
 
-#: enriquecimiento/views.py:66
+#: enriquecimiento/views.py:65
 msgid "Planes de enriquecimiento"
 msgstr "Enrichment plans"
 
-#: enriquecimiento/views.py:71
-msgid "Plan"
-msgstr "Plan"
-
-#: enriquecimiento/views.py:73
+#: enriquecimiento/views.py:72
 msgid "Desde"
 msgstr "From"
 
-#: enriquecimiento/views.py:74
+#: enriquecimiento/views.py:73
 msgid "Hasta"
 msgstr "To"
 
-#: enriquecimiento/views.py:75
+#: enriquecimiento/views.py:74
 msgid "Reparto"
 msgstr "Split"
 
-#: enriquecimiento/views.py:82
+#: enriquecimiento/views.py:84
 msgid "Nuevo plan de enriquecimiento"
 msgstr "New enrichment plan"
 
-#: enriquecimiento/views.py:90
+#: enriquecimiento/views.py:92
 #, python-format
 msgid "Calendario generado: %(n)s actividades."
 msgstr "Calendar generated: %(n)s activities."
+
+#: enriquecimiento/visual.py:129
+#, python-format
+msgid "Enriquecimiento del día guardado (%(n)s cambios)."
+msgstr "Day's enrichment saved (%(n)s changes)."
+
+#: enriquecimiento/visual.py:185
+#, python-format
+msgid "Enriquecimiento de %(nombre)s"
+msgstr "Enrichment for %(nombre)s"
+
+#: enriquecimiento/visual.py:189
+msgid "Actividades"
+msgstr "Activities"
+
+#: enriquecimiento/visual.py:196
+msgid "Últimos días"
+msgstr "Last days"
+
+#: enriquecimiento/visual.py:196
+msgid "Especie"
+msgstr "Species"
+
+#: enriquecimiento/visual.py:70
+msgid "Fecha"
+msgstr "Date"
+
+#: enriquecimiento/visual.py:70
+msgid "Plan"
+msgstr "Plan"
+
+#: enriquecimiento/visual.py:70
+msgid "Equipo / división"
+msgstr "Team / division"
+
+#: enriquecimiento/visual.py:70
+msgid "Actividad"
+msgstr "Activity"
+
+#: enriquecimiento/visual.py:70
+msgid "Tipo"
+msgstr "Type"
+
+#: enriquecimiento/visual.py:70
+msgid "Realizada"
+msgstr "Done"
+
+#: enriquecimiento/visual.py:71
+msgid "Respuesta (1-5)"
+msgstr "Response (1-5)"
+
+#: enriquecimiento/visual.py:71
+msgid "Notas"
+msgstr "Notes"
+
+#: enriquecimiento/visual.py:74
+#, python-format
+msgid "Enriquecimiento de %(mes)s"
+msgstr "Enrichment for %(mes)s"
+
+#: enriquecimiento/visual.py:84
+msgid "Planificadas"
+msgstr "Planned"
+
+#: enriquecimiento/visual.py:84
+msgid "Realizadas"
+msgstr "Done"
+
+#: enriquecimiento/visual.py:85
+msgid "Sin marcar"
+msgstr "Unmarked"
+
+#: enriquecimiento/visual.py:86
+msgid "Por tipo"
+msgstr "By type"
 
 #: individuos/forms.py:24
 msgid "Equipo principal"
@@ -1537,6 +1977,66 @@ msgstr "The photo is too large."
 msgid "El equipo principal no puede estar también como compartido."
 msgstr "The main team cannot also be a shared team."
 
+#: individuos/informe.py:30
+msgid "Sexo"
+msgstr "Sex"
+
+#: individuos/informe.py:31
+msgid "Nacimiento"
+msgstr "Birth"
+
+#: individuos/informe.py:33
+#, python-format
+msgid "%(n)s años"
+msgstr "%(n)s years"
+
+#: individuos/informe.py:37
+msgid "Dato"
+msgstr "Item"
+
+#: individuos/informe.py:37
+msgid "Datos del individuo"
+msgstr "Individual details"
+
+#: individuos/informe.py:45
+msgid "Ficha médica"
+msgstr "Medical record"
+
+#: individuos/informe.py:51
+msgid "Último peso"
+msgstr "Last weight"
+
+#: individuos/informe.py:53
+msgid "Pesajes en el periodo"
+msgstr "Weighings in the period"
+
+#: individuos/informe.py:60
+#, python-format
+msgid "Dieta vigente desde %(f)s"
+msgstr "Current diet since %(f)s"
+
+#: individuos/informe.py:68
+msgid "Consumo sobre lo pautado, últimos 30 días (%)"
+msgstr "Intake vs. plan, last 30 days (%)"
+
+#: individuos/informe.py:70
+msgid "Consumo"
+msgstr "Intake"
+
+#: individuos/informe.py:90
+msgid "No hay más datos que puedas consultar para este individuo."
+msgstr "There is no more data you can see for this individual."
+
+#: individuos/informe.py:91
+#, python-format
+msgid "Informe de %(nombre)s"
+msgstr "Report on %(nombre)s"
+
+#: individuos/informe.py:92
+#, python-format
+msgid "últimos %(n)s días"
+msgstr "last %(n)s days"
+
 #: individuos/models.py:109
 msgid "identificación"
 msgstr "identification"
@@ -1548,10 +2048,6 @@ msgstr "date assigned"
 #: individuos/models.py:115
 msgid "identificaciones"
 msgstr "identifications"
-
-#: individuos/models.py:126
-msgid "Alta"
-msgstr "Arrival"
 
 #: individuos/models.py:131
 msgid "hacia"
@@ -1689,21 +2185,13 @@ msgstr "individual"
 msgid "El individuo debe pertenecer a un equipo."
 msgstr "The individual must belong to a team."
 
-#: individuos/models.py:92
-msgid "La fecha no puede ser futura."
-msgstr "The date cannot be in the future."
-
 #: individuos/models.py:94
 msgid "La instalación es de otra empresa."
 msgstr "The facility belongs to another company."
 
 #: individuos/templates/individuos/ficha.html
-msgid "Peso"
-msgstr "Weight"
-
-#: individuos/templates/individuos/ficha.html
-msgid "Último peso"
-msgstr "Last weight"
+msgid "Informe PDF para veterinarios externos o inspecciones"
+msgstr "PDF report for external vets or inspections"
 
 #: individuos/templates/individuos/ficha.html
 msgid "Dieta"
@@ -1754,10 +2242,6 @@ msgid "Dieta vigente"
 msgstr "Current diet"
 
 #: individuos/templates/individuos/ficha.html
-msgid "Total"
-msgstr "Total"
-
-#: individuos/templates/individuos/ficha.html
 msgid "Composición de la dieta"
 msgstr "Diet composition"
 
@@ -1780,18 +2264,6 @@ msgstr "Kcal eaten and prescribed"
 #: individuos/templates/individuos/ficha.html
 msgid "Ver el diario de alimentación completo"
 msgstr "See the full feeding diary"
-
-#: individuos/templates/individuos/ficha.html
-msgid "umbral"
-msgstr "threshold"
-
-#: individuos/templates/individuos/ficha.html
-msgid "Umbral"
-msgstr "Threshold"
-
-#: individuos/templates/individuos/ficha.html
-msgid "Ficha médica"
-msgstr "Medical record"
 
 #: individuos/templates/individuos/ficha.html
 msgid "Editar ficha médica"
@@ -1818,28 +2290,12 @@ msgid "Vacunación y desparasitación"
 msgstr "Vaccination and deworming"
 
 #: individuos/templates/individuos/ficha.html
-msgid "Lesiones"
-msgstr "Injuries"
-
-#: individuos/templates/individuos/ficha.html
-msgid "Zona"
-msgstr "Area"
-
-#: individuos/templates/individuos/ficha.html
-msgid "Gravedad"
-msgstr "Severity"
-
-#: individuos/templates/individuos/ficha.html
 msgid "Sin lesiones registradas."
 msgstr "No injuries recorded."
 
 #: individuos/templates/individuos/ficha.html
 msgid "Revisiones, pruebas y controles"
 msgstr "Check-ups, tests and checks"
-
-#: individuos/templates/individuos/ficha.html
-msgid "Título"
-msgstr "Title"
 
 #: individuos/templates/individuos/ficha.html
 msgid "Historial de pautas"
@@ -1908,36 +2364,24 @@ msgstr[0] "%(n)s year"
 msgstr[1] "%(n)s years"
 
 #: individuos/templates/individuos/lista.html
-msgid "Ver como tabla"
-msgstr "View as table"
-
-#: individuos/templates/individuos/lista.html
 msgid "Buscar por nombre, especie o identificación…"
 msgstr "Search by name, species or ID…"
-
-#: individuos/templates/individuos/lista.html
-msgid "Buscar"
-msgstr "Search"
 
 #: individuos/templates/individuos/lista.html
 msgid "Todos los grupos"
 msgstr "All groups"
 
 #: individuos/templates/individuos/lista.html
-msgid "Todos los equipos"
-msgstr "All teams"
-
-#: individuos/templates/individuos/lista.html
 msgid "Cualquier estado"
 msgstr "Any status"
 
 #: individuos/templates/individuos/lista.html
-msgid "Lesión en seguimiento"
-msgstr "Injury being monitored"
+msgid "Medicación activa"
+msgstr "Active medication"
 
 #: individuos/templates/individuos/lista.html
-msgid "No hay individuos que coincidan"
-msgstr "No matching individuals"
+msgid "Lesión en seguimiento"
+msgstr "Injury being monitored"
 
 #: individuos/templates/individuos/lista.html
 msgid "Quitar filtros"
@@ -1956,51 +2400,35 @@ msgstr "Page %(n)s of %(t)s"
 msgid "Siguiente"
 msgstr "Next"
 
-#: individuos/views.py:101
+#: individuos/views.py:100
 msgid "Nuevo individuo"
 msgstr "New individual"
 
-#: individuos/views.py:178
+#: individuos/views.py:177
 msgid "El último peso está fuera del umbral establecido."
 msgstr "The last weight is outside the set threshold."
 
-#: individuos/views.py:180
+#: individuos/views.py:179
 #, python-format
 msgid "Tiene %(n)s lesión(es) en seguimiento."
 msgstr "Has %(n)s injury(ies) being followed up."
 
-#: individuos/views.py:206
+#: individuos/views.py:205
 msgid "Identificación añadida."
 msgstr "Identification added."
 
-#: individuos/views.py:208
+#: individuos/views.py:207
 #, python-format
 msgid "Revisa la identificación: %(e)s"
 msgstr "Check the identification: %(e)s"
 
-#: individuos/views.py:217
+#: individuos/views.py:216
 msgid "Identificación eliminada."
 msgstr "Identification removed."
-
-#: individuos/views.py:45
-msgid "Sexo"
-msgstr "Sex"
-
-#: individuos/views.py:46
-msgid "Nacimiento"
-msgstr "Birth"
-
-#: individuos/views.py:54
-msgid "Ver como tarjetas"
-msgstr "View as cards"
 
 #: instalaciones/forms.py:14
 msgid "Pertenece a"
 msgstr "Belongs to"
-
-#: instalaciones/forms.py:69
-msgid "Fecha y hora"
-msgstr "Date and time"
 
 #: instalaciones/forms.py:77
 #, python-format
@@ -2163,6 +2591,66 @@ msgstr "facility parameter"
 msgid "parámetros de la instalación"
 msgstr "facility parameters"
 
+#: instalaciones/templates/instalaciones/control.html
+msgid "Nuevo control"
+msgstr "New check"
+
+#: instalaciones/templates/instalaciones/control.html
+msgid "Guardar control"
+msgstr "Save check"
+
+#: instalaciones/templates/instalaciones/controles.html
+msgid "Todos los controles"
+msgstr "All checks"
+
+#: instalaciones/templates/instalaciones/controles.html
+msgid "Informe"
+msgstr "Report"
+
+#: instalaciones/templates/instalaciones/controles.html
+msgid "con gráficos"
+msgstr "with charts"
+
+#: instalaciones/templates/instalaciones/controles.html
+msgid "Últimos 7 días"
+msgstr "Last 7 days"
+
+#: instalaciones/templates/instalaciones/controles.html
+msgid "Últimos 30 días"
+msgstr "Last 30 days"
+
+#: instalaciones/templates/instalaciones/controles.html
+msgid "Últimos 90 días"
+msgstr "Last 90 days"
+
+#: instalaciones/templates/instalaciones/controles.html
+msgid "Último año"
+msgstr "Last year"
+
+#: instalaciones/templates/instalaciones/controles.html
+msgid "Instalación o código…"
+msgstr "Facility or code…"
+
+#: instalaciones/templates/instalaciones/controles.html
+msgid "Todas"
+msgstr "All"
+
+#: instalaciones/templates/instalaciones/controles.html
+msgid "Control atrasado o sin controles"
+msgstr "Overdue or no checks"
+
+#: instalaciones/templates/instalaciones/controles.html
+msgid "Nunca"
+msgstr "Never"
+
+#: instalaciones/templates/instalaciones/controles.html
+msgid "Informe PDF"
+msgstr "PDF report"
+
+#: instalaciones/templates/instalaciones/controles.html
+msgid "No hay instalaciones con controles configurados"
+msgstr "No facilities with checks configured"
+
 #: instalaciones/templates/instalaciones/ficha.html
 msgid "Parámetros"
 msgstr "Parameters"
@@ -2180,20 +2668,8 @@ msgid "Sin parámetros configurados."
 msgstr "No parameters set up."
 
 #: instalaciones/templates/instalaciones/ficha.html
-msgid "Mínimo"
-msgstr "Minimum"
-
-#: instalaciones/templates/instalaciones/ficha.html
-msgid "Máximo"
-msgstr "Maximum"
-
-#: instalaciones/templates/instalaciones/ficha.html
 msgid "Últimos controles"
 msgstr "Latest checks"
-
-#: instalaciones/templates/instalaciones/ficha.html
-msgid "Todos"
-msgstr "All"
 
 #: instalaciones/templates/instalaciones/ficha.html
 msgid "Valores"
@@ -2211,6 +2687,26 @@ msgstr "no"
 msgid "Sin controles."
 msgstr "No checks."
 
+#: instalaciones/templates/instalaciones/lista.html
+msgid "Nueva"
+msgstr "New"
+
+#: instalaciones/templates/instalaciones/lista.html
+msgid "Nombre, código o descripción…"
+msgstr "Name, code or description…"
+
+#: instalaciones/templates/instalaciones/lista.html
+msgid "Valores fuera de rango"
+msgstr "Values out of range"
+
+#: instalaciones/templates/instalaciones/lista.html
+msgid "Agua"
+msgstr "Water"
+
+#: instalaciones/templates/instalaciones/lista.html
+msgid "No hay instalaciones que coincidan"
+msgstr "No matching facilities"
+
 #: instalaciones/templates/instalaciones/parametros.html
 msgid "Parámetros de control"
 msgstr "Check parameters"
@@ -2218,10 +2714,6 @@ msgstr "Check parameters"
 #: instalaciones/templates/instalaciones/parametros.html
 msgid "Qué se controla en esta instalación"
 msgstr "What is checked in this facility"
-
-#: instalaciones/templates/instalaciones/parametros.html
-msgid "Parámetro"
-msgstr "Parameter"
 
 #: instalaciones/templates/instalaciones/parametros.html
 msgid "Obligatorio"
@@ -2240,22 +2732,6 @@ msgstr "Check saved with %(n)s out-of-range value(s)."
 msgid "Control guardado."
 msgstr "Check saved."
 
-#: instalaciones/views.py:156
-msgid "Nuevo control"
-msgstr "New check"
-
-#: instalaciones/views.py:174
-msgid "Fuera de rango"
-msgstr "Out of range"
-
-#: instalaciones/views.py:43
-msgid "Instalación"
-msgstr "Facility"
-
-#: instalaciones/views.py:45
-msgid "Subtipo"
-msgstr "Subtype"
-
 #: instalaciones/views.py:48
 msgid "Dentro de"
 msgstr "Inside"
@@ -2263,6 +2739,59 @@ msgstr "Inside"
 #: instalaciones/views.py:56
 msgid "Nueva instalación"
 msgstr "New facility"
+
+#: instalaciones/visual.py:128
+msgid "Fecha y hora"
+msgstr "Date and time"
+
+#: instalaciones/visual.py:128
+msgid "Instalación"
+msgstr "Facility"
+
+#: instalaciones/visual.py:128
+msgid "Parámetro"
+msgstr "Parameter"
+
+#: instalaciones/visual.py:128
+msgid "Valor"
+msgstr "Value"
+
+#: instalaciones/visual.py:129
+msgid "Fuera de rango"
+msgstr "Out of range"
+
+#: instalaciones/visual.py:146
+msgid "Con valores fuera de rango"
+msgstr "With out-of-range values"
+
+#: instalaciones/visual.py:211
+msgid "Código"
+msgstr "Code"
+
+#: instalaciones/visual.py:211
+msgid "Subtipo"
+msgstr "Subtype"
+
+#: instalaciones/visual.py:212
+msgid "Último control"
+msgstr "Last check"
+
+#: instalaciones/visual.py:67
+msgid "Sin controles"
+msgstr "No checks"
+
+#: instalaciones/visual.py:70
+#, python-format
+msgid "%(n)s fuera de rango"
+msgstr "%(n)s out of range"
+
+#: instalaciones/visual.py:72
+msgid "Control atrasado"
+msgstr "Check overdue"
+
+#: instalaciones/visual.py:73
+msgid "En rango"
+msgstr "In range"
 
 #: organizacion/forms.py:75
 msgid ""
@@ -2419,10 +2948,6 @@ msgstr "Choose a company first."
 #: organizacion/views.py:71
 msgid "Creado correctamente."
 msgstr "Created successfully."
-
-#: salud/apps.py:7
-msgid "Salud"
-msgstr "Health"
 
 #: salud/forms.py:39
 msgid "Dar de alta la lesión con esta fecha"
@@ -2782,6 +3307,104 @@ msgstr "progress"
 msgid "tratamiento"
 msgstr "treatment"
 
+#: salud/pesos.py:104
+msgid "Bajo umbral"
+msgstr "Below threshold"
+
+#: salud/pesos.py:104
+msgid "Sobre umbral"
+msgstr "Above threshold"
+
+#: salud/pesos.py:105
+msgid "Estado de pesos"
+msgstr "Weight status"
+
+#: salud/pesos.py:109
+msgid "Fuera de umbral"
+msgstr "Outside threshold"
+
+#: salud/pesos.py:110
+msgid "Sin pesar en 30 días"
+msgstr "Not weighed in 30 days"
+
+#: salud/pesos.py:145
+msgid "Peso no válido."
+msgstr "Invalid weight."
+
+#: salud/pesos.py:149
+msgid "La fecha no puede ser futura."
+msgstr "The date cannot be in the future."
+
+#: salud/pesos.py:160
+#, python-format
+msgid "%(n)s pesos guardados."
+msgstr "%(n)s weights saved."
+
+#: salud/pesos.py:162
+#, python-format
+msgid "Fuera de umbral: %(nombres)s"
+msgstr "Outside threshold: %(nombres)s"
+
+#: salud/pesos.py:165
+msgid "No has escrito ningún peso."
+msgstr "You didn't enter any weight."
+
+#: salud/pesos.py:209
+msgid "Pesos"
+msgstr "Weights"
+
+#: salud/pesos.py:209
+msgid "Peso (kg)"
+msgstr "Weight (kg)"
+
+#: salud/pesos.py:219
+msgid "Inicial (kg)"
+msgstr "Initial (kg)"
+
+#: salud/pesos.py:219
+msgid "Final (kg)"
+msgstr "Final (kg)"
+
+#: salud/pesos.py:219
+msgid "Mínimo"
+msgstr "Minimum"
+
+#: salud/pesos.py:220
+msgid "Máximo"
+msgstr "Maximum"
+
+#: salud/pesos.py:220
+msgid "Cambio (%)"
+msgstr "Change (%)"
+
+#: salud/pesos.py:223
+msgid "Evolución del peso"
+msgstr "Weight trend"
+
+#: salud/pesos.py:98
+msgid "Último peso (kg)"
+msgstr "Last weight (kg)"
+
+#: salud/pesos.py:98
+msgid "Variación (%)"
+msgstr "Change (%)"
+
+#: salud/pesos.py:99
+msgid "Mínimo (kg)"
+msgstr "Minimum (kg)"
+
+#: salud/pesos.py:99
+msgid "Máximo (kg)"
+msgstr "Maximum (kg)"
+
+#: salud/templates/salud/_nav.html
+msgid "Resumen"
+msgstr "Overview"
+
+#: salud/templates/salud/_nav.html
+msgid "Registros"
+msgstr "Records"
+
 #: salud/templates/salud/accion_pauta.html
 msgid "Prolongar o cambiar la fecha de fin"
 msgstr "Extend or change the end date"
@@ -2818,6 +3441,65 @@ msgstr "No follow-ups."
 msgid "Añadir seguimiento"
 msgstr "Add follow-up"
 
+#: salud/templates/salud/medicacion.html
+msgid "Tomas pendientes hoy"
+msgstr "Doses due today"
+
+#: salud/templates/salud/medicacion.html
+msgid "Individuo o producto…"
+msgstr "Individual or product…"
+
+#: salud/templates/salud/medicacion.html
+msgid "con"
+msgstr "with"
+
+#: salud/templates/salud/medicacion.html
+msgid "sin fin"
+msgstr "no end"
+
+#: salud/templates/salud/medicacion.html
+msgid "No dada"
+msgstr "Not given"
+
+#: salud/templates/salud/medicacion.html
+msgid "No hay medicación ni suplementación activa"
+msgstr "No active medication or supplements"
+
+#: salud/templates/salud/medicacion.html
+msgid "queda %(n)s día"
+msgid_plural "quedan %(n)s días"
+msgstr[0] "%(n)s day left"
+msgstr[1] "%(n)s days left"
+
+#: salud/templates/salud/panel.html
+msgid "Tomas de medicación hoy"
+msgstr "Medication doses today"
+
+#: salud/templates/salud/panel.html
+msgid "Pesos fuera de umbral"
+msgstr "Weights outside threshold"
+
+#: salud/templates/salud/panel.html
+msgid "Registros en 30 días"
+msgstr "Records in 30 days"
+
+#: salud/templates/salud/panel.html
+msgid "Medicación de hoy"
+msgstr "Today's medication"
+
+#: salud/templates/salud/panel.html
+#, python-format
+msgid "hace %(d)s"
+msgstr "%(d)s ago"
+
+#: salud/templates/salud/panel.html
+msgid "Últimos registros de salud"
+msgstr "Latest health records"
+
+#: salud/templates/salud/panel.html
+msgid "Ir a la salud de un individuo"
+msgstr "Go to an individual's health"
+
 #: salud/templates/salud/parciales/pautas.html
 msgid "Forma"
 msgstr "Form"
@@ -2829,6 +3511,117 @@ msgstr "Extend or change dates"
 #: salud/templates/salud/parciales/pautas.html
 msgid "No hay pautas."
 msgstr "No treatments."
+
+#: salud/templates/salud/pesos.html
+msgid "Gráficos"
+msgstr "Charts"
+
+#: salud/templates/salud/pesos.html
+msgid "Todos los pesajes"
+msgstr "All weighings"
+
+#: salud/templates/salud/pesos.html
+msgid "Nombre o especie…"
+msgstr "Name or species…"
+
+#: salud/templates/salud/pesos.html
+msgid "Mostrar"
+msgstr "Show"
+
+#: salud/templates/salud/pesos.html
+msgid "Todos"
+msgstr "All"
+
+#: salud/templates/salud/pesos.html
+msgid "Bajo"
+msgstr "Low"
+
+#: salud/templates/salud/pesos.html
+msgid "Alto"
+msgstr "High"
+
+#: salud/templates/salud/pesos.html
+msgid "umbral"
+msgstr "threshold"
+
+#: salud/templates/salud/pesos.html
+msgid "Sin pesajes todavía."
+msgstr "No weighings yet."
+
+#: salud/templates/salud/pesos.html
+msgid "Peso"
+msgstr "Weight"
+
+#: salud/templates/salud/pesos.html
+msgid "Evolución"
+msgstr "Trend"
+
+#: salud/templates/salud/pesos.html
+msgid "No hay individuos que coincidan"
+msgstr "No matching individuals"
+
+#: salud/templates/salud/pesos.html
+msgid "hace %(n)s día"
+msgid_plural "hace %(n)s días"
+msgstr[0] "%(n)s day ago"
+msgstr[1] "%(n)s days ago"
+
+#: salud/templates/salud/pesos_graficos.html
+msgid "Elegir individuos"
+msgstr "Choose individuals"
+
+#: salud/templates/salud/pesos_graficos.html
+msgid "Mín."
+msgstr "Min."
+
+#: salud/templates/salud/pesos_graficos.html
+msgid "Máx."
+msgstr "Max."
+
+#: salud/templates/salud/pesos_graficos.html
+msgid "No hay pesajes en este periodo"
+msgstr "No weighings in this period"
+
+#: salud/templates/salud/pesos_graficos.html
+msgid "%(n)s individuo elegido (máx. 20)"
+msgid_plural "%(n)s individuos elegidos (máx. 20)"
+msgstr[0] "%(n)s individual chosen (max. 20)"
+msgstr[1] "%(n)s individuals chosen (max. 20)"
+
+#: salud/templates/salud/pesos_graficos.html
+msgid "%(n)s pesaje"
+msgid_plural "%(n)s pesajes"
+msgstr[0] "%(n)s weighing"
+msgstr[1] "%(n)s weighings"
+
+#: salud/templates/salud/pesos_toma.html
+#, python-format
+msgid "Pesos del %(f)s"
+msgstr "Weights for %(f)s"
+
+#: salud/templates/salud/pesos_toma.html
+msgid "Deja en blanco a quien no peses hoy."
+msgstr "Leave blank anyone you don't weigh today."
+
+#: salud/templates/salud/pesos_toma.html
+msgid "Último"
+msgstr "Last"
+
+#: salud/templates/salud/pesos_toma.html
+msgid "Sin pesajes"
+msgstr "No weighings"
+
+#: salud/templates/salud/pesos_toma.html
+msgid "Umbral"
+msgstr "Threshold"
+
+#: salud/templates/salud/pesos_toma.html
+msgid "Este equipo no tiene individuos activos"
+msgstr "This team has no active individuals"
+
+#: salud/templates/salud/pesos_toma.html
+msgid "Guardar pesos"
+msgstr "Save weights"
 
 #: salud/views.py:126
 msgid "La fecha es anterior al inicio de la pauta."
@@ -2850,47 +3643,11 @@ msgstr "Another user changed the treatment. Try again."
 msgid "Seguimiento añadido."
 msgstr "Follow-up added."
 
-#: salud/views.py:204
-msgid "Medicación y suplementación activas"
-msgstr "Active medication and supplementation"
-
-#: salud/views.py:213
-msgid "Producto"
-msgstr "Product"
-
-#: salud/views.py:214
-msgid "Pauta"
-msgstr "Treatment"
-
-#: salud/views.py:215
-msgid "Con la toma"
-msgstr "With the feeding"
-
-#: salud/views.py:216
-msgid "Inicio"
-msgstr "Home"
-
-#: salud/views.py:217
-msgid "Fin"
-msgstr "End"
-
-#: salud/views.py:236
-msgid "Especie"
-msgstr "Species"
-
-#: salud/views.py:237
-msgid "Peso (kg)"
-msgstr "Weight (kg)"
-
-#: salud/views.py:238
-msgid "Notas"
-msgstr "Notes"
-
-#: salud/views.py:248
+#: salud/views.py:254
 msgid "No se puede borrar: ya tiene administraciones registradas. Cancélala."
 msgstr "Cannot delete: it already has recorded doses. Cancel it instead."
 
-#: salud/views.py:251
+#: salud/views.py:257
 msgid "Pauta borrada."
 msgstr "Treatment deleted."
 
@@ -2926,6 +3683,74 @@ msgstr "New medication"
 msgid "Nueva suplementación"
 msgstr "New supplementation"
 
+#: salud/vistas_panel.py:103
+msgid "Título"
+msgstr "Title"
+
+#: salud/vistas_panel.py:104
+msgid "Resultado"
+msgstr "Result"
+
+#: salud/vistas_panel.py:105
+msgid "Veterinario"
+msgstr "Vet"
+
+#: salud/vistas_panel.py:129
+msgid "Producto"
+msgstr "Product"
+
+#: salud/vistas_panel.py:129
+msgid "Vía"
+msgstr "Route"
+
+#: salud/vistas_panel.py:129
+msgid "Pauta"
+msgstr "Treatment"
+
+#: salud/vistas_panel.py:129
+msgid "Con la toma"
+msgstr "With the feeding"
+
+#: salud/vistas_panel.py:129
+msgid "Inicio"
+msgstr "Home"
+
+#: salud/vistas_panel.py:130
+msgid "Fin"
+msgstr "End"
+
+#: salud/vistas_panel.py:130
+msgid "Prescrito por"
+msgstr "Prescribed by"
+
+#: salud/vistas_panel.py:133
+msgid "Medicación y suplementación activas"
+msgstr "Active medication and supplementation"
+
+#: salud/vistas_panel.py:69
+msgid "Lesiones"
+msgstr "Injuries"
+
+#: salud/vistas_panel.py:80
+msgid "Zona"
+msgstr "Area"
+
+#: salud/vistas_panel.py:81
+msgid "Gravedad"
+msgstr "Severity"
+
+#: salud/vistas_panel.py:82
+msgid "Causa"
+msgstr "Cause"
+
+#: salud/vistas_panel.py:83
+msgid "Alta"
+msgstr "Arrival"
+
+#: salud/vistas_panel.py:93
+msgid "Registros de salud"
+msgstr "Health records"
+
 #: templates/acceso.html
 msgid "Acceso"
 msgstr "Sign in"
@@ -2933,6 +3758,22 @@ msgstr "Sign in"
 #: templates/acceso.html
 msgid "Gestión de animales, entrenos y cuidados"
 msgstr "Animal, training and care management"
+
+#: templates/comun/lista.html
+msgid "Ver como tarjetas"
+msgstr "View as cards"
+
+#: templates/core/_consumo.html
+msgid "%% sobre lo pautado"
+msgstr "%% of plan"
+
+#: templates/core/_consumo.html
+msgid "Análisis"
+msgstr "Analysis"
+
+#: templates/core/_consumo.html
+msgid "Ayer"
+msgstr "Yesterday"
 
 #: templates/core/inicio.html
 #, python-format
@@ -2956,8 +3797,8 @@ msgid "Medicación"
 msgstr "Medication"
 
 #: templates/core/inicio.html
-msgid "Anotar peso"
-msgstr "Record weight"
+msgid "Pesar equipo"
+msgstr "Weigh team"
 
 #: templates/core/inicio.html
 msgid "Pesajes"
@@ -3325,10 +4166,6 @@ msgid "Departamento"
 msgstr "Department"
 
 #: templates/organizacion/arbol.html
-msgid "Equipo"
-msgstr "Team"
-
-#: templates/organizacion/arbol.html
 msgid "Sin equipos"
 msgstr "No teams"
 
@@ -3405,6 +4242,22 @@ msgstr "Two-factor"
 msgid "Salir"
 msgstr "Sign out"
 
+#: templates/parciales/exportar.html
+msgid "Exportar"
+msgstr "Export"
+
+#: templates/parciales/exportar.html
+msgid "PDF (con gráficos)"
+msgstr "PDF (with charts)"
+
+#: templates/parciales/exportar.html
+msgid "CSV (Excel)"
+msgstr "CSV (Excel)"
+
+#: templates/parciales/exportar.html
+msgid "Imprimir"
+msgstr "Print"
+
 #: templates/parciales/idioma.html
 msgid "Idioma"
 msgstr "Language"
@@ -3412,10 +4265,6 @@ msgstr "Language"
 #: templates/parciales/menu.html
 msgid "Menú"
 msgstr "Menu"
-
-#: templates/parciales/menu.html
-msgid "Hoy"
-msgstr "Today"
 
 #: templates/parciales/menu.html
 msgid "Día a día"
@@ -3430,10 +4279,6 @@ msgid "Alimentación del día"
 msgstr "Today's feeding"
 
 #: templates/parciales/menu.html
-msgid "Enriquecimiento"
-msgstr "Enrichment"
-
-#: templates/parciales/menu.html
 msgid "Controles"
 msgstr "Checks"
 
@@ -3446,12 +4291,12 @@ msgid "Individuos"
 msgstr "Individuals"
 
 #: templates/parciales/menu.html
-msgid "Pesos"
-msgstr "Weights"
+msgid "Salud"
+msgstr "Health"
 
 #: templates/parciales/menu.html
-msgid "Medicación activa"
-msgstr "Active medication"
+msgid "Consumo de alimento"
+msgstr "Food intake"
 
 #: templates/parciales/menu.html
 msgid "Diario de alimentación"

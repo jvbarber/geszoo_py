@@ -1,0 +1,63 @@
+{% extends "base.html" %}{% load i18n geszoo %}
+{% block titulo %}{% translate "Pesos" %}{% endblock %}
+{% block migas %}<div class="page-pretitle">{% translate "Salud" %}</div>{% endblock %}
+{% block cabecera %}{% translate "Pesos" %}{% endblock %}
+{% block acciones %}
+  {% if "peso.crear" in permisos %}<a class="btn btn-primary" href="{% url 'salud:pesos_toma' %}{% if equipo %}?equipo={{ equipo }}{% endif %}"><i class="ti ti-scale me-1"></i>{% translate "Pesar equipo" %}</a>{% endif %}
+  <a class="btn" href="{% url 'salud:pesos_graficos' %}{% if equipo %}?equipo={{ equipo }}{% endif %}"><i class="ti ti-chart-line me-1"></i>{% translate "Gráficos" %}</a>
+  <a class="btn" href="{% url 'salud:pesos_tabla' %}"><i class="ti ti-table me-1"></i>{% translate "Todos los pesajes" %}</a>
+  {% include "parciales/exportar.html" %}
+{% endblock %}
+{% block contenido %}
+{% include "salud/_nav.html" %}
+<form method="get" class="card card-body mb-3"><div class="gz-filtros">
+  <div class="input-icon"><span class="input-icon-addon"><i class="ti ti-search"></i></span><input type="search" name="q" value="{{ q }}" class="form-control" placeholder="{% translate 'Nombre o especie…' %}" aria-label="{% translate 'Buscar' %}"></div>
+  <select name="equipo" class="form-select" data-autoenvio aria-label="{% translate 'Equipo' %}"><option value="">{% translate "Todos los equipos" %}</option>{% for e in equipos %}<option value="{{ e.pk }}"{% if e.pk|stringformat:"s" == equipo %} selected{% endif %}>{{ e.nombre }}</option>{% endfor %}</select>
+  <select name="solo" class="form-select" data-autoenvio aria-label="{% translate 'Mostrar' %}">
+    <option value="">{% translate "Todos" %}</option>
+    <option value="alertas"{% if solo == "alertas" %} selected{% endif %}>{% translate "Fuera de umbral" %} ({{ n_alertas }})</option>
+    <option value="sin_pesar"{% if solo == "sin_pesar" %} selected{% endif %}>{% translate "Sin pesar en 30 días" %}</option>
+  </select>
+  <button class="btn btn-primary" type="submit"><i class="ti ti-search me-1"></i>{% translate "Buscar" %}</button>
+</div></form>
+
+<div class="row row-cards">
+  {% for d in datos %}{% with ind=d.individuo %}
+  <div class="col-12 col-sm-6 col-lg-4 col-xxl-3">
+    <div class="card h-100 gz-peso{% if d.alerta %} gz-peso-alerta{% endif %}">
+      <div class="card-body">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <a href="{% url 'individuos:ficha' ind.pk %}#peso">{% avatar ind "md" %}</a>
+          <div class="min-w-0 flex-fill"><a class="fw-bold text-reset d-block text-truncate" href="{% url 'individuos:ficha' ind.pk %}#peso">{{ ind.nombre }}</a><div class="small text-secondary text-truncate">{{ ind.especie }}</div></div>
+          {% if d.alerta == "bajo" %}<span class="gz-chip aviso"><i class="ti ti-arrow-down"></i>{% translate "Bajo" %}</span>{% elif d.alerta == "alto" %}<span class="gz-chip alerta"><i class="ti ti-arrow-up"></i>{% translate "Alto" %}</span>{% endif %}
+        </div>
+        {% if d.ultimo %}
+        <div class="d-flex align-items-end justify-content-between">
+          <div>
+            <div class="gz-kpi-valor">{{ d.ultimo.peso_kg|floatformat:"-2" }} <small class="fs-5 text-secondary">kg</small></div>
+            <div class="small {% if d.dias > 30 %}text-warning fw-bold{% else %}text-secondary{% endif %}">{{ d.ultimo.fecha|date:"SHORT_DATE_FORMAT" }}{% if d.dias %} · {% blocktranslate count n=d.dias %}hace {{ n }} día{% plural %}hace {{ n }} días{% endblocktranslate %}{% endif %}</div>
+            {% if d.variacion is not None %}<div class="small fw-bold {% if d.variacion > 0 %}text-success{% elif d.variacion < 0 %}text-danger{% else %}text-secondary{% endif %}"><i class="ti {% if d.variacion > 0 %}ti-trending-up{% elif d.variacion < 0 %}ti-trending-down{% else %}ti-minus{% endif %}"></i> {{ d.variacion|floatformat:1 }} %</div>{% endif %}
+          </div>
+          {% if d.alerta %}{% minigrafica d.serie "#d63939" %}{% else %}{% minigrafica d.serie %}{% endif %}
+        </div>
+        {% if d.umbral %}
+        <div class="mt-3">
+          <div class="d-flex justify-content-between small text-secondary"><span>{{ d.umbral.minimo_kg|floatformat:"-2" }}</span><span>{% translate "umbral" %}</span><span>{{ d.umbral.maximo_kg|floatformat:"-2" }}</span></div>
+          <progress class="gz-progreso{% if d.alerta %} naranja{% endif %}" max="100" value="{{ d.posicion|default:0 }}">{{ d.posicion }}</progress>
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="text-secondary py-3">{% translate "Sin pesajes todavía." %}</div>
+        {% endif %}
+      </div>
+      {% if "peso.crear" in permisos %}<div class="card-footer py-2 d-flex gap-2">
+        <a class="btn btn-sm btn-outline-primary flex-fill" href="{% url 'salud:nuevo_peso' ind.pk %}"><i class="ti ti-plus me-1"></i>{% translate "Peso" %}</a>
+        <a class="btn btn-sm flex-fill" href="{% url 'salud:pesos_graficos' %}?individuo={{ ind.pk }}"><i class="ti ti-chart-line me-1"></i>{% translate "Evolución" %}</a>
+      </div>{% endif %}
+    </div>
+  </div>
+  {% endwith %}{% empty %}
+  <div class="col-12"><div class="empty"><div class="empty-icon"><i class="ti ti-scale"></i></div><p class="empty-title">{% translate "No hay individuos que coincidan" %}</p></div></div>
+  {% endfor %}
+</div>
+{% endblock %}

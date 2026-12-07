@@ -97,3 +97,40 @@ class HerenciaTests(TestCase):
         self.assertIn(self.c.pk, errores)
         self.assertEqual(str(valores[self.a.pk]), "3")
         self.assertIsNone(valores.get(self.b.pk))
+
+
+class ComidaSesionTests(TestCase):
+    """La comida dada en una sesión se suma a la alimentación del día y se descuenta al
+    cambiarla o al borrar la sesión."""
+
+    setUpTestData = classmethod(HerenciaTests.setUpTestData.__func__)
+
+    def test_suma_ajusta_y_descuenta(self):
+        import datetime as dt
+
+        from alimentacion.models import Alimento, GrupoAlimento, RegistroAlimentacion
+
+        from .models import SesionDiario
+        from .servicios import TOMA_ENTRENO, aplicar_comida, retirar_comida
+
+        grupo = GrupoAlimento.objects.create(nombre="Pescado")
+        arenque = Alimento.objects.create(nombre="Arenque", grupo=grupo, kcal_kg=D(2000))
+        calamar = Alimento.objects.create(nombre="Calamar", grupo=grupo, kcal_kg=D(900))
+        hoy = dt.date(2026, 12, 7)
+        r = RegistroAlimentacion.objects.create(individuo=self.ind, fecha=hoy, toma="Mañana", alimento=arenque,
+                                                pautado_g=D(1000), consumido_g=D(200))
+        s = SesionDiario(individuo=self.ind, fecha=hoy, hora_inicio=dt.time(10), duracion_min=15)
+        s.antes_de_validar()
+        s.save()
+        aplicar_comida(s, {r.pk: D(300)}, [(calamar.pk, D(50))], None)
+        r.refresh_from_db()
+        self.assertEqual(r.consumido_g, D(500))
+        extra = RegistroAlimentacion.objects.get(individuo=self.ind, fecha=hoy, toma=TOMA_ENTRENO)
+        self.assertEqual((extra.consumido_g, extra.pautado_g), (D(50), D(0)))
+        aplicar_comida(s, {r.pk: D(100)}, [], None)          # se corrige: 300 -> 100 y sin extra
+        r.refresh_from_db()
+        self.assertEqual(r.consumido_g, D(300))
+        self.assertFalse(RegistroAlimentacion.objects.filter(toma=TOMA_ENTRENO).exists())
+        retirar_comida(s)
+        r.refresh_from_db()
+        self.assertEqual(r.consumido_g, D(200))

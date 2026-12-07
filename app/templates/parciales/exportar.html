@@ -1,0 +1,10 @@
+{% load i18n %}{% comment %}Menú de exportación. Variables opcionales: tabla (id del Tabulator remoto cuyos
+filtros y orden se aplican), sin_csv, sin_pdf.{% endcomment %}
+<div class="dropdown d-print-none">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="ti ti-download me-1"></i>{% translate "Exportar" %}</button>
+  <div class="dropdown-menu dropdown-menu-end">
+    {% if not sin_pdf %}<a class="dropdown-item" href="?exportar=pdf" data-exportar="pdf"{% if tabla %} data-tabla="{{ tabla }}"{% endif %} target="_blank" rel="noopener"><i class="ti ti-file-type-pdf me-2 text-danger"></i>{% translate "PDF (con gráficos)" %}</a>{% endif %}
+    {% if not sin_csv %}<a class="dropdown-item" href="?exportar=csv" data-exportar="csv"{% if tabla %} data-tabla="{{ tabla }}"{% endif %}><i class="ti ti-file-type-csv me-2 text-success"></i>{% translate "CSV (Excel)" %}</a>{% endif %}
+    <button class="dropdown-item" type="button" data-imprimir><i class="ti ti-printer me-2"></i>{% translate "Imprimir" %}</button>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+{% load i18n geszoo %}
+{% if consumo %}
+<div class="card mb-3">
+  <div class="card-header">
+    <h3 class="card-title"><i class="ti ti-tools-kitchen-2 me-2 text-orange"></i>{% translate "Consumo de alimento" %}</h3>
+    <div class="card-actions d-flex align-items-center gap-3 small">
+      <span class="text-secondary d-none d-sm-inline">{% translate "% sobre lo pautado" %}</span>
+      <a class="btn btn-sm" href="{% url 'alimentacion:analisis' %}"><i class="ti ti-chart-bar me-1"></i>{% translate "Análisis" %}</a>
+    </div>
+  </div>
+  <div class="card-body">
+    {% for g in consumo %}
+    <div class="gz-consumo-equipo{% if not forloop.last %} mb-3{% endif %}">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <a class="fw-bold text-reset" href="{% url 'alimentacion:hoja' %}?equipo={{ g.equipo.pk }}">{{ g.equipo.nombre }}</a>
+        <span class="small text-secondary">{% translate "Ayer" %}</span><span class="gz-chip {{ g.tono_ayer }}">{{ g.ayer|default_if_none:"–" }} %</span>
+        <span class="small text-secondary">{% translate "Hoy" %}</span><span class="gz-chip {{ g.tono_hoy }}">{{ g.hoy|default_if_none:"–" }} %</span>
+      </div>
+      <div class="gz-consumo-rejilla">
+        {% for f in g.filas %}
+        <a class="gz-consumo" href="{% url 'individuos:ficha' f.individuo.pk %}#alimentacion" title="{{ f.individuo.nombre }}">
+          {% avatar f.individuo "sm" %}
+          <span class="gz-consumo-nombre text-truncate">{{ f.individuo.nombre }}</span>
+          <span class="gz-consumo-barras">
+            <progress class="gz-progreso fino {{ f.ayer.tono }}" max="100" value="{{ f.ayer.pct|default:0 }}" title="{% translate 'Ayer' %}">{{ f.ayer.pct }}</progress>
+            <progress class="gz-progreso {{ f.hoy.tono }}" max="100" value="{{ f.hoy.pct|default:0 }}" title="{% translate 'Hoy' %}">{{ f.hoy.pct }}</progress>
+          </span>
+          <span class="gz-consumo-num"><small>{{ f.ayer.pct|default_if_none:"–" }}</small><strong>{{ f.hoy.pct|default_if_none:"–" }}{% if f.hoy.pct is not None %}%{% endif %}</strong></span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

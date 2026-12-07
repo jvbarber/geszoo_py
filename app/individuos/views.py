@@ -50,8 +50,7 @@ class Lista(TablaRemota):
     ]
 
     def contexto(self, request):
-        return {"miga": _("Animales"), "acciones_extra": [
-            {"url": reverse("individuos:lista"), "texto": _("Ver como tarjetas"), "icono": "ti-layout-grid"}]}
+        return {"miga": _("Animales")}
 
     def get(self, request, *args, **kwargs):
         if request.GET.get("json") or request.GET.get("vista") == "tabla":

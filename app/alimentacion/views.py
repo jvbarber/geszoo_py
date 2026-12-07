@@ -9,7 +9,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Q, Sum
 from django.http import HttpResponseBadRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -57,7 +57,8 @@ def hoja(request):
         generar_dia(fecha, empresa=equipo.empresa)
     registros = (RegistroAlimentacion.objects.filter(fecha=fecha, individuo__equipo=equipo,
                                                      individuo__estado="activo")
-                 .select_related("individuo", "alimento").order_by("individuo__nombre", "orden_toma", "alimento__nombre"))
+                 .select_related("individuo", "alimento").annotate(en_entreno=Sum("aportes_sesion__gramos"))
+                 .order_by("individuo__nombre", "orden_toma", "alimento__nombre"))
     administraciones = (AdministracionPauta.objects.filter(fecha=fecha, pauta__individuo__equipo=equipo)
                         .select_related("pauta__producto", "pauta__individuo").order_by("pauta__individuo__nombre"))
     por_individuo = {}
