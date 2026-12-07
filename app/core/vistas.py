@@ -73,3 +73,17 @@ class CrearRegistro(LoginRequiredMixin, View):
         ctx = {"form": form, "titulo": self.titulo}
         ctx.update(self.contexto(request))
         return render(request, self.template_name, ctx)
+
+
+def visual_o_tabla(vista_visual, clase_tabla):
+    """Una URL con dos vistas: la visual (tarjetas) por defecto y la tabla remota con
+    ?vista=tabla (y sus datos con ?json=1)."""
+    tabla = clase_tabla.as_view()
+
+    def vista(request, *args, **kwargs):
+        if request.GET.get("vista") == "tabla" or request.GET.get("json"):
+            return tabla(request, *args, **kwargs)
+        return vista_visual(request, *args, **kwargs)
+
+    vista.__name__ = getattr(vista_visual, "__name__", "vista")
+    return vista

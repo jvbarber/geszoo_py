@@ -215,3 +215,66 @@ def analisis(request):
         "desde": desde, "hasta": hasta, "rango": rango, "rangos": RANGOS, "agrupar": agrupar,
         "equipos": equipos, "equipo": equipo, "todos": todos, "elegidos": elegidos, "kpis": kpis,
         "tabla": tabla, "graficos": graficos, "umbral": UMBRAL_BAJO})
+
+
+# ------------------------------------------------------------------------------ alimentos
+ICONO_CONSERVACION = {"congelado": "ti-snowflake", "refrigerado": "ti-fridge", "ambiente": "ti-sun"}
+
+
+@login_required
+def alimentos(request):
+    """Catálogo de alimentos en tarjetas: kcal, conservación, stock, quién lo come y cuánto
+    se ha consumido en 30 días. La tabla sigue en ?vista=tabla."""
+    from almacenes.models import MovimientoAlimento
+
+    from .models import Alimento, Dieta, LineaDieta
+
+    u = request.user
+    if not u.puede("catalogos", "ver"):
+        raise PermissionDenied
+    qs = Alimento.objects.para(request.empresa).select_related("grupo", "empresa").order_by("grupo__nombre", "nombre")
+    q = (request.GET.get("q") or "").strip()
+    if q:
+        qs = qs.filter(Q(nombre__icontains=q) | Q(grupo__nombre__icontains=q))
+    conservacion = request.GET.get("conservacion") or ""
+    if conservacion in dict(Alimento.CONSERVACION):
+        qs = qs.filter(conservacion=conservacion)
+    lista = list(qs)
+    ids = [a.pk for a in lista]
+    hoy = timezone.localdate()
+    vigentes = Dieta.objects.filter(empresa=request.empresa, fecha_inicio__lte=hoy).filter(
+        Q(fecha_fin__isnull=True) | Q(fecha_fin__gte=hoy)) if request.empresa else Dieta.objects.none()
+    en_dietas = dict(LineaDieta.objects.filter(alimento_id__in=ids, toma__dieta__in=vigentes)
+                     .values_list("alimento_id").annotate(n=Count("toma__dieta__individuo", distinct=True)))
+    consumo = dict(RegistroAlimentacion.objects.filter(alimento_id__in=ids, empresa=request.empresa,
+                                                       fecha__gte=hoy - dt.timedelta(days=30))
+                   .values_list("alimento_id").annotate(t=Sum("consumido_g")))
+    stock = {}
+    if u.puede("almacenes", "ver") and request.empresa:
+        movs = MovimientoAlimento.objects.filter(alimento_id__in=ids, empresa=request.empresa)
+        entradas = dict(movs.filter(destino__isnull=False).values_list("alimento_id").annotate(t=Sum("cantidad_kg")))
+        salidas = dict(movs.filter(origen__isnull=False).values_list("alimento_id").annotate(t=Sum("cantidad_kg")))
+        stock = {a: (entradas.get(a) or 0) - (salidas.get(a) or 0) for a in ids}
+    grupos = {}
+    for a in lista:
+        dias_stock = None
+        diario = (consumo.get(a.pk) or 0) / 1000 / 30
+        if a.pk in stock and diario:
+            dias_stock = int(float(stock[a.pk]) / float(diario)) if stock[a.pk] > 0 else 0
+        grupos.setdefault(a.grupo, []).append({
+            "a": a, "icono": ICONO_CONSERVACION.get(a.conservacion, "ti-apple"), "individuos": en_dietas.get(a.pk, 0),
+            "consumo_kg": float(consumo.get(a.pk) or 0) / 1000, "stock": stock.get(a.pk), "dias_stock": dias_stock})
+    formato = formato_pedido(request)
+    if formato:
+        cab = [_("Alimento"), _("Grupo"), _("kcal/kg"), _("Conservación"), _("Individuos con él en la dieta"),
+               _("Consumido en 30 días (kg)"), _("Stock (kg)"), _("Días de stock")]
+        filas = [[x["a"].nombre, g.nombre, x["a"].kcal_kg, x["a"].get_conservacion_display(), x["individuos"],
+                  round(x["consumo_kg"], 1), x["stock"], x["dias_stock"]] for g, xs in grupos.items() for x in xs]
+        if formato == "csv":
+            return csv_respuesta(_("Alimentos"), cab, filas)
+        return pdf_respuesta(_("Alimentos"), _("Alimentos"), [Tabla(cab, filas)], request=request, horizontal=True)
+    from .views import Alimentos
+
+    return render(request, "alimentacion/alimentos.html", {
+        "grupos": grupos.items(), "q": q, "conservacion": conservacion, "conservaciones": Alimento.CONSERVACION,
+        "url_nuevo": Alimentos().resolver_nuevo(request)})

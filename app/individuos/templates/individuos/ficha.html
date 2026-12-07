@@ -23,6 +23,7 @@
     <div class="btn-list flex-nowrap">
       {% if "diario.crear" in permisos and ind.estado == "activo" %}<a class="btn btn-primary" href="{% url 'diario:nueva' ind.pk %}"><i class="ti ti-target-arrow me-1"></i>{% translate "Registrar sesión" %}</a>{% endif %}
       {% if "peso.crear" in permisos %}<a class="btn" href="{% url 'salud:nuevo_peso' ind.pk %}"><i class="ti ti-scale me-1"></i>{% translate "Peso" %}</a>{% endif %}
+      <a class="btn" href="{% url 'individuos:informe' ind.pk %}" target="_blank" rel="noopener" title="{% translate 'Informe PDF para veterinarios externos o inspecciones' %}"><i class="ti ti-file-type-pdf me-1"></i>{% translate "Informe" %}</a>
       {% if "individuos.editar" in permisos %}<a class="btn btn-icon" data-requiere-libre href="{% url 'individuos:editar' ind.pk %}" title="{% translate 'Editar' %}" aria-label="{% translate 'Editar' %}"><i class="ti ti-pencil"></i></a>{% endif %}
     </div>
   </div>

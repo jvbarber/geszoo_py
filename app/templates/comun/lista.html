@@ -4,6 +4,7 @@
 {% block cabecera %}{{ titulo }}{% endblock %}
 {% block acciones %}
 {% include "parciales/exportar.html" with tabla="tabla" %}
+{% if request.GET.vista == "tabla" %}<a class="btn" href="{{ request.path }}"><i class="ti ti-layout-grid me-1"></i>{% translate "Ver como tarjetas" %}</a>{% endif %}
 {% for a in acciones_extra %}<a class="btn" href="{{ a.url }}"><i class="ti {{ a.icono|default:'ti-arrow-right' }} me-1"></i>{{ a.texto }}</a>{% endfor %}
 {% if url_nuevo %}<a class="btn btn-primary" href="{{ url_nuevo }}"><i class="ti ti-plus me-1"></i>{% translate "Nuevo" %}</a>{% endif %}
 {% endblock %}

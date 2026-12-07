@@ -19,3 +19,17 @@ class VersionadoTests(TestCase):
 
     def test_salud(self):
         self.assertEqual(self.client.get("/salud-web/").status_code, 200)
+
+
+
+class ExportarTests(TestCase):
+    def test_csv_y_pdf(self):
+        from core.exportar import Grafico, Kpis, Serie, Tabla, csv_respuesta, pdf_bytes
+
+        r = csv_respuesta("prueba", ["A", "B"], [[1, "x;y"], [None, True]])
+        contenido = r.content.decode("utf-8")
+        self.assertTrue(contenido.startswith("\ufeff"))
+        self.assertIn('"x;y"', contenido)
+        pdf = pdf_bytes("Prueba", [Kpis([("n", 1)]), Grafico("g", ["a", "b"], [Serie("s", [1, None])]),
+                                   Tabla(["A"], [["<b>&</b>"]])])
+        self.assertTrue(pdf.startswith(b"%PDF"))

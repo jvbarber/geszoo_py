@@ -75,6 +75,7 @@ class Serie:
     nombre: str
     valores: list                   # números o None (hueco)
     color: str | None = None
+    discontinua: bool = False       # p. ej. límites mínimo/máximo
 
 
 @dataclass
@@ -144,7 +145,9 @@ def _grafico(g, ancho):
             grafico.bars[i].strokeColor = None
         else:
             grafico.lines[i].strokeColor = color
-            grafico.lines[i].strokeWidth = 1.6
+            grafico.lines[i].strokeWidth = 1.2 if s.discontinua else 1.6
+            if s.discontinua:
+                grafico.lines[i].strokeDashArray = (4, 3)
     d.add(grafico)
     if len(g.series) > 1:
         ley = Legend()

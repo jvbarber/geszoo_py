@@ -253,6 +253,14 @@ progress.gz-progreso.fino { height: 5px; opacity: .6; }
 .tipo-estructural { background: rgba(12,166,120,.12) !important; color: #0a8560 !important; }
 .tipo-cognitivo { background: rgba(214,51,108,.12) !important; color: #ab2956 !important; }
 
+/* Controles de instalaciones */
+.gz-control { border-top: 4px solid #c9dedb; }
+.gz-control-ok { border-top-color: #2f9e44; }
+.gz-control-alerta { border-top-color: #e03131; }
+.gz-control-aviso, .gz-control-sin { border-top-color: #f59f00; }
+.gz-valor-control + .gz-valor-control { border-top: 1px dashed #e6ecea; }
+.gz-minigrafica { flex-shrink: 0; }
+
 /* Calendario global de enriquecimiento */
 .gz-calendario { table-layout: fixed; min-width: 760px; }
 .gz-calendario td { height: 7.5rem; vertical-align: top; padding: .35rem; }
