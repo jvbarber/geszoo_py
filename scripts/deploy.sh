@@ -51,7 +51,18 @@ for _ in $(seq 1 60); do
 done
 [ "$estado" = "healthy" ] || { echo "ERROR: web no está sano ($estado)."; "${COMPOSE[@]}" logs --tail 80 migrar web; exit 1; }
 
-# Prueba de humo a través del Caddy de la app (TLS con la CA interna).
-"${COMPOSE[@]}" exec -T front wget -q -O /dev/null --no-check-certificate https://localhost:8443/cuenta/login/ \
-  && echo "==> OK: GesZoo responde a través de su Caddy." \
-  || { echo "ERROR: el Caddy de la app no responde."; exit 1; }
+# Prueba de humo a través del Caddy de la app (TLS con la CA interna). Se reintenta:
+# justo después de «restart front» Caddy puede tardar unos segundos en escuchar.
+echo "==> Probando GesZoo a través de su Caddy ..."
+for intento in $(seq 1 24); do
+  if "${COMPOSE[@]}" exec -T front wget -q -O /dev/null --no-check-certificate \
+       https://127.0.0.1:8443/cuenta/login/ 2>/dev/null; then
+    echo "==> OK: GesZoo responde a través de su Caddy (intento $intento)."
+    exit 0
+  fi
+  sleep 5
+done
+echo "ERROR: el Caddy de la app no responde tras 2 minutos."
+"${COMPOSE[@]}" ps
+"${COMPOSE[@]}" logs --tail 60 front web
+exit 1
