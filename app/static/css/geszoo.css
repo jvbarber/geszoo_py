@@ -138,7 +138,7 @@ progress.gz-progreso.fino { height: 5px; opacity: .6; }
 .gz-animal .gz-especie { color: var(--tblr-secondary); font-size: .85rem; }
 .gz-animal .gz-chips { display: flex; gap: .3rem; flex-wrap: wrap; justify-content: center; margin-top: .55rem; }
 .gz-chip { display: inline-flex; align-items: center; gap: .25rem; padding: .15rem .55rem; border-radius: 99px;
-           font-size: .75rem; font-weight: 600; background: #eef2f1; color: #3d4a48; }
+           font-size: .75rem; font-weight: 600; background: #eef2f1; color: #3d4a48; white-space: nowrap; }
 .gz-chip.alerta { background: #fde8e8; color: #c92a2a; }
 .gz-chip.aviso { background: #fff0e0; color: #d9480f; }
 .gz-chip.ok { background: #e3f6f3; color: #0d8078; }
@@ -146,7 +146,8 @@ progress.gz-progreso.fino { height: 5px; opacity: .6; }
 .gz-filtros { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .gz-filtros .input-icon { flex: 1 1 280px; min-width: 0; }
 .gz-filtros .form-select { flex: 0 1 210px; width: auto; }
-@media (max-width: 575.98px) { .gz-filtros .input-icon, .gz-filtros .form-select, .gz-filtros .btn { flex: 1 1 100%; } }
+.gz-filtros input[type="date"] { flex: 0 1 170px; width: auto; }
+@media (max-width: 575.98px) { .gz-filtros .input-icon, .gz-filtros .form-select, .gz-filtros .btn, .gz-filtros input[type="date"], .gz-filtros .btn-group { flex: 1 1 100%; } }
 
 /* --- Ficha del individuo ------------------------------------------------------------ */
 .gz-hero { background: linear-gradient(120deg, #e3f6f3, #f6efe3); border-radius: 18px; padding: 1.5rem; }

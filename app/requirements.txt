@@ -14,3 +14,4 @@ cryptography>=50
 django-otp>=1.7
 qrcode>=8.2
 pillow>=13,<14                # fotos de individuos
+reportlab>=5.1,<6             # informes PDF con tablas y gráficos (exportaciones)
