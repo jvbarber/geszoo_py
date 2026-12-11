@@ -6,7 +6,9 @@
   <meta name="theme-color" content="#0b2a27">
   <meta name="csrf-token" content="{{ csrf_token }}">
   <title>{% block titulo %}{% translate "Acceso" %}{% endblock %} · GesZoo</title>
+  <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
   <link rel="stylesheet" href="{% static 'vendor/tabler/css/tabler.min.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/tabler-icons/tabler-icons.min.css' %}">
   <link rel="stylesheet" href="{% static 'css/geszoo.css' %}">
@@ -43,7 +45,7 @@
       </g>
     </svg>
     <div class="gz-escena-contenido">
-      <a class="gz-escena-marca" href="{% url 'cuentas:login' %}"><span class="gz-logo"><i class="ti ti-paw"></i></span>GesZoo</a>
+      <a class="gz-escena-marca" href="{% url 'cuentas:login' %}"><img src="{% static 'img/logo/geszoo-logo-oscuro.svg' %}" class="gz-marca-logo-acceso" width="173" height="42" alt="GesZoo"></a>
       <div class="gz-escena-texto">
         <h1 id="gz-escena-titulo">{% translate "El día a día de tus animales, de un vistazo." %}</h1>
         <p>{% translate "Entrenos, alimentación, salud e instalaciones del equipo en un solo lugar, en el ordenador o en la tableta." %}</p>
@@ -58,7 +60,7 @@
 
   <section class="gz-acceso-panel">
     <div class="gz-acceso-caja">
-      <a class="gz-acceso-marca-movil" href="{% url 'cuentas:login' %}"><span class="gz-logo"><i class="ti ti-paw"></i></span>GesZoo</a>
+      <a class="gz-acceso-marca-movil" href="{% url 'cuentas:login' %}"><img src="{% static 'img/logo/geszoo-logo.svg' %}" class="gz-marca-logo-acceso" width="173" height="42" alt="GesZoo"></a>
       {% include "parciales/mensajes.html" %}
       {% block contenido %}{% endblock %}
       {% block pie %}{% endblock %}
