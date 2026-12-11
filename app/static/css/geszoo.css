@@ -29,8 +29,11 @@ body { -webkit-tap-highlight-color: transparent; }
 
 /* --- Menú lateral ----------------------------------------------------------------- */
 .navbar-vertical.navbar-expand-lg { background: var(--gz-verde-oscuro) !important; }
-.navbar-brand .ti-paw { color: #5eead4; }
-.gz-marca { font-weight: 800; letter-spacing: -.02em; font-size: 1.25rem; }
+/* Logo (monograma GZ): app/static/img/logo/. Colores de marca: noche #14324A, menta #5FD3B3,
+   laguna #1D8F78. */
+.gz-marca { font-weight: 800; letter-spacing: -.02em; font-size: 1.25rem; line-height: 1; }
+.gz-marca-logo { display: block; height: 32px; width: auto; }
+.gz-marca-logo-acceso { display: block; height: 42px; width: auto; }
 .gz-menu-seccion { color: rgba(255, 255, 255, .45); font-size: .7rem; font-weight: 700; text-transform: uppercase;
                    letter-spacing: .08em; padding: 1rem 1rem .35rem; }
 .navbar-vertical .nav-link { border-radius: 10px; margin: 1px .5rem; padding: .55rem .75rem; }

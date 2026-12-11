@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n static %}
 {% with p=permisos %}
 <aside class="navbar navbar-vertical navbar-expand-lg" data-bs-theme="dark">
   <div class="container-fluid">
@@ -6,7 +6,7 @@
             aria-controls="menu-lateral" aria-expanded="false" aria-label="{% translate 'Menú' %}">
       <span class="navbar-toggler-icon"></span>
     </button>
-    <a href="{% url 'core:inicio' %}" class="navbar-brand navbar-brand-autodark gz-marca"><i class="ti ti-paw me-2"></i>{{ APP_NOMBRE }}</a>
+    <a href="{% url 'core:inicio' %}" class="navbar-brand gz-marca"><img src="{% static 'img/logo/geszoo-logo-oscuro.svg' %}" class="gz-marca-logo" width="132" height="32" alt="{{ APP_NOMBRE }}"></a>
     <div class="collapse navbar-collapse" id="menu-lateral">
       <ul class="navbar-nav pt-lg-2">
         <li class="nav-item{% if seccion == 'core' %} active{% endif %}"><a class="nav-link" href="{% url 'core:inicio' %}"><span class="nav-link-icon"><i class="ti ti-home"></i></span><span class="nav-link-title">{% translate "Hoy" %}</span></a></li>
