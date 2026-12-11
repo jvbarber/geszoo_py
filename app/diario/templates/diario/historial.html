@@ -1,0 +1,73 @@
+{% extends "base.html" %}{% load i18n geszoo %}
+{% block titulo %}{% translate "Historial del diario" %}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'diario:dia' %}">{% translate "Diario de entrenos" %}</a></div>{% endblock %}
+{% block cabecera %}{% translate "Historial del diario" %}{% endblock %}
+{% block acciones %}
+  <a class="btn" href="?vista=tabla"><i class="ti ti-table me-1"></i>{% translate "Ver como tabla" %}</a>
+  {% include "parciales/exportar.html" %}
+{% endblock %}
+{% block contenido %}
+<form method="get" class="card mb-3"><div class="card-body"><div class="gz-filtros">
+  <select name="equipo" class="form-select" aria-label="{% translate 'Equipo' %}" data-autoenvio>
+    <option value="">{% translate "Todos los equipos" %}</option>
+    {% for e in equipos %}<option value="{{ e.pk }}"{% if e.pk|stringformat:"s" == equipo %} selected{% endif %}>{{ e.nombre }}</option>{% endfor %}
+  </select>
+  <div class="btn-group" role="group" aria-label="{% translate 'Días' %}">
+    {% for d in rangos %}<input type="radio" class="btn-check" name="dias" id="d{{ d }}" value="{{ d }}"{% if d == dias_rango %} checked{% endif %} data-autoenvio><label class="btn" for="d{{ d }}">{{ d }} d</label>{% endfor %}
+  </div>
+  <input type="hidden" name="hasta" value="{{ hasta|date:'Y-m-d' }}">
+  <div class="btn-group ms-lg-auto" role="group" aria-label="{% translate 'Periodo' %}">
+    <a class="btn btn-icon" href="?equipo={{ equipo }}&dias={{ dias_rango }}&hasta={{ anterior|date:'Y-m-d' }}" aria-label="{% translate 'Anterior' %}"><i class="ti ti-chevron-left"></i></a>
+    <span class="btn gz-periodo">{{ desde|date:"d M" }} – {{ hasta|date:"d M Y" }}</span>
+    <a class="btn btn-icon{% if not hay_siguiente %} disabled{% endif %}" href="?equipo={{ equipo }}&dias={{ dias_rango }}&hasta={{ siguiente|date:'Y-m-d' }}" aria-label="{% translate 'Siguiente' %}"><i class="ti ti-chevron-right"></i></a>
+    <a class="btn" href="?equipo={{ equipo }}&dias={{ dias_rango }}">{% translate "Hoy" %}</a>
+  </div>
+</div></div></form>
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-xl"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-verde"><i class="ti ti-target-arrow"></i></span><div><div class="gz-kpi-valor">{{ kpis.sesiones }}</div><div class="gz-kpi-texto">{% translate "sesiones" %}</div></div></div></div>
+  <div class="col-6 col-xl"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-azul"><i class="ti ti-clock"></i></span><div><div class="gz-kpi-valor">{{ kpis.horas|floatformat:1 }} <small>h</small></div><div class="gz-kpi-texto">{% blocktranslate with m=kpis.media %}de trabajo · {{ m }} min por sesión{% endblocktranslate %}</div></div></div></div>
+  <div class="col-6 col-xl"><div class="card card-body gz-kpi"><span class="gz-kpi-icono {% if kpis.sin_sesion %}gz-tono-naranja{% else %}gz-tono-verde{% endif %}"><i class="ti ti-zzz"></i></span><div><div class="gz-kpi-valor">{{ kpis.sin_sesion }}</div><div class="gz-kpi-texto">{% translate "individuos sin ninguna sesión" %}</div></div></div></div>
+  <div class="col-6 col-xl"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-morado"><i class="ti ti-users"></i></span><div><div class="gz-kpi-valor">{{ kpis.entrenadores }}</div><div class="gz-kpi-texto">{% translate "entrenadores" %}</div></div></div></div>
+</div>
+
+<div class="row row-cards">
+  <div class="col-12 col-xxl-9">
+    <div class="card">
+      <div class="card-header flex-wrap gap-2"><h3 class="card-title me-auto">{% translate "Sesiones por individuo y día" %}</h3>
+        <div class="gz-leyenda"><span><i class="gz-mc n0"></i>{% translate "ninguna" %}</span><span><i class="gz-mc n1"></i>{% translate "poco tiempo" %}</span><span><i class="gz-mc n2"></i></span><span><i class="gz-mc n3"></i>{% translate "mucho tiempo" %}</span></div></div>
+      {% if filas %}
+      <div class="gz-mapa-scroll"><div class="gz-mapa gz-mapa-{{ dias_rango }}" role="table">
+        <div class="gz-mapa-fila gz-mapa-cabecera" role="row">
+          <div class="gz-mapa-nombre" role="columnheader">{% translate "Individuo" %}</div>
+          {% for t in totales_dia %}<a class="gz-mapa-dia{% if t.hoy %} hoy{% endif %}" role="columnheader" href="{% url 'diario:dia' %}?equipo={{ equipo }}&fecha={{ t.fecha|date:'Y-m-d' }}" title="{{ t.fecha|date:'l j F' }} · {{ t.n }}"><span class="gz-mapa-dsem">{{ t.fecha|date:"D"|slice:":2" }}</span><span class="gz-mapa-dnum">{{ t.fecha|date:"j" }}</span><span class="gz-mapa-media">{{ t.n|default:"" }}</span></a>{% endfor %}
+          <div class="gz-mapa-total" role="columnheader">{% translate "Total" %}</div>
+        </div>
+        {% for f in filas %}
+        {% ifchanged f.individuo.equipo_id %}<div class="gz-mapa-grupo" role="row"><span role="cell"><i class="ti ti-users-group me-1"></i>{{ f.individuo.equipo.nombre|default:"—" }}</span></div>{% endifchanged %}
+        <div class="gz-mapa-fila" role="row">
+          <a class="gz-mapa-nombre" role="rowheader" href="{% url 'individuos:ficha' f.individuo.pk %}#diario">{% avatar f.individuo "xs" %}<span class="text-truncate"><strong>{{ f.individuo.nombre }}</strong><small>{{ f.individuo.especie }}</small></span></a>
+          {% for c in f.celdas %}
+          {% if c.r %}<a class="gz-mc {{ c.nivel }}" role="cell" href="{% url 'diario:dia' %}?equipo={{ f.individuo.equipo_id }}&fecha={{ c.fecha|date:'Y-m-d' }}" title="{{ f.individuo.nombre }} · {{ c.fecha|date:'D j' }} · {% blocktranslate count n=c.r.n %}{{ n }} sesión{% plural %}{{ n }} sesiones{% endblocktranslate %} · {{ c.r.minutos }} min"><span>{{ c.r.n }}</span></a>
+          {% else %}<span class="gz-mc n0{% if c.finde %} finde{% endif %}" role="cell" title="{{ c.fecha|date:'D j' }} · {% translate 'sin sesiones' %}"></span>{% endif %}
+          {% endfor %}
+          <div class="gz-mapa-total" role="cell"><span class="gz-chip{% if not f.n %} aviso{% endif %}">{{ f.n }}</span></div>
+        </div>
+        {% endfor %}
+      </div></div>
+      {% else %}<div class="empty"><p class="empty-title">{% translate "No hay individuos" %}</p></div>{% endif %}
+    </div>
+  </div>
+  <div class="col-12 col-xxl-3">
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">{% translate "Entrenadores" %}</h3></div>
+      <div class="card-body">
+        {% for e in entrenadores %}
+        <div class="mb-2"><div class="d-flex justify-content-between small"><span class="fw-semibold text-truncate">{{ e.nombre }}</span><span class="text-secondary text-nowrap">{{ e.n }} · {{ e.minutos|minutos }}</span></div>
+          <progress class="gz-progreso" max="100" value="{{ e.pct }}">{{ e.n }}</progress></div>
+        {% empty %}<p class="text-secondary mb-0">{% translate "Sin sesiones en el periodo." %}</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

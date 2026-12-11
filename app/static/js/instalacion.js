@@ -15,6 +15,9 @@
                       borderColor: "#206bc4", pointRadius: 0, tension: 0.2 }];
     if (d.minimo !== null) series.push({ label: lienzo.dataset.txtMinimo, data: fechas.map(() => d.minimo), borderColor: "#d63939", borderDash: [6, 4], pointRadius: 0 });
     if (d.maximo !== null) series.push({ label: lienzo.dataset.txtMaximo, data: fechas.map(() => d.maximo), borderColor: "#f76707", borderDash: [6, 4], pointRadius: 0 });
+    lienzo.dataset.graficoPdf = param.selectedOptions[0].dataset.clave || "";
+    const informe = document.getElementById("informe-instalacion");
+    if (informe) informe.href = `${informe.href.split("?")[0]}?dias=${dias.value}`;
     grafico?.destroy();
     grafico = new Chart(lienzo, { type: "line", data: { labels: fechas, datasets: series },
       options: { responsive: true, interaction: { mode: "index", intersect: false }, scales: { x: { ticks: { maxTicksLimit: 10 } } } } });

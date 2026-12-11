@@ -298,20 +298,37 @@ class CambioPermiso(models.Model):
 
 
 class EventoAuditoria(models.Model):
-    """Accesos y acciones de seguridad (login, fallos, MFA, restablecimientos...)."""
+    """Traza de auditoría: acciones de seguridad y de gestión, altas/cambios/borrados de
+    datos (seguridad.auditoria_modelos) y exportaciones. Cada fila lleva la petición y la
+    sesión en que ocurrió para reconstruir lo que hizo alguien en una sesión concreta."""
 
     usuario = models.ForeignKey(Usuario, on_delete=models.SET_NULL, null=True, blank=True, related_name="+")
     empresa = models.ForeignKey("organizacion.Empresa", on_delete=models.CASCADE, null=True, blank=True,
                                 related_name="+")
-    tipo = models.CharField(max_length=40, db_index=True)
+    usuario_nombre = models.CharField(_("usuario"), max_length=150, blank=True)  # se conserva si se borra
+    tipo = models.CharField(_("acción"), max_length=40, db_index=True)
+    modelo = models.CharField(_("registro"), max_length=60, blank=True)
+    objeto_id = models.CharField(_("id"), max_length=40, blank=True)
+    resultado = models.CharField(_("resultado"), max_length=20, default="ok")
     detalle = models.JSONField(default=dict)
     ip = models.GenericIPAddressField(null=True, blank=True)
+    request_id = models.CharField(_("petición"), max_length=32, blank=True)
+    sesion_id = models.CharField(_("sesión"), max_length=32, blank=True)
     fecha = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:
         ordering = ["-fecha"]
+        verbose_name = _("evento de auditoría")
+        verbose_name_plural = _("auditoría")
+        indexes = [models.Index(fields=["sesion_id"], name="auditoria_sesion"),
+                   models.Index(fields=["request_id"], name="auditoria_peticion"),
+                   models.Index(fields=["modelo", "objeto_id"], name="auditoria_objeto"),
+                   models.Index(fields=["empresa", "-fecha"], name="auditoria_empresa")]
 
     def save(self, *args, **kwargs):
         if self.pk:
             raise ValidationError("La auditoría no se puede modificar.")
         super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValidationError("La auditoría no se puede borrar.")

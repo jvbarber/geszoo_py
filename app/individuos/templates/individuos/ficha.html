@@ -23,7 +23,7 @@
     <div class="btn-list flex-nowrap">
       {% if "diario.crear" in permisos and ind.estado == "activo" %}<a class="btn btn-primary" href="{% url 'diario:nueva' ind.pk %}"><i class="ti ti-target-arrow me-1"></i>{% translate "Registrar sesión" %}</a>{% endif %}
       {% if "peso.crear" in permisos %}<a class="btn" href="{% url 'salud:nuevo_peso' ind.pk %}"><i class="ti ti-scale me-1"></i>{% translate "Peso" %}</a>{% endif %}
-      <a class="btn" href="{% url 'individuos:informe' ind.pk %}" target="_blank" rel="noopener" title="{% translate 'Informe PDF para veterinarios externos o inspecciones' %}"><i class="ti ti-file-type-pdf me-1"></i>{% translate "Informe" %}</a>
+      <a class="btn" href="{% url 'individuos:informe' ind.pk %}" data-pdf-graficos target="_blank" rel="noopener" title="{% translate 'Informe PDF para veterinarios externos o inspecciones' %}"><i class="ti ti-file-type-pdf me-1"></i>{% translate "Informe" %}</a>
       {% if "individuos.editar" in permisos %}<a class="btn btn-icon" data-requiere-libre href="{% url 'individuos:editar' ind.pk %}" title="{% translate 'Editar' %}" aria-label="{% translate 'Editar' %}"><i class="ti ti-pencil"></i></a>{% endif %}
     </div>
   </div>
@@ -147,7 +147,7 @@
           {% if "peso.crear" in permisos %}<a class="btn btn-primary" href="{% url 'salud:nuevo_peso' ind.pk %}"><i class="ti ti-scale me-1"></i>{% translate "Registrar peso" %}</a>
           <a class="btn" href="{% url 'salud:nuevo_umbral' ind.pk %}">{% translate "Umbral" %}</a>{% endif %}
         </div>
-        <canvas id="grafico-peso" height="120"></canvas>
+        <canvas id="grafico-peso" height="120" data-grafico-pdf="peso"></canvas>
         <div class="table-responsive mt-3"><table class="table table-sm">
           <thead><tr><th>{% translate "Fecha" %}</th><th class="text-end">kg</th><th>{% translate "Notas" %}</th></tr></thead>
           <tbody>{% for p in pesos %}<tr><td>{{ p.fecha|date:"SHORT_DATE_FORMAT" }}</td><td class="text-end">{{ p.peso_kg|floatformat:"-3" }}</td><td>{{ p.notas }}</td></tr>{% endfor %}</tbody>
@@ -225,7 +225,7 @@
             <span class="text-secondary small text-nowrap">{{ s.fecha|date:"SHORT_DATE_FORMAT" }}</span>
             <span class="gz-hora">{{ s.hora_inicio|time:"H:i" }}</span>
             <span class="small text-secondary">{{ s.duracion_min|minutos }}</span>
-            <span class="d-none d-md-flex flex-wrap gap-1">{% for v in s.valores.all|slice:":4" %}<span class="badge bg-teal-lt">{{ v.comportamiento.nombre }}: {{ v.valor|floatformat:"-2" }}</span>{% endfor %}</span>
+            <span class="d-none d-md-flex flex-wrap gap-1">{% for v in s.valores.all|slice:":4" %}<span class="badge bg-teal-lt">{{ v.comportamiento.nombre }}: {{ v|valoracion }}</span>{% endfor %}</span>
             <span class="d-flex gap-1 ms-auto">{% for p in s.participantes.all %}{% avatar_persona p.personal.nombre_completo "xs" %}{% endfor %}</span>
           </a>
           {% empty %}<div class="text-secondary">{% translate "Sin sesiones registradas." %}</div>

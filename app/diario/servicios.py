@@ -8,7 +8,7 @@ from django.utils.translation import gettext as _
 from core.html_seguro import limpiar
 from organizacion.models import Personal
 
-from .models import ParticipanteSesion, RolEntrenador, ValorComportamiento, numero
+from .models import ParticipanteSesion, RolEntrenador, ValorComportamiento, cabe_en_decimales, numero
 
 
 def entrenadores_posibles(individuo):
@@ -48,6 +48,10 @@ def leer_valores(post, comportamientos):
             v = Decimal(bruto)
         except InvalidOperation:
             errores[c.pk] = _("Número no válido.")
+            continue
+        if not v.is_finite() or not cabe_en_decimales(v, c.decimales):
+            errores[c.pk] = (_("Sin decimales: anota un número entero.") if c.decimales == 0 else
+                             _("Como mucho, un decimal."))
             continue
         if (c.minimo is not None and v < c.minimo) or (c.maximo is not None and v > c.maximo):
             errores[c.pk] = _("Debe estar entre %(min)s y %(max)s.") % {

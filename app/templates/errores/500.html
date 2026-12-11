@@ -1,0 +1,11 @@
+{% extends "acceso.html" %}{% load i18n %}
+{% block titulo %}{% translate "Error" %}{% endblock %}
+{% block contenido %}
+<div class="empty gz-error-pagina">
+  <div class="empty-icon"><i class="ti ti-mood-sad-dizzy"></i></div>
+  <p class="empty-title">{% translate "Algo ha fallado" %}</p>
+  <p class="empty-subtitle text-secondary">{% translate "El error ha quedado registrado y la administración ha recibido un aviso. Puedes volver a intentarlo dentro de un momento." %}</p>
+  {% if codigo %}<p class="mb-3"><span class="text-secondary small">{% translate "Código del error" %}</span><br><code class="gz-codigo-error">{{ codigo }}</code></p>{% endif %}
+  <div class="empty-action"><a href="/" class="btn btn-primary"><i class="ti ti-home me-1"></i>{% translate "Ir al inicio" %}</a></div>
+</div>
+{% endblock %}

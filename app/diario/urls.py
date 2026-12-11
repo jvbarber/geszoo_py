@@ -1,12 +1,14 @@
 from django.urls import path
 
-from . import views
+from core.vistas import visual_o_tabla
+
+from . import historial_visual, views
 
 app_name = "diario"
 
 urlpatterns = [
     path("", views.dia, name="dia"),
-    path("historial/", views.Historial.as_view(), name="historial"),
+    path("historial/", visual_o_tabla(historial_visual.historial, views.Historial), name="historial"),
     path("individuo/<int:individuo>/nueva/", views.sesion_nueva, name="nueva"),
     path("individuo/<int:individuo>/graficos.json", views.graficos, name="graficos"),
     path("sesion/<int:pk>/", views.sesion, name="sesion"),

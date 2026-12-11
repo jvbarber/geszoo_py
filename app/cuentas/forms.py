@@ -13,7 +13,8 @@ class CodigoMFAForm(forms.Form):
     codigo = forms.CharField(
         label=_("Código de 6 dígitos"), max_length=8, min_length=6,
         widget=forms.TextInput(attrs={"autocomplete": "one-time-code", "inputmode": "numeric",
-                                      "pattern": "[0-9]*", "autofocus": True}),
+                                      "pattern": "[0-9]*", "autofocus": True,
+                                      "class": "form-control form-control-lg gz-codigo"}),
     )
 
     def clean_codigo(self):

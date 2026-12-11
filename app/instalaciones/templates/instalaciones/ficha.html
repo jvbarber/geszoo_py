@@ -31,8 +31,9 @@
     {% if numericos and "controles.ver" in permisos %}
     <div class="card mb-3"><div class="card-body">
       <div class="d-flex flex-wrap gap-2 mb-2">
-        <select class="form-select w-auto" id="param-grafico">{% for c in numericos %}<option value="{% url 'instalaciones:grafico' inst.pk c.parametro_id %}">{{ c.parametro }}</option>{% endfor %}</select>
+        <select class="form-select w-auto" id="param-grafico">{% for c in numericos %}<option value="{% url 'instalaciones:grafico' inst.pk c.parametro_id %}" data-clave="control-{{ inst.pk }}-{{ c.parametro_id }}">{{ c.parametro }}</option>{% endfor %}</select>
         <select class="form-select w-auto" id="dias-grafico"><option value="30">30 d</option><option value="90" selected>90 d</option><option value="365">1 a</option><option value="1825">5 a</option></select>
+        <a class="btn ms-auto" id="informe-instalacion" href="{% url 'instalaciones:informe' inst.pk %}?dias=90" data-pdf-graficos target="_blank" rel="noopener"><i class="ti ti-file-type-pdf me-1"></i>{% translate "Informe PDF" %}</a>
       </div>
       <canvas id="grafico-instalacion" height="120" data-txt-minimo="{% translate 'Mínimo' %}" data-txt-maximo="{% translate 'Máximo' %}"></canvas>
     </div></div>

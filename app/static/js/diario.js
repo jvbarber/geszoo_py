@@ -42,12 +42,13 @@
     document.querySelectorAll(".gz-stepper").forEach((caja) => {
       const input = caja.querySelector("input");
       caja.querySelectorAll("button[data-paso]").forEach((b) => b.addEventListener("click", () => {
-        const paso = Number(input.step || 1), min = Number(input.min), max = Number(input.max);
+        const num = (v) => (v === "" ? NaN : Number(v));
+        const paso = Number(input.step || 1), min = num(input.min), max = num(input.max);
         const actual = input.value === "" ? (Number(b.dataset.paso) > 0 ? min - paso : max + paso) : Number(input.value);
         let nuevo = actual + Number(b.dataset.paso) * paso;
         if (!Number.isNaN(min)) nuevo = Math.max(min, nuevo);
         if (!Number.isNaN(max)) nuevo = Math.min(max, nuevo);
-        const decimales = (String(input.step).split(".")[1] || "").length;
+        const decimales = Number(input.dataset.decimales || 0);   // 0 o 1, según el comportamiento
         input.value = nuevo.toFixed(decimales);
         caja.classList.remove("is-invalid");
         input.dispatchEvent(new Event("change", { bubbles: true }));

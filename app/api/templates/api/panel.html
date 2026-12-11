@@ -1,0 +1,72 @@
+{% extends "base.html" %}{% load i18n geszoo %}
+{% block titulo %}{% translate "API externa" %}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'seguridad:resumen' %}">{% translate "Seguridad" %}</a></div>{% endblock %}
+{% block cabecera %}{% translate "API externa" %}{% endblock %}
+{% block acciones %}
+<a class="btn" href="{% url 'api:documentacion' %}"><i class="ti ti-book me-1"></i>{% translate "Documentación" %}</a>
+<a class="btn" href="{% url 'api:llamadas' %}"><i class="ti ti-list-details me-1"></i>{% translate "Registro de llamadas" %}</a>
+<a class="btn btn-primary" href="{% url 'api:token_nuevo' %}"><i class="ti ti-key me-1"></i>{% translate "Nuevo token" %}</a>
+{% endblock %}
+{% block contenido %}
+{% include subnav %}
+{% if token_nuevo %}
+<div class="alert alert-success gz-token-nuevo">
+  <h4 class="alert-title"><i class="ti ti-key me-1"></i>{% blocktranslate with n=token_nuevo.nombre %}Token «{{ n }}» creado{% endblocktranslate %}</h4>
+  <p class="mb-2">{% translate "Cópialo ahora y guárdalo en un lugar seguro: no se volverá a mostrar (solo se guarda su huella)." %}</p>
+  <div class="input-group"><input class="form-control font-monospace" readonly value="{{ token_nuevo.token }}" id="token-claro" aria-label="{% translate 'Token' %}"><button class="btn" type="button" data-copiar="#token-claro"><i class="ti ti-copy me-1"></i>{% translate "Copiar" %}</button></div>
+</div>
+{% endif %}
+
+<div class="card mb-3 gz-interruptor-api {% if estado.activa %}activa{% endif %}">
+  <div class="card-body">
+    <div class="row g-3 align-items-center">
+      <div class="col-auto"><span class="gz-api-luz {% if estado.activa %}on{% endif %}"><i class="ti {% if estado.activa %}ti-plug-connected{% else %}ti-plug-connected-x{% endif %}"></i></span></div>
+      <div class="col">
+        <h3 class="m-0">{% if estado.activa %}{% translate "La API está ACTIVA" %}{% else %}{% translate "La API está DESACTIVADA" %}{% endif %}</h3>
+        <div class="text-secondary">{% if estado.activa %}{% translate "Acepta llamadas de los tokens vigentes." %}{% else %}{% translate "Está implementada y lista, pero rechaza todas las llamadas (503) hasta que se activen las dos llaves." %}{% endif %}</div>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <span class="gz-chip {% if estado.permitida %}ok{% else %}alerta{% endif %}"><i class="ti {% if estado.permitida %}ti-check{% else %}ti-x{% endif %}"></i>{% translate "1 · Servidor" %}: {% if estado.permitida %}API_PERMITIDA=true{% else %}API_PERMITIDA=false{% endif %}</span>
+          <span class="gz-chip {% if estado.habilitada %}ok{% else %}alerta{% endif %}"><i class="ti {% if estado.habilitada %}ti-check{% else %}ti-x{% endif %}"></i>{% translate "2 · Interruptor" %}: {% if estado.habilitada %}{% translate "activado" %}{% else %}{% translate "apagado" %}{% endif %}</span>
+          {% if config.cambiada %}<span class="small text-secondary align-self-center">{% blocktranslate with f=config.cambiada|date:"d/m/Y H:i" u=config.cambiada_por.email|default:"—" %}Último cambio: {{ f }} ({{ u }}){% endblocktranslate %}</span>{% endif %}
+        </div>
+      </div>
+      <div class="col-12 col-md-auto">
+        {% if estado.habilitada %}
+        <form method="post" action="{% url 'api:interruptor' %}">{% csrf_token %}<input type="hidden" name="habilitada" value="0"><button class="btn btn-outline-danger w-100"><i class="ti ti-power me-1"></i>{% translate "Desactivar" %}</button></form>
+        {% elif estado.permitida %}
+        <form method="post" action="{% url 'api:interruptor' %}" class="d-flex gap-2">{% csrf_token %}<input type="hidden" name="habilitada" value="1">
+          <input class="form-control" name="confirmar" placeholder="{% translate 'Escribe ACTIVAR' %}" aria-label="{% translate 'Confirmación' %}" autocomplete="off">
+          <button class="btn btn-warning text-nowrap"><i class="ti ti-power me-1"></i>{% translate "Activar" %}</button></form>
+        {% else %}
+        <div class="small text-secondary gz-ancho-api">{% translate "Para poder activarla, primero hay que poner API_PERMITIDA=true en el .env del servidor y reiniciar." %}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-verde"><i class="ti ti-key"></i></span><div><div class="gz-kpi-valor">{{ n_vigentes }}</div><div class="gz-kpi-texto">{% translate "tokens vigentes" %}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-azul"><i class="ti ti-arrows-exchange"></i></span><div class="flex-fill"><div class="gz-kpi-valor">{{ n_llamadas }}</div><div class="gz-kpi-texto">{% translate "llamadas en 30 días" %}</div></div>{% if n_llamadas %}{% minigrafica serie_ok "#1c7ed6" 90 30 %}{% endif %}</div></div>
+  <div class="col-12 col-lg-6"><div class="card card-body"><div class="gz-dato-titulo mb-1">{% translate "Recursos disponibles" %}</div><div class="d-flex flex-wrap gap-1">{% for clave, r in recursos.items %}<span class="gz-chip" title="{{ r.1 }}">{{ r.0 }}</span>{% endfor %}</div></div></div>
+</div>
+
+<div class="card">
+  <div class="card-header"><h3 class="card-title">{% translate "Tokens" %}</h3></div>
+  <div class="list-group list-group-flush">
+    {% for t in tokens %}
+    <div class="list-group-item"><div class="d-flex flex-wrap gap-3 align-items-center">
+      <span class="gz-kpi-icono gz-icono-sm {% if t.estado == 'vigente' %}gz-tono-verde{% elif t.estado == 'caducado' %}gz-tono-ambar{% else %}gz-tono-rojo{% endif %}"><i class="ti ti-key"></i></span>
+      <div class="min-w-0 flex-fill">
+        <div class="fw-bold">{{ t.nombre }} <code class="small">{{ t.prefijo }}…</code> <span class="gz-chip {% if t.estado == 'vigente' %}ok{% elif t.estado == 'caducado' %}aviso{% else %}alerta{% endif %}">{% if t.estado == 'vigente' %}{% translate "vigente" %}{% elif t.estado == 'caducado' %}{% translate "caducado" %}{% else %}{% translate "revocado" %}{% endif %}</span></div>
+        <div class="small text-secondary">{{ t.empresa }} · {% for r in t.recursos %}{{ r }}{% if not forloop.last %}, {% endif %}{% endfor %} · {% translate "caduca" %} {{ t.expira_en|date:"d/m/Y" }}{% if t.ips_permitidas %} · {% translate "IPs limitadas" %}{% endif %}</div>
+        <div class="small text-secondary">{% blocktranslate with n=t.usos %}{{ n }} llamadas{% endblocktranslate %}{% if t.ultimo_uso %} · {% translate "última" %} {{ t.ultimo_uso|date:"d/m/Y H:i" }}{% endif %} · {% translate "creado por" %} {{ t.creado_por.email|default:"—" }}</div>
+      </div>
+      {% if t.estado == 'vigente' %}<form method="post" action="{% url 'api:token_revocar' t.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger"><i class="ti ti-ban me-1"></i>{% translate "Revocar" %}</button></form>{% endif %}
+    </div></div>
+    {% empty %}
+    <div class="empty"><div class="empty-icon"><i class="ti ti-key-off"></i></div><p class="empty-title">{% translate "No hay tokens" %}</p><p class="empty-subtitle text-secondary">{% translate "Sin tokens no puede entrar nadie aunque la API se active." %}</p></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

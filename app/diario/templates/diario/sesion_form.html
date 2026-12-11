@@ -125,8 +125,8 @@
             </div>
             <div class="gz-stepper{% if c.error %} is-invalid{% endif %}">
               <button type="button" data-paso="-1" aria-label="{% translate 'Menos' %}">−</button>
-              <input type="number" name="valor_{{ c.obj.pk }}" value="{{ c.valor|default_if_none:''|stringformat:'s' }}" inputmode="decimal"
-                     min="{{ c.obj.minimo|stringformat:'s' }}" max="{{ c.obj.maximo|stringformat:'s' }}" step="{{ c.obj.paso|stringformat:'s' }}"
+              <input type="number" name="valor_{{ c.obj.pk }}" value="{{ c.valor_txt }}" inputmode="{% if c.obj.decimales %}decimal{% else %}numeric{% endif %}"
+                     min="{{ c.min_txt }}" max="{{ c.max_txt }}" step="{{ c.paso_txt }}" data-decimales="{{ c.obj.decimales }}"
                      aria-label="{{ c.obj.nombre }}" placeholder="–">
               <button type="button" data-paso="1" aria-label="{% translate 'Más' %}">+</button>
             </div>

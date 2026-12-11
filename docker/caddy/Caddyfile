@@ -57,6 +57,10 @@
 			# (DisallowedHost): se reenvía el Host con el que llegó la petición.
 			header_up Host {host}
 			header_up X-Forwarded-Proto https
+			# IP real del cliente (la calcula Caddy con trusted_proxies a partir de lo que
+			# manda el edge) y SIEMPRE sobrescrita: el cliente no puede falsearla. La usan la
+			# auditoría, los límites de intentos y las IPs permitidas de los tokens de la API.
+			header_up X-Real-IP {client_ip}
 			transport http {
 				dial_timeout 5s
 				tls_trust_pool file /certs/ca.crt

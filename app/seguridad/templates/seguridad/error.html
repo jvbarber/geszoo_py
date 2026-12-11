@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Error" %} {{ obj.uuid|slice:":8" }}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'seguridad:errores' %}">{% translate "Errores" %}</a></div>{% endblock %}
+{% block cabecera %}{{ obj.excepcion|default:obj.codigo|truncatechars:90 }}{% endblock %}
+{% block contenido %}
+{% include subnav %}
+<div class="row g-3">
+  <div class="col-12 col-lg-8">
+    <div class="card mb-3"><div class="card-body">
+      <div class="row g-3">
+        <div class="col-6 col-md-3"><div class="gz-dato-titulo">{% translate "Código" %}</div><code>{{ obj.uuid }}</code></div>
+        <div class="col-6 col-md-3"><div class="gz-dato-titulo">{% translate "Fecha" %}</div>{{ obj.fecha|date:"d/m/Y H:i:s" }}</div>
+        <div class="col-6 col-md-3"><div class="gz-dato-titulo">{% translate "Origen" %}</div>{{ obj.get_origen_display }}</div>
+        <div class="col-6 col-md-3"><div class="gz-dato-titulo">{% translate "Repeticiones" %}</div>{{ n_repeticiones }}</div>
+        <div class="col-12 col-md-6"><div class="gz-dato-titulo">{% translate "Dirección" %}</div><span class="text-break">{{ obj.metodo }} {{ obj.url|default:"—" }}</span></div>
+        <div class="col-6 col-md-3"><div class="gz-dato-titulo">{% translate "Usuario" %}</div>{{ obj.usuario_nombre|default:"—" }}</div>
+        <div class="col-6 col-md-3"><div class="gz-dato-titulo">{% translate "Dispositivo" %}</div>{{ dispositivo }}</div>
+        {% if obj.sesion_id %}<div class="col-6 col-md-3"><div class="gz-dato-titulo">{% translate "Sesión" %}</div><a href="{% url 'seguridad:traza' obj.sesion_id %}"><code>{{ obj.sesion_id }}</code></a></div>{% endif %}
+        {% if obj.request_id %}<div class="col-6 col-md-3"><div class="gz-dato-titulo">{% translate "Petición" %}</div><code class="small">{{ obj.request_id|slice:":16" }}</code></div>{% endif %}
+        <div class="col-6 col-md-3"><div class="gz-dato-titulo">{% translate "Aviso" %}</div>{% if obj.avisado %}<i class="ti ti-mail-check text-green"></i> {% translate "enviado" %}{% else %}—{% endif %}</div>
+      </div>
+    </div></div>
+    <div class="card"><div class="card-header"><h3 class="card-title">{% translate "Traza" %}</h3></div>
+      <pre class="gz-traza m-0">{{ obj.traceback|default:obj.excepcion }}</pre></div>
+  </div>
+  <div class="col-12 col-lg-4">
+    <form method="post" class="card mb-3">{% csrf_token %}
+      <div class="card-header"><h3 class="card-title">{% translate "Seguimiento" %}</h3></div>
+      <div class="card-body">
+        {% include "parciales/campo.html" with campo=form.estado %}
+        {% include "parciales/campo.html" with campo=form.notas %}
+        {% if n_repeticiones > 1 %}<label class="form-check"><input class="form-check-input" type="checkbox" name="todos" value="1"><span class="form-check-label">{% blocktranslate with n=n_repeticiones %}Aplicar a las {{ n }} repeticiones pendientes{% endblocktranslate %}</span></label>{% endif %}
+      </div>
+      <div class="card-footer text-end"><button class="btn btn-primary">{% translate "Guardar" %}</button></div>
+    </form>
+    {% if repeticiones %}
+    <div class="card"><div class="card-header"><h3 class="card-title">{% translate "Otras veces" %}</h3></div>
+      <div class="list-group list-group-flush">{% for r in repeticiones %}<a class="list-group-item list-group-item-action small" href="{% url 'seguridad:error' r.pk %}">{{ r.fecha|date:"d/m/Y H:i" }} · {{ r.usuario_nombre|default:"—" }} <span class="gz-chip ms-1">{{ r.get_estado_display }}</span></a>{% endfor %}</div></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

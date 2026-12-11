@@ -34,6 +34,22 @@
       </div>
     </div>
     {% endif %}
+    {% if seguridad %}
+    <div class="card mt-3{% if seguridad.bloqueo %} border-warning{% endif %}">
+      <div class="card-header"><h3 class="card-title"><i class="ti ti-shield-check me-2"></i>{% translate "Seguridad de la cuenta" %}</h3>
+        <div class="card-actions"><a href="{% url 'seguridad:accesos' %}">{% translate "Accesos" %} →</a></div></div>
+      {% if seguridad.bloqueo %}<div class="card-body border-bottom bg-warning-lt d-flex gap-2 align-items-center">
+        <i class="ti ti-user-x fs-2 text-warning"></i><div class="me-auto"><strong>{% translate "Cuenta bloqueada" %}</strong><div class="small">{{ seguridad.bloqueo.motivo }}{% if seguridad.bloqueo.hasta %} · {% translate "hasta" %} {{ seguridad.bloqueo.hasta|date:"d/m H:i" }}{% endif %}</div></div>
+        {% if seguridad.puede_editar %}<button class="btn btn-warning btn-sm" form="form-desbloquear">{% translate "Desbloquear" %}</button>{% endif %}</div>{% endif %}
+      <div class="list-group list-group-flush">
+        {% for s in seguridad.sesiones %}<div class="list-group-item py-2"><div class="d-flex gap-2 align-items-center"><i class="ti {{ s.icono }} text-green"></i><div class="me-auto small"><strong>{{ s.dispositivo }}</strong> · {{ s.ip|default:"—" }}<div class="text-secondary">{% translate "última actividad" %} {{ s.vista|date:"d/m H:i" }}</div></div><a class="btn btn-sm btn-ghost-secondary" href="{% url 'seguridad:traza' s.sesion_id %}" aria-label="{% translate 'Traza' %}"><i class="ti ti-timeline"></i></a></div></div>
+        {% empty %}<div class="list-group-item small text-secondary">{% translate "Sin sesiones abiertas." %}</div>{% endfor %}
+        {% if seguridad.sesiones and seguridad.puede_editar %}<div class="list-group-item py-2 text-end"><button class="btn btn-sm btn-outline-danger" form="form-cerrar-sesiones"><i class="ti ti-logout-2 me-1"></i>{% translate "Cerrar sus sesiones" %}</button></div>{% endif %}
+      </div>
+      <div class="card-body small pt-2"><div class="gz-dato-titulo mb-1">{% translate "Últimos accesos" %}</div>
+        {% for a in seguridad.accesos %}<div class="d-flex gap-2 align-items-center"><span class="gz-punto {% if a.exito %}gz-punto-verde{% else %}gz-punto-rojo{% endif %}"></span><span class="me-auto">{{ a.get_tipo_display }}</span><span class="text-secondary">{{ a.fecha|date:"d/m H:i" }}</span></div>{% empty %}<span class="text-secondary">—</span>{% endfor %}</div>
+    </div>
+    {% endif %}
     {% if obj %}
     <div class="card mt-3"><div class="card-header"><h3 class="card-title">{% translate "Permisos efectivos" %}</h3></div>
       <div class="card-body small">{% for c in efectivos %}<span class="badge bg-secondary-lt me-1 mb-1">{{ c }}</span>{% empty %}<span class="text-secondary">{% translate "Ninguno" %}</span>{% endfor %}</div></div>
@@ -48,4 +64,8 @@
   <button class="btn btn-primary">{% translate "Guardar" %}</button>
 </div>
 </form>
+{% if seguridad and seguridad.puede_editar %}
+<form method="post" id="form-desbloquear" action="{% url 'seguridad:desbloquear' obj.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"></form>
+<form method="post" id="form-cerrar-sesiones" action="{% url 'seguridad:cerrar_sesiones_usuario' obj.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"></form>
+{% endif %}
 {% endblock %}

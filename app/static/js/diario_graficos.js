@@ -55,7 +55,10 @@
                    backgroundColor: tonos(c.color, i), spanGaps: true, tension: 0.3, pointRadius: 0 };
         }) },
         options: { responsive: true, interaction: { mode: "index", intersect: false },
-          plugins: { legend: { position: "bottom", labels: { boxWidth: 12 } } }, scales: { x: { ticks: { maxTicksLimit: 8 } } } },
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 12 } } },
+          // Las valoraciones son enteras o con un decimal (según el comportamiento).
+          scales: { x: { ticks: { maxTicksLimit: 8 } },
+                    y: { ticks: { precision: Math.max(0, ...lista.map((c) => c.decimales || 0)) } } } },
       });
     });
   };

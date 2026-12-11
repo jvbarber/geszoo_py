@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Mis sesiones" %}{% endblock %}
+{% block cabecera %}{% translate "Mis sesiones" %}{% endblock %}
+{% block contenido %}
+<div class="row g-3">
+  <div class="col-12 col-lg-6">
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">{% translate "Dónde tienes la sesión abierta" %}</h3>
+        {% if sesiones|length > 1 %}<div class="card-actions"><form method="post">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" name="todas" value="1"><i class="ti ti-logout-2 me-1"></i>{% translate "Cerrar las demás" %}</button></form></div>{% endif %}</div>
+      <div class="list-group list-group-flush">
+        {% for s in sesiones %}
+        <div class="list-group-item"><div class="d-flex align-items-center gap-3">
+          <span class="gz-kpi-icono gz-icono-sm gz-tono-verde"><i class="ti {{ s.icono }}"></i></span>
+          <div class="flex-fill min-w-0"><div class="fw-semibold">{{ s.dispositivo }}{% if s.propia %} <span class="gz-chip ok">{% translate "este dispositivo" %}</span>{% endif %}</div>
+            <div class="small text-secondary">{{ s.ip|default:"—" }} · {% translate "desde" %} {{ s.creada|date:"d/m H:i" }} · {% translate "última actividad" %} {{ s.vista|date:"H:i" }}</div></div>
+          {% if not s.propia %}<form method="post">{% csrf_token %}<input type="hidden" name="sesion" value="{{ s.pk }}"><button class="btn btn-sm btn-outline-danger" aria-label="{% translate 'Cerrar' %}"><i class="ti ti-x"></i></button></form>{% endif %}
+        </div></div>
+        {% endfor %}
+      </div>
+    </div>
+    <p class="small text-secondary mt-2">{% translate "Si ves un dispositivo que no reconoces, ciérralo y cambia la contraseña." %}</p>
+  </div>
+  <div class="col-12 col-lg-6">
+    <div class="card"><div class="card-header"><h3 class="card-title">{% translate "Tus últimos accesos" %}</h3></div>
+      <div class="list-group list-group-flush">
+        {% for a in accesos %}
+        <div class="list-group-item py-2 small"><div class="d-flex gap-2 align-items-center"><span class="gz-punto {% if a.exito %}gz-punto-verde{% else %}gz-punto-rojo{% endif %}"></span><span class="me-auto">{{ a.get_tipo_display }}</span><span class="text-secondary">{{ a.ip|default:"" }}</span><span class="text-secondary text-nowrap">{{ a.fecha|date:"d/m H:i" }}</span></div></div>
+        {% empty %}<div class="list-group-item text-secondary">—</div>{% endfor %}
+      </div></div>
+  </div>
+</div>
+{% endblock %}

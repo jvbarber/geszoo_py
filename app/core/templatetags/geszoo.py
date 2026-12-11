@@ -83,3 +83,38 @@ def porcentaje(parte, total):
         return round(float(parte) / float(total) * 100) if float(total) else 0
     except (TypeError, ValueError):
         return 0
+
+
+@register.filter
+def valoracion(valor_comportamiento):
+    """Valor de un comportamiento del diario con sus decimales (0 o 1): «4», «3,5»."""
+    v = valor_comportamiento
+    return v.comportamiento.formatear(v.valor)
+
+
+@register.filter
+def etiqueta_evento(tipo):
+    from seguridad.views import etiqueta_evento as etiqueta
+
+    return etiqueta(tipo or "")
+
+
+TONOS_ANILLO = {"ok": "#0d8078", "aviso": "#f59f00", "alerta": "#e03131", "": "#adb5bd"}
+
+
+@register.simple_tag
+def anillo(valor, tono="", tam=56, grosor=6):
+    """Anillo de porcentaje en SVG (sin estilos en línea, válido con la CSP)."""
+    r = (tam - grosor) / 2
+    circ = 2 * 3.14159265 * r
+    v = max(0, min(100, float(valor))) if valor is not None else 0
+    texto = f"{int(round(float(valor)))}%" if valor is not None else "–"
+    return format_html(
+        '<svg class="gz-anillo" viewBox="0 0 {t} {t}" width="{t}" height="{t}" role="img" aria-label="{x}">'
+        '<circle cx="{c}" cy="{c}" r="{r}" fill="none" stroke="#e9efed" stroke-width="{g}"/>'
+        '<circle cx="{c}" cy="{c}" r="{r}" fill="none" stroke="{col}" stroke-width="{g}" stroke-linecap="{cap}" '
+        'stroke-dasharray="{d} {circ}" transform="rotate(-90 {c} {c})"/>'
+        '<text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" class="gz-anillo-texto">{x}</text></svg>',
+        t=tam, c=tam / 2, r=r, g=grosor, col=TONOS_ANILLO.get(tono or "", "#0d8078"), d=f"{circ * v / 100:.2f}", circ=f"{circ:.2f}",
+        cap="round" if v > 0 else "butt",
+        x=texto)

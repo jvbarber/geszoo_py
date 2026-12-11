@@ -134,3 +134,40 @@ class ComidaSesionTests(TestCase):
         retirar_comida(s)
         r.refresh_from_db()
         self.assertEqual(r.consumido_g, D(200))
+
+
+class DecimalesTests(TestCase):
+    """Las valoraciones del diario no llevan decimales salvo que el comportamiento admita uno."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.entero = Comportamiento.objects.create(nombre="Target", bloque="control", minimo=D(0), maximo=D(5))
+        cls.decimal = Comportamiento.objects.create(nombre="Calma", bloque="control", minimo=D(0), maximo=D(5),
+                                                    paso=D("0.5"), decimales=1)
+
+    def test_sin_decimales_por_defecto(self):
+        self.assertEqual(self.entero.decimales, 0)
+        valores, errores = leer_valores({f"valor_{self.entero.pk}": "3,5"}, [self.entero])
+        self.assertIn(self.entero.pk, errores)
+        valores, errores = leer_valores({f"valor_{self.entero.pk}": "4"}, [self.entero])
+        self.assertEqual(valores[self.entero.pk], D(4))
+
+    def test_como_mucho_un_decimal(self):
+        valores, errores = leer_valores({f"valor_{self.decimal.pk}": "3.5"}, [self.decimal])
+        self.assertEqual(valores[self.decimal.pk], D("3.5"))
+        valores, errores = leer_valores({f"valor_{self.decimal.pk}": "3.25"}, [self.decimal])
+        self.assertIn(self.decimal.pk, errores)
+
+    def test_formato_y_validacion_del_catalogo(self):
+        from django.core.exceptions import ValidationError
+        from django.utils import translation
+
+        with translation.override("es"):
+            self.assertEqual(self.entero.formatear(D("4.00")), "4")
+            self.assertEqual(self.decimal.formatear(D("3.50")), "3,5")
+        c = Comportamiento(nombre="X", bloque="control", paso=D("0.5"), decimales=0)
+        with self.assertRaises(ValidationError):
+            c.clean()
+        c = Comportamiento(nombre="X", bloque="control", paso=D(1), decimales=2)
+        with self.assertRaises(ValidationError):
+            c.clean()

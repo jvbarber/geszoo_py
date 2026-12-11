@@ -215,7 +215,8 @@ def graficos(request):
         for s in series:
             propias = sorted(s["mapa"])
             bloques.append(Grafico(f"{s['nombre']} (kg)", [f.strftime("%d/%m/%y") for f in propias],
-                                   [Serie(s["nombre"], [s["mapa"][f] for f in propias])], alto=150))
+                                   [Serie(s["nombre"], [s["mapa"][f] for f in propias])], alto=150,
+                                   clave=f"peso-{s['id']}"))
         bloques.append(Tabla([_("Individuo"), _("Pesajes"), _("Inicial (kg)"), _("Final (kg)"), _("Mínimo"),
                               _("Máximo"), _("Cambio (%)")],
                              [[s["nombre"], s["n"], s["primero"], s["ultimo"], s["min"], s["max"],

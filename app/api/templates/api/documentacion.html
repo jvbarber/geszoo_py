@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Documentación de la API" %}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'api:panel' %}">{% translate "API externa" %}</a></div>{% endblock %}
+{% block cabecera %}{% translate "Documentación de la API" %} <span class="gz-chip">v{{ contrato.info.version }}</span>{% endblock %}
+{% block acciones %}<a class="btn" href="{% url 'api:contrato' %}" download="geszoo-openapi.json"><i class="ti ti-file-code me-1"></i>OpenAPI (JSON)</a>{% endblock %}
+{% block contenido %}
+{% include subnav %}
+<div class="card mb-3"><div class="card-body">
+  <p>{{ contrato.info.description }}</p>
+  <h4>{% translate "Autenticación" %}</h4>
+  <pre class="gz-traza">GET {{ contrato.servers.0.url }}/v1/individuos/
+Authorization: Bearer gz_…</pre>
+  <h4 class="mt-3">{% translate "Respuestas" %}</h4>
+  <pre class="gz-traza">{"datos": [...], "pagina": 1, "paginas": 3, "total": 250, "version": "1.0"}
+{"error": {"codigo": "api_desactivada", "mensaje": "…"}}</pre>
+</div></div>
+<div class="card"><div class="card-header"><h3 class="card-title">{% translate "Rutas" %}</h3></div>
+  <div class="list-group list-group-flush">
+    {% for r in rutas %}
+    <div class="list-group-item">
+      <div class="d-flex flex-wrap gap-2 align-items-center"><span class="badge bg-green-lt text-uppercase">{{ r.metodo }}</span><code>/api{{ r.ruta }}</code>{% if r.recurso %}<span class="gz-chip">{{ r.recurso }}</span>{% endif %}</div>
+      <div class="small mt-1">{{ r.resumen }}</div>
+      {% if r.parametros %}<div class="small text-secondary mt-1">{% for p in r.parametros %}<code>{{ p.name }}</code>{% if p.description %} ({{ p.description }}){% endif %}{% if not forloop.last %} · {% endif %}{% endfor %}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

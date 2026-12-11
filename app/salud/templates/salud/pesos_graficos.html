@@ -41,7 +41,7 @@
           <span class="gz-chip {% if s.cambio > 0 %}ok{% elif s.cambio < 0 %}aviso{% endif %}">{{ s.cambio|floatformat:1 }} %</span>
         </div>
       </div>
-      <div class="card-body"><canvas data-serie="{{ forloop.counter0 }}" height="150"></canvas>
+      <div class="card-body"><canvas data-serie="{{ forloop.counter0 }}" data-grafico-pdf="peso-{{ s.id }}" height="150"></canvas>
         <div class="d-flex justify-content-between small text-secondary mt-2"><span>{% translate "Mín." %} {{ s.min|floatformat:"-2" }} kg</span><span>{% blocktranslate count n=s.n %}{{ n }} pesaje{% plural %}{{ n }} pesajes{% endblocktranslate %}</span><span>{% translate "Máx." %} {{ s.max|floatformat:"-2" }} kg</span></div>
       </div>
     </div>

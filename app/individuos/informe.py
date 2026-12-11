@@ -47,7 +47,7 @@ def informe(request, pk):
         pesos = list(Peso.objects.filter(individuo=ind, fecha__gte=desde).order_by("fecha"))
         if pesos:
             bloques.append(Grafico(_("Peso (kg)"), [p.fecha.strftime("%d/%m/%y") for p in pesos],
-                                   [Serie(ind.nombre, [float(p.peso_kg) for p in pesos])], alto=150))
+                                   [Serie(ind.nombre, [float(p.peso_kg) for p in pesos])], alto=150, clave="peso"))
             bloques.append(Kpis([(_("Último peso"), f"{pesos[-1].peso_kg.normalize()} kg"),
                                  (_("Fecha"), pesos[-1].fecha.strftime("%d/%m/%Y")),
                                  (_("Pesajes en el periodo"), len(pesos))]))

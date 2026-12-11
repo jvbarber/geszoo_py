@@ -29,6 +29,7 @@ class MFARequeridoMiddleware:
             ahora = time.time()
             ultima = request.session.get("ultima_actividad")
             if ultima and ahora - ultima > settings.SESSION_INACTIVIDAD_MINUTOS * 60:
+                request.motivo_salida = "expirada"
                 logout(request)
                 return redirect(f"{reverse('cuentas:login')}?caducada=1")
             request.session["ultima_actividad"] = ahora
