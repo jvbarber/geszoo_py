@@ -134,6 +134,12 @@ class ListaUsuarios(TablaRemota):
 def _registrar(request, afectado, accion, **detalle):
     CambioPermiso.objects.create(afectado=afectado, empresa=afectado.empresa, accion=accion, detalle=detalle,
                                  autor=request.user)
+    from seguridad.avisos import avisar
+
+    avisar("cambio_permisos", _("Cambio de permisos de %(u)s") % {"u": afectado.email},
+           _("%(autor)s ha hecho «%(accion)s» sobre %(u)s.\nDetalle: %(d)s") % {
+               "autor": request.user.email, "accion": accion, "u": afectado.email, "d": detalle or "—"},
+           empresa=afectado.empresa)
 
 
 @login_required
@@ -212,6 +218,17 @@ def usuario(request, pk=None):
                             defaults={"tipo": tipo, "motivo": request.POST.get("excepcion_motivo", "")[:250],
                                       "creado_por": gestor})
                         _registrar(request, u, "excepcion", permiso=codigo, tipo=tipo)
+        if nuevo:
+            from seguridad.avisos import avisar
+
+            avisar("nuevo_usuario", _("Nuevo usuario: %(u)s") % {"u": u.email},
+                   _("%(autor)s ha dado de alta a %(u)s (%(n)s) en %(e)s.") % {
+                       "autor": gestor.email, "u": u.email, "n": u.nombre_mostrar, "e": u.empresa or "—"},
+                   empresa=u.empresa)
+        if not u.is_active:
+            from seguridad.sesiones import cerrar_sesiones_usuario
+
+            cerrar_sesiones_usuario(u)   # una cuenta desactivada no conserva sesiones abiertas
         if (nuevo or request.POST.get("enviar_enlace")) and u.is_active:
             from .auditoria import enviar_enlace_contrasena
 
@@ -221,7 +238,20 @@ def usuario(request, pk=None):
         messages.success(request, _("Usuario guardado."))
         return redirect("cuentas:usuario", pk=u.pk)
     permisos = Permiso.objects.filter(activo=True)
+    seguridad = None
+    if obj and (gestor.es_admin_global or gestor.tiene("seguridad.ver")):
+        from seguridad import sesiones as ses
+        from seguridad.accesos import bloqueo_activo
+        from seguridad.models import RegistroAcceso, SesionActiva, describir_navegador, icono_dispositivo
+
+        abiertas = ses.vivas(SesionActiva.objects.filter(usuario=obj))
+        for s in abiertas:
+            s.icono = icono_dispositivo(s.user_agent)
+        seguridad = {"bloqueo": bloqueo_activo(obj), "sesiones": abiertas,
+                     "accesos": RegistroAcceso.objects.filter(usuario=obj)[:8],
+                     "puede_editar": gestor.es_admin_global or gestor.tiene("seguridad.editar")}
     return render(request, "cuentas/usuario.html", {
+        "seguridad": seguridad,
         "form": form, "obj": obj, "excepciones": excepciones, "permisos_catalogo": permisos,
         "efectivos": sorted(obj.permisos_efectivos()) if obj else [],
         "cambios": CambioPermiso.objects.filter(afectado=obj).select_related("autor")[:30] if obj else []})

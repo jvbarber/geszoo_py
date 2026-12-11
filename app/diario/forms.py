@@ -30,7 +30,7 @@ class SesionForm(EstiloTabler, FormularioVersionado):
 class ComportamientoForm(FormAmbito):
     class Meta:
         model = Comportamiento
-        fields = ["bloque", "nombre", "descripcion", "minimo", "maximo", "paso", "unidad", "orden", "activo"]
+        fields = ["bloque", "nombre", "descripcion", "minimo", "maximo", "paso", "decimales", "unidad", "orden", "activo"]
         widgets = {"descripcion": forms.TextInput()}
 
 

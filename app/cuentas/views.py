@@ -22,6 +22,7 @@ from django_otp.plugins.otp_totp.models import TOTPDevice
 from .auditoria import ip_cliente, registrar
 from .forms import CodigoMFAForm, LoginForm
 from .middleware import tiene_dispositivo
+from .models import Usuario
 
 
 def _seguridad():
@@ -55,6 +56,8 @@ def _destino(request, defecto="core:inicio"):
 @sensitive_post_parameters("password")
 @never_cache
 def entrar(request):
+    from seguridad import accesos, sesiones
+
     if request.user.is_authenticated:
         return redirect(_destino(request))
     form = LoginForm(request.POST or None)
@@ -63,19 +66,25 @@ def entrar(request):
     if request.method == "POST" and form.is_valid():
         email = form.cleaned_data["email"].strip().lower()
         ip = ip_cliente(request)
-        if _bloqueado(email, ip):
-            registrar("login_bloqueado", request, detalle={"email": email})
+        existente = Usuario.objects.filter(email__iexact=email).first()
+        if _bloqueado(email, ip) or accesos.bloqueo_activo(existente):
+            accesos.anotar(request, "bloqueado", email=email, usuario=existente)
             form.add_error(None, _("Demasiados intentos. Espera unos minutos y vuelve a probar."))
         else:
             usuario = authenticate(request, email=email, password=form.cleaned_data["password"])
             if usuario is None or (usuario.empresa_id and not usuario.empresa.activa):
                 _fallo(email, ip)
-                registrar("login_fallido", request, detalle={"email": email})
-                form.add_error(None, _("Correo o contraseña incorrectos."))
+                accesos.anotar(request, "fallo", email=email, usuario=existente)
+                if existente is not None and existente.is_active and accesos.fallo_cuenta(request, existente):
+                    form.add_error(None, _("Demasiados intentos. Espera unos minutos y vuelve a probar."))
+                else:
+                    form.add_error(None, _("Correo o contraseña incorrectos."))
             else:
                 _seguridad().delete(f"fallos:email:{email}")
+                accesos.acierto_cuenta(usuario)
                 login(request, usuario)
-                registrar("login", request, usuario=usuario)
+                sesiones.registrar_sesion(request, usuario)
+                accesos.anotar(request, "login", usuario=usuario, exito=True)
                 from django.utils import translation
 
                 translation.activate(usuario.idioma)
@@ -89,9 +98,7 @@ def entrar(request):
 
 @require_POST
 def salir(request):
-    if request.user.is_authenticated:
-        registrar("logout", request, usuario=request.user)
-    logout(request)
+    logout(request)   # la señal user_logged_out anota la salida y quita la sesión del índice
     return redirect("cuentas:login")
 
 
@@ -115,12 +122,17 @@ def mfa_verificar(request):
         if dispositivo:
             otp_login(request, dispositivo)
             _seguridad().delete(clave)
-            registrar("mfa_ok", request, usuario=request.user)
+            from seguridad import accesos, sesiones
+
+            accesos.anotar(request, "mfa", usuario=request.user, exito=True)
+            sesiones.marcar_mfa(request)
             return redirect(_destino(request))
         _fallo(f"mfa{request.user.pk}", ip)
         _seguridad().add(clave, 0, settings.LOGIN_BLOQUEO_MINUTOS * 60)
         _seguridad().incr(clave)
-        registrar("mfa_fallido", request, usuario=request.user)
+        from seguridad import accesos
+
+        accesos.anotar(request, "mfa_fallo", usuario=request.user)
         form.add_error("codigo", _("Código incorrecto."))
     return render(request, "cuentas/mfa_verificar.html", {"form": form, "next": request.GET.get("next", "")})
 
@@ -155,6 +167,9 @@ def mfa_configurar(request):
             dispositivo.save()
             TOTPDevice.objects.filter(user=request.user).exclude(pk=dispositivo.pk).delete()
             otp_login(request, dispositivo)
+            from seguridad import sesiones
+
+            sesiones.marcar_mfa(request)
             registrar("mfa_configurado", request, usuario=request.user)
             messages.success(request, _("Segundo factor activado."))
             return redirect("core:inicio")

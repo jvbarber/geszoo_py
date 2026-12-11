@@ -1,0 +1,3 @@
+{% extends "comun/lista.html" %}{% load i18n %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'seguridad:resumen' %}">{% translate "Seguridad" %}</a></div>{% endblock %}
+{% block antes_tabla %}{% if filtros_rapidos %}<div class="btn-group mb-3" role="group">{% for clave, texto in filtros_rapidos %}<a class="btn{% if clave == tipo %} btn-primary{% endif %}" href="?tipo={{ clave }}">{{ texto }}</a>{% endfor %}</div>{% endif %}{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Nuevo token de la API" %}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'api:panel' %}">{% translate "API externa" %}</a></div>{% endblock %}
+{% block cabecera %}{% translate "Nuevo token de la API" %}{% endblock %}
+{% block contenido %}
+{% include subnav %}
+<form method="post" class="card gz-formulario-estrecho" novalidate>{% csrf_token %}
+  <div class="card-body">
+    {% for e in form.non_field_errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+    {% include "parciales/campo.html" with campo=form.nombre %}
+    {% include "parciales/campo.html" with campo=form.empresa %}
+    <div class="mb-3"><label class="form-label">{{ form.recursos.label }}</label>
+      {% for e in form.recursos.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+      <div class="row g-2">{% for opcion in form.recursos %}<div class="col-12 col-sm-6"><label class="form-check">{{ opcion.tag }}<span class="form-check-label">{{ opcion.choice_label }}</span></label></div>{% endfor %}</div></div>
+    <div class="row"><div class="col-12 col-sm-5">{% include "parciales/campo.html" with campo=form.dias %}</div><div class="col-12 col-sm-7">{% include "parciales/campo.html" with campo=form.ips_permitidas %}</div></div>
+    <div class="alert alert-info mb-0"><i class="ti ti-info-circle me-1"></i>{% translate "El token solo verá datos de la empresa elegida. Se mostrará una única vez al crearlo." %}</div>
+  </div>
+  <div class="card-footer d-flex gap-2 justify-content-end"><a class="btn" href="{% url 'api:panel' %}">{% translate "Cancelar" %}</a><button class="btn btn-primary">{% translate "Crear token" %}</button></div>
+</form>
+{% endblock %}

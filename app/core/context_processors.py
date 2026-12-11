@@ -14,4 +14,17 @@ def app(request):
         "DEBUG": settings.DEBUG,
         "empresa_activa": getattr(request, "empresa", None),
         "permisos": permisos,
+        "errores_nuevos_menu": _errores_nuevos(usuario),
     }
+
+
+def _errores_nuevos(usuario):
+    """Errores sin revisar (solo los ve el superadministrador): número del menú."""
+    if usuario is None or not usuario.is_authenticated or not usuario.es_admin_global:
+        return 0
+    from seguridad.models import RegistroError
+
+    try:
+        return RegistroError.objects.filter(estado="nuevo").count()
+    except Exception:
+        return 0

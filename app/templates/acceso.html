@@ -3,28 +3,74 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0e2f2c">
+  <meta name="theme-color" content="#0b2a27">
+  <meta name="csrf-token" content="{{ csrf_token }}">
   <title>{% block titulo %}{% translate "Acceso" %}{% endblock %} · GesZoo</title>
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
   <link rel="stylesheet" href="{% static 'vendor/tabler/css/tabler.min.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/tabler-icons/tabler-icons.min.css' %}">
   <link rel="stylesheet" href="{% static 'css/geszoo.css' %}">
 </head>
-<body class="d-flex flex-column gz-acceso">
-<div class="page page-center">
-  <div class="container container-tight py-4">
-    <div class="text-center mb-4">
-      <span class="gz-marca d-inline-flex align-items-center"><span class="gz-kpi-icono gz-tono-verde me-2"><i class="ti ti-paw"></i></span>GesZoo</span>
-      <div class="text-secondary mt-1">{% translate "Gestión de animales, entrenos y cuidados" %}</div>
+<body class="gz-acceso" data-error-endpoint="{% url 'seguridad:error_js' %}">
+<main class="gz-acceso-rejilla">
+  <section class="gz-escena" aria-labelledby="gz-escena-titulo">
+    <svg class="gz-escena-arte" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="gz-agua1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14857a" stop-opacity=".55"/><stop offset="1" stop-color="#0b4c46" stop-opacity=".9"/></linearGradient>
+        <linearGradient id="gz-agua2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fa596" stop-opacity=".45"/><stop offset="1" stop-color="#0d6159" stop-opacity=".95"/></linearGradient>
+        <radialGradient id="gz-sol" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></radialGradient>
+        <symbol id="gz-huella" viewBox="0 0 24 24"><path fill="currentColor" d="M14.7 13.5c-1.1-2-1.44-2.5-2.7-2.5s-1.74.76-2.84 2.75c-.94 1.7-2.85 1.84-3.32 3.29-.1.27-.14.68-.14.96 0 1.18.79 2 1.8 2 1.26 0 3-1 4.5-1s3.24 1 4.5 1c1.01 0 1.8-.82 1.8-2 0-.28-.05-.7-.15-.96-.47-1.45-2.51-1.84-3.45-3.54zM20.19 8.08A1 1 0 0 0 19.78 8c-.74.01-1.56.75-2 1.87-.52 1.33-.28 2.7.54 3.05.13.06.27.08.41.08.74 0 1.57-.74 2.01-1.87.52-1.33.27-2.7-.55-3.05zM9.47 9h.17c.94-.13 1.53-1.35 1.32-2.72C10.75 4.97 9.91 4 9.02 4h-.16c-.94.13-1.53 1.35-1.32 2.72.2 1.3 1.05 2.28 1.93 2.28zm6.99-2.27c.21-1.37-.38-2.59-1.32-2.72A1.16 1.16 0 0 0 14.97 4c-.88 0-1.73.97-1.93 2.27-.21 1.37.38 2.59 1.32 2.72l.16.01c.89 0 1.73-.97 1.94-2.27zM5.69 12.92c.82-.35 1.05-1.72.54-3.05C5.79 8.74 4.96 8 4.22 8c-.14 0-.28.03-.41.08-.82.35-1.05 1.72-.54 3.05.44 1.13 1.27 1.87 2.01 1.87.14 0 .28-.03.41-.08z"/></symbol>
+      </defs>
+      <circle cx="640" cy="170" r="190" fill="url(#gz-sol)" opacity=".7"/>
+      <circle cx="640" cy="170" r="58" fill="#ffd98a" opacity=".8"/>
+      <g fill="#5eead4" opacity=".14">
+        <path d="M-20 300c80-90 210-80 260 10-90 60-200 70-260-10z"/>
+        <path d="M680 470c60-70 160-60 200 10-70 45-150 50-200-10z"/>
+      </g>
+      <g color="#fef3dc" opacity=".2">
+        <use href="#gz-huella" x="470" y="590" width="30" height="30" transform="rotate(28 485 605)"/>
+        <use href="#gz-huella" x="520" y="548" width="30" height="30" transform="rotate(40 535 563)"/>
+        <use href="#gz-huella" x="582" y="560" width="30" height="30" transform="rotate(24 597 575)"/>
+        <use href="#gz-huella" x="628" y="512" width="30" height="30" transform="rotate(38 643 527)"/>
+        <use href="#gz-huella" x="690" y="522" width="30" height="30" transform="rotate(22 705 537)"/>
+        <use href="#gz-huella" x="734" y="474" width="30" height="30" transform="rotate(36 749 489)"/>
+      </g>
+      <path d="M0 640c110-40 220-40 330 0s230 40 340 0 100-30 130-34V900H0z" fill="url(#gz-agua1)"/>
+      <path d="M0 720c120-36 240-30 360 6s240 36 360 0 60-18 80-20V900H0z" fill="url(#gz-agua2)"/>
+      <path d="M0 800c130-30 260-24 390 6s260 30 410-6V900H0z" fill="#0a3a35" opacity=".85"/>
+      <g fill="none" stroke="#bff3ea" stroke-opacity=".35" stroke-width="3" stroke-linecap="round">
+        <path d="M70 700c30-10 60-10 90 0"/><path d="M420 760c40-12 80-12 120 0"/><path d="M600 690c25-8 50-8 75 0"/>
+      </g>
+    </svg>
+    <div class="gz-escena-contenido">
+      <a class="gz-escena-marca" href="{% url 'cuentas:login' %}"><span class="gz-logo"><i class="ti ti-paw"></i></span>GesZoo</a>
+      <div class="gz-escena-texto">
+        <h1 id="gz-escena-titulo">{% translate "El día a día de tus animales, de un vistazo." %}</h1>
+        <p>{% translate "Entrenos, alimentación, salud e instalaciones del equipo en un solo lugar, en el ordenador o en la tableta." %}</p>
+        <ul class="gz-escena-lista">
+          <li><span><i class="ti ti-target-arrow"></i></span>{% translate "Diario de entrenos y conductas" %}</li>
+          <li><span><i class="ti ti-tools-kitchen-2"></i></span>{% translate "Alimentación en vivo, también en la tableta" %}</li>
+          <li><span><i class="ti ti-heartbeat"></i></span>{% translate "Salud, pesos y medicación al día" %}</li>
+        </ul>
+      </div>
     </div>
-    <div class="card card-md"><div class="card-body">
+  </section>
+
+  <section class="gz-acceso-panel">
+    <div class="gz-acceso-caja">
+      <a class="gz-acceso-marca-movil" href="{% url 'cuentas:login' %}"><span class="gz-logo"><i class="ti ti-paw"></i></span>GesZoo</a>
       {% include "parciales/mensajes.html" %}
       {% block contenido %}{% endblock %}
-    </div></div>
-    {% block pie %}{% endblock %}
-    <div class="text-center mt-4">{% include "parciales/idioma.html" %}</div>
-  </div>
-</div>
+      {% block pie %}{% endblock %}
+    </div>
+    <footer class="gz-acceso-pie">
+      {% include "parciales/idioma.html" %}
+      <span class="gz-acceso-seguro"><i class="ti ti-lock"></i>{% translate "Conexión cifrada" %}</span>
+    </footer>
+  </section>
+</main>
 <script src="{% static 'vendor/tabler/js/tabler.min.js' %}"></script>
+<script src="{% static 'js/errores.js' %}"></script>
+<script src="{% static 'js/acceso.js' %}"></script>
 </body>
 </html>

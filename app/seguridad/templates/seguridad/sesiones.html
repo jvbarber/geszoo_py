@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Sesiones abiertas" %}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'seguridad:resumen' %}">{% translate "Seguridad" %}</a></div>{% endblock %}
+{% block cabecera %}{% translate "Sesiones abiertas" %}{% endblock %}
+{% block contenido %}
+{% include subnav %}
+<p class="text-secondary">{% blocktranslate count n=total %}Hay {{ n }} sesión abierta ahora mismo.{% plural %}Hay {{ n }} sesiones abiertas ahora mismo.{% endblocktranslate %} {% translate "Cada sesión tiene un identificador propio: ábrelo para ver todo lo que se hizo en ella." %}</p>
+<div class="row row-cards">
+  {% for usuario, lista in usuarios %}
+  <div class="col-12 col-md-6 col-xl-4">
+    <div class="card h-100">
+      <div class="card-header gap-2">
+        <span class="avatar rounded-circle gz-avatar-persona">{{ usuario.nombre|slice:":1"|upper }}{{ usuario.apellidos|slice:":1"|upper }}</span>
+        <div class="min-w-0 me-auto"><div class="fw-bold text-truncate">{{ usuario.nombre_mostrar }}</div><div class="small text-secondary text-truncate">{{ usuario.email }}{% if user.es_admin_global and usuario.empresa %} · {{ usuario.empresa }}{% endif %}</div></div>
+        {% if puede_editar and lista|length > 1 or puede_editar and not lista.0.propia %}
+        <form method="post" action="{% url 'seguridad:cerrar_sesiones_usuario' usuario.pk %}">{% csrf_token %}
+          <button class="btn btn-sm btn-ghost-danger" title="{% translate 'Cerrar todas sus sesiones' %}" aria-label="{% translate 'Cerrar todas sus sesiones' %}"><i class="ti ti-logout-2"></i></button></form>{% endif %}
+      </div>
+      <div class="list-group list-group-flush">
+        {% for s in lista %}
+        <div class="list-group-item">
+          <div class="d-flex align-items-center gap-3">
+            <span class="gz-kpi-icono gz-icono-sm {% if s.inactiva_min < 5 %}gz-tono-verde{% else %}gz-tono-ambar{% endif %}"><i class="ti {{ s.icono }}"></i></span>
+            <div class="min-w-0 flex-fill">
+              <div class="fw-semibold">{{ s.dispositivo }}{% if s.propia %} <span class="gz-chip ok">{% translate "esta sesión" %}</span>{% endif %}{% if s.mfa %} <span class="gz-chip" title="{% translate 'Con segundo factor' %}"><i class="ti ti-shield-lock"></i> 2FA</span>{% endif %}</div>
+              <div class="small text-secondary">{{ s.ip|default:"—" }} · {% translate "desde" %} {{ s.creada|date:"d/m H:i" }}</div>
+              <div class="small {% if s.inactiva_min < 5 %}text-green{% else %}text-secondary{% endif %}">{% if s.inactiva_min < 1 %}{% translate "activa ahora" %}{% else %}{% blocktranslate with m=s.inactiva_min %}sin actividad desde hace {{ m }} min{% endblocktranslate %}{% endif %}</div>
+            </div>
+            <div class="d-flex flex-column gap-1">
+              <a class="btn btn-sm" href="{% url 'seguridad:traza' s.sesion_id %}" title="{% translate 'Ver lo que se hizo en esta sesión' %}"><i class="ti ti-timeline"></i></a>
+              {% if puede_editar and not s.propia %}<form method="post" action="{% url 'seguridad:cerrar_sesion' s.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger w-100" title="{% translate 'Cerrar esta sesión' %}" aria-label="{% translate 'Cerrar esta sesión' %}"><i class="ti ti-x"></i></button></form>{% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="card"><div class="empty"><div class="empty-icon"><i class="ti ti-devices"></i></div><p class="empty-title">{% translate "No hay sesiones abiertas" %}</p></div></div></div>
+  {% endfor %}
+</div>
+{% endblock %}

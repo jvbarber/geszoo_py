@@ -37,6 +37,30 @@ BLOQUE_INFO = {c: {"codigo": c, "nombre": n, "color": col, "icono": i} for c, n,
 MIN_ENTRENADORES, MAX_ENTRENADORES = 1, 3   # por defecto si nadie lo configura
 
 
+# Las valoraciones son puntuaciones: enteras o, como mucho, con un decimal.
+DECIMALES = [(0, _("Sin decimales")), (1, _("Un decimal"))]
+
+
+def redondear(valor, decimales=0):
+    from decimal import ROUND_HALF_UP
+
+    if valor is None:
+        return None
+    return Decimal(str(valor)).quantize(Decimal(1).scaleb(-int(decimales or 0)), rounding=ROUND_HALF_UP)
+
+
+def cabe_en_decimales(valor, decimales):
+    return Decimal(str(valor)) == redondear(valor, decimales)
+
+
+def formatear_valor(valor, decimales=0):
+    from django.utils import formats
+
+    if valor is None:
+        return ""
+    return formats.number_format(redondear(valor, decimales), decimal_pos=int(decimales or 0))
+
+
 def numero(valor):
     """Decimal sin ceros sobrantes ni notación científica: 100.00 -> «100», 2.50 -> «2.5»."""
     return format(Decimal(valor).normalize(), "f")
@@ -49,6 +73,9 @@ class Comportamiento(Catalogo):
     maximo = models.DecimalField(_("valor máximo"), max_digits=9, decimal_places=2, null=True, blank=True)
     paso = models.DecimalField(_("incremento"), max_digits=6, decimal_places=2, default=Decimal(1))
     unidad = models.CharField(_("unidad"), max_length=20, blank=True, help_text=_("Por ejemplo: veces, %, puntos."))
+    decimales = models.PositiveSmallIntegerField(
+        _("decimales del resultado"), choices=DECIMALES, default=0,
+        help_text=_("Las valoraciones se anotan y se muestran sin decimales o, como mucho, con uno."))
     orden = models.PositiveSmallIntegerField(_("orden"), default=0)
 
     class Meta(Catalogo.Meta):
@@ -61,6 +88,26 @@ class Comportamiento(Catalogo):
             raise ValidationError(_("El mínimo debe ser menor que el máximo."))
         if self.paso is not None and self.paso <= 0:
             raise ValidationError({"paso": _("El incremento debe ser mayor que cero.")})
+        if self.decimales not in (0, 1):
+            raise ValidationError({"decimales": _("Como mucho, un decimal.")})
+        errores = {}
+        for campo in ("minimo", "maximo", "paso"):
+            valor = getattr(self, campo)
+            if valor is not None and not cabe_en_decimales(valor, self.decimales):
+                errores[campo] = (_("Sin decimales: usa un número entero.") if self.decimales == 0 else
+                                  _("Como mucho, un decimal."))
+        if errores:
+            raise ValidationError(errores)
+
+    @property
+    def paso_efectivo(self):
+        """Incremento del campo de valoración (nunca más fino que los decimales permitidos)."""
+        minimo = Decimal(1).scaleb(-self.decimales)
+        return max(self.paso or Decimal(1), minimo)
+
+    def formatear(self, valor):
+        """Valor redondeado a los decimales configurados, como texto («4», «3,5»)."""
+        return formatear_valor(valor, self.decimales)
 
     @property
     def info_bloque(self):

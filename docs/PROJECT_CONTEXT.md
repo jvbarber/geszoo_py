@@ -66,6 +66,65 @@ Referencias: `jvbarber/geszoo` (PHP, legado), prototipo Flask de oct. 2026 (sust
 | `enriquecimiento` | Actividades por división/equipo (5 tipos), planes, generador de calendario (`generador.py`: proporcional/equitativo/personalizado, round-robin ponderado, sin repetir tipo seguido) |
 | `instalaciones` | Animales / preparación / almacenamiento, parámetros configurables con rangos, controles, gráficos |
 | `almacenes` | Movimientos (entrada, traspaso, salida, merma, ajuste) y stock calculado, sin permitir stock negativo |
+| `seguridad` | Control de accesos, sesiones, auditoría, errores y avisos (patrón de federacio_py). Ver «Seguridad» más abajo |
+| `api` | API externa v1 de solo lectura, **implementada pero APAGADA** (doble llave). Ver «API» más abajo |
+
+## Seguridad (app `seguridad`, menú Administración → Seguridad)
+
+- **Accesos** (`RegistroAcceso`, solo inserción): entradas, fallos, intentos con la entrada bloqueada,
+  bloqueos y desbloqueos, 2FA, salidas, caducidades por inactividad y cierres por la administración,
+  con IP, navegador y `sesion_id`.
+- **Bloqueo de cuenta** (`BloqueoCuenta`): tras `LOGIN_MAX_FALLOS_CUENTA` (10) fallos seguidos; caduca a
+  los `LOGIN_BLOQUEO_CUENTA_MINUTOS` (60; 0 = hasta desbloqueo manual). Se mantiene además el límite por
+  correo/IP en Redis. Aviso «accesos_denegados». Desbloqueo desde Seguridad → Accesos o la ficha del usuario.
+- **Sesiones** (`SesionActiva`): índice de las sesiones de Redis con un `sesion_id` propio (aleatorio, NO
+  la clave de la cookie). Seguridad → Sesiones lista quién está dentro, desde qué dispositivo e IP y
+  cierra sesiones a distancia; «Mis sesiones» (menú del usuario) deja cerrar las propias. Desactivar un
+  usuario cierra sus sesiones. Tarea horaria `seguridad.podar_sesiones`.
+- **Trazabilidad**: `seguridad.middleware.PeticionMiddleware` pone `request.request_id` (cabecera
+  `X-Request-ID`) y `request.sesion_id`; todo evento de auditoría, acceso y error los lleva. La **traza de
+  una sesión** (`/seguridad/sesiones/traza/<sesion_id>/`) junta en una línea de tiempo accesos, acciones
+  y errores de esa sesión.
+- **Auditoría** (`cuentas.EventoAuditoria`, ampliado; solo inserción): acciones de seguridad y gestión +
+  **auditoría automática de altas, cambios (nombres de campos) y borrados** de todos los modelos de GesZoo
+  salvo los de `seguridad/auditoria_modelos.EXCLUIDOS` (trazas, líneas hijas, hoja diaria generada en
+  bloque). Las señales se conectan por modelo (los excluidos conservan el borrado rápido). Además se
+  auditan las exportaciones PDF/CSV y los 403. `generar_demo` desactiva la auditoría.
+- **Errores** (`RegistroError`): servidor (`ErroresMiddleware` + `handler500` con el código visible), tareas
+  Celery (`task_failure`), navegador (`static/js/errores.js` → `/seguridad/errores/js/`, limitado) y API.
+  Huella para agrupar repeticiones; estado (nuevo/en proceso/resuelto/descartado) y notas; purga a los
+  `ERRORES_DIAS_CONSERVAR`. Solo el superadministrador; el menú muestra los nuevos.
+- **Avisos** (`NotificacionRegla`): por evento (errores, cuentas bloqueadas, altas de usuarios, cambios de
+  permisos, exportaciones/borrados masivos, 403 repetidos, API) y por empresa o toda la plataforma. El
+  mismo error no se repite antes de `ERRORES_AVISO_MINUTOS`. Sin reglas de errores → `ERRORES_EMAIL`.
+- Permiso nuevo `seguridad.ver/editar` (lo de su empresa). Errores, API y reglas globales: superadmin.
+- IP del cliente: `X-Real-IP` que pone el Caddy de la app con `{client_ip}` (siempre sobrescrita).
+
+## API (app `api`) — implementada, APAGADA
+
+- Doble llave: `API_PERMITIDA=true` en el `.env` **y** el interruptor de Seguridad → API (pide escribir
+  ACTIVAR). Con cualquiera cerrada toda llamada responde **503 `api_desactivada`** (y queda registrada).
+- Solo lectura (GET), `Authorization: Bearer gz_…`. Token por empresa (nunca ve otra), recursos
+  (`individuos`, `pesos`, `alimentacion`, `diario`, `controles`), caducidad (máx. `API_TOKEN_DIAS_MAX`), IPs
+  permitidas, revocación; solo se guarda su SHA-256 (se muestra una vez). Límite por token y minuto.
+- Rutas `/api/v1/…` (individuos, ficha, pesos, consumo diario, sesiones del diario, controles). Contrato
+  `api/openapi.json`, documentación en Seguridad → API. Registro inmutable `LlamadaAPI` (solo metadatos).
+
+## Interfaz (diciembre 2026)
+
+- **Pantalla de acceso** rediseñada (escena ilustrada + formulario; mostrar contraseña, aviso de
+  mayúsculas); las de 2FA y contraseña olvidada siguen el mismo estilo.
+- **Diario de alimentación visual** (`alimentacion/diario_visual.py`): mapa de consumo individuo × día
+  (7/14/30 días), indicadores y detalle del día por tomas; con muchos individuos solo muestra los que
+  requieren atención. La tabla sigue en `?vista=tabla`. Igual el **historial del diario de entrenos**
+  (`diario/historial_visual.py`).
+- **PDF con los gráficos tal y como se ven**: los `<canvas data-grafico-pdf="clave">` se envían como imagen
+  (por POST, con las series ocultas en la leyenda) y `core.exportar` los usa en lugar de redibujar los
+  `Grafico(clave=…)`; la imagen se valida y recodifica con Pillow. Sin imagen, se omiten las series ocultas.
+- **Decimales del diario**: `Comportamiento.decimales` (0 por defecto, como mucho 1). Se validan al anotar,
+  se muestran redondeados y las medias de los gráficos usan esos decimales.
+- Traducciones: sin gettext en la sesión, los catálogos se actualizaron con Babel + `templatize` de Django
+  (las referencias de plantillas salen con línea 0; `scripts/i18n.sh` las regenera con makemessages).
 
 ## Datos ficticios (`generar_demo`)
 

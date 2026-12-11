@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Avisos por correo" %}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'seguridad:resumen' %}">{% translate "Seguridad" %}</a></div>{% endblock %}
+{% block cabecera %}{% translate "Avisos por correo" %}{% endblock %}
+{% block acciones %}{% if puede_editar %}<a class="btn btn-primary" href="{% url 'seguridad:regla_nueva' %}"><i class="ti ti-plus me-1"></i>{% translate "Nueva regla" %}</a>{% endif %}{% endblock %}
+{% block contenido %}
+{% include subnav %}
+<p class="text-secondary">{% translate "Elige quién recibe un correo cuando ocurre cada cosa. Los avisos repetidos se agrupan para no saturar el buzón." %}</p>
+{% if errores_email %}<div class="alert alert-info"><i class="ti ti-info-circle me-1"></i>{% translate "No hay ninguna regla para los errores: se avisa a la dirección ERRORES_EMAIL de la configuración del servidor (si está definida)." %}</div>{% endif %}
+<div class="row row-cards">
+  {% for ev in eventos %}
+  <div class="col-12 col-md-6 col-xl-4">
+    <div class="card h-100 gz-aviso{% if ev.reglas %} gz-aviso-activo{% endif %}">
+      <div class="card-body">
+        <div class="d-flex align-items-start gap-2 mb-2">
+          <span class="gz-kpi-icono gz-icono-sm {% if ev.reglas %}gz-tono-verde{% else %}gz-tono-ambar{% endif %}"><i class="ti {% if ev.reglas %}ti-bell-ringing{% else %}ti-bell-off{% endif %}"></i></span>
+          <div class="fw-bold me-auto">{{ ev.nombre }}</div>
+          {% if puede_editar %}<a class="btn btn-sm btn-ghost-primary" href="{% url 'seguridad:regla_nueva' %}?evento={{ ev.clave }}" aria-label="{% translate 'Añadir' %}"><i class="ti ti-plus"></i></a>{% endif %}
+        </div>
+        {% for r in ev.reglas %}
+        <div class="gz-regla{% if not r.activo %} opacity-50{% endif %}">
+          <div class="min-w-0 flex-fill">{% for c in r.lista_destinatarios %}<span class="gz-chip me-1 mb-1"><i class="ti ti-mail"></i>{{ c }}</span>{% endfor %}
+            <div class="small text-secondary">{% if r.empresa %}{{ r.empresa }}{% else %}{% translate "Toda la plataforma" %}{% endif %}{% if not r.activo %} · {% translate "pausada" %}{% endif %}</div></div>
+          {% if puede_editar %}<a class="btn btn-sm btn-ghost-secondary" href="{% url 'seguridad:regla' r.pk %}" aria-label="{% translate 'Editar' %}"><i class="ti ti-pencil"></i></a>{% endif %}
+        </div>
+        {% empty %}<div class="small text-secondary">{% translate "Nadie recibe este aviso." %}</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

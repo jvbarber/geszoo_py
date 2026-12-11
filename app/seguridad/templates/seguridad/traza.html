@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Traza de la sesión" %}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'seguridad:sesiones' %}">{% translate "Sesiones" %}</a></div>{% endblock %}
+{% block cabecera %}{% translate "Traza de la sesión" %} <code class="fs-4">{{ sesion_id }}</code>{% endblock %}
+{% block acciones %}{% if viva %}<span class="gz-chip ok align-self-center"><i class="ti ti-circle-filled"></i> {% translate "Sesión abierta" %}</span>{% endif %}{% endblock %}
+{% block contenido %}
+{% include subnav %}
+<div class="row g-3 mb-3">
+  <div class="col-12 col-md-4"><div class="card card-body gz-kpi"><span class="avatar rounded-circle gz-avatar-persona">{{ usuario.nombre|slice:":1"|upper|default:"·" }}</span><div class="min-w-0"><div class="fw-bold text-truncate">{{ usuario.nombre_mostrar|default:"—" }}</div><div class="small text-secondary text-truncate">{{ usuario.email }}</div></div></div></div>
+  <div class="col-6 col-md-4"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-azul"><i class="ti ti-devices"></i></span><div><div class="fw-bold">{{ dispositivo|default:"—" }}</div><div class="small text-secondary">{{ acceso.ip|default:"" }}</div></div></div></div>
+  <div class="col-6 col-md-4"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-verde"><i class="ti ti-clock"></i></span><div><div class="fw-bold">{{ inicio|date:"d/m/Y H:i" }}</div><div class="small text-secondary">{% translate "hasta" %} {{ fin|date:"H:i" }} · {{ linea|length }} {% translate "eventos" %}</div></div></div></div>
+</div>
+<div class="card"><div class="card-body">
+  <ul class="gz-linea-tiempo">
+    {% for x in linea %}
+    <li class="gz-lt-{{ x.tono }}">
+      <span class="gz-lt-icono"><i class="ti {{ x.icono }}"></i></span>
+      <div class="gz-lt-cuerpo">
+        <div class="d-flex flex-wrap gap-2 align-items-baseline"><strong>{{ x.titulo }}</strong><span class="small text-secondary">{{ x.fecha|date:"H:i:s" }}</span></div>
+        {% if x.texto %}<div class="small text-secondary text-break">{% if x.tipo == "error" and user.es_admin_global %}<a href="{% url 'seguridad:error' x.obj.pk %}">{{ x.texto }}</a>{% else %}{{ x.texto }}{% endif %}</div>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</div></div>
+{% endblock %}

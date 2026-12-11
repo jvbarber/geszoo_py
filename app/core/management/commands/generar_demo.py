@@ -240,14 +240,21 @@ class Command(BaseCommand):
                 raise CommandError("Ya hay datos de demostración. Usa --borrar para regenerarlos.")
             self._borrar()
         sincronizar_permisos()
-        with transaction.atomic():
-            self._catalogos()
-            self._roles()
-            for nombre_empresa, sedes in ORGANIGRAMA.items():
-                self._empresa(nombre_empresa, sedes)
-        from alimentacion.hoja import generar_proximos
+        from seguridad.contexto import auditoria_desactivada
 
-        generar_proximos(self.hoy + dt.timedelta(days=1))
+        marca = auditoria_desactivada.set(True)   # los datos ficticios no son actividad de nadie
+        try:
+            with transaction.atomic():
+                self._catalogos()
+                self._roles()
+                for nombre_empresa, sedes in ORGANIGRAMA.items():
+                    self._empresa(nombre_empresa, sedes)
+                self._accesos()
+            from alimentacion.hoja import generar_proximos
+
+            generar_proximos(self.hoy + dt.timedelta(days=1))
+        finally:
+            auditoria_desactivada.reset(marca)
         self.stdout.write(self.style.SUCCESS(
             f"Datos ficticios generados del {self.inicio:%d/%m/%Y} al {self.hoy:%d/%m/%Y}. "
             f"Usuarios de demostración con contraseña «{CLAVE_DEMO}» (ver la tabla de arriba)."))
@@ -262,6 +269,38 @@ class Command(BaseCommand):
         while d <= hasta:
             yield d
             d += dt.timedelta(days=1)
+
+    def _accesos(self):
+        """Registro de accesos ficticio de los últimos 30 días (entradas, salidas y algún fallo)
+        para que el resumen de Seguridad tenga contenido."""
+        from seguridad.models import RegistroAcceso
+
+        navegadores = [
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+            "Mozilla/5.0 (Linux; Android 14; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 "
+            "Mobile/15E148 Safari/604.1",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15"]
+        tz = timezone.get_current_timezone()
+        filas = []
+        usuarios = list(Usuario.objects.filter(empresa__nombre__in=ORGANIGRAMA))
+        for d in self.dias(self.hoy - dt.timedelta(days=29), self.hoy):
+            for u in self.rng.sample(usuarios, k=min(len(usuarios), self.rng.randint(8, 18))):
+                ua = self.rng.choice(navegadores)
+                ip = f"10.{self.rng.randint(0, 3)}.{self.rng.randint(0, 254)}.{self.rng.randint(1, 254)}"
+                entrada = dt.datetime.combine(d, dt.time(self.rng.randint(7, 17), self.rng.randint(0, 59)), tzinfo=tz)
+                sid = f"{self.rng.getrandbits(64):016x}"
+                if self.rng.random() < 0.08:
+                    filas.append(RegistroAcceso(fecha=entrada - dt.timedelta(minutes=1), email=u.email, usuario=u,
+                                                empresa=u.empresa, tipo="fallo", ip=ip, user_agent=ua))
+                filas.append(RegistroAcceso(fecha=entrada, email=u.email, usuario=u, empresa=u.empresa, tipo="login",
+                                            exito=True, ip=ip, user_agent=ua, sesion_id=sid))
+                filas.append(RegistroAcceso(fecha=entrada + dt.timedelta(minutes=self.rng.randint(5, 240)),
+                                            email=u.email, usuario=u, empresa=u.empresa, exito=True, ip=ip,
+                                            user_agent=ua, sesion_id=sid,
+                                            tipo=self.rng.choice(["logout", "logout", "expirada"])))
+        RegistroAcceso.objects.bulk_create(filas, batch_size=LOTE)
+        self.log(f"Registro de accesos de 30 días: {len(filas)} filas")
 
     def _borrar(self):
         self.log("Borrando datos de demostración anteriores...")
@@ -326,7 +365,9 @@ class Command(BaseCommand):
             for p in patrones:
                 modulo, accion = p.split(".")
                 for perm in Permiso.objects.filter(activo=True):
-                    if (modulo == "*" or perm.modulo == modulo) and (accion == "*" or perm.accion == accion):
+                    # «*» nunca incluye Seguridad: accesos y auditoría solo para quien se le dé expresamente.
+                    if ((modulo == "*" and perm.modulo != "seguridad") or perm.modulo == modulo) and \
+                            (accion == "*" or perm.accion == accion):
                         codigos.add(perm.codigo)
             return Permiso.objects.filter(codigo__in=codigos)
 

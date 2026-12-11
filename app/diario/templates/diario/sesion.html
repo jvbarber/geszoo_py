@@ -68,7 +68,7 @@
         {% for v in valores %}
         <div class="gz-comportamiento">
           <div class="gz-c-nombre"><strong>{{ v.comportamiento.nombre }}</strong><small>{{ v.comportamiento.rango }}</small></div>
-          <div class="text-end"><span class="h2 m-0">{{ v.valor|floatformat:"-2" }}</span> <span class="text-secondary">{{ v.comportamiento.unidad }}</span></div>
+          <div class="text-end"><span class="h2 m-0">{{ v|valoracion }}</span> <span class="text-secondary">{{ v.comportamiento.unidad }}</span></div>
         </div>
         {% endfor %}
       </div>

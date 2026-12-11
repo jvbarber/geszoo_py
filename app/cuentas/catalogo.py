@@ -34,6 +34,7 @@ MODULOS = {
     "organizacion": (_("Organigrama de la empresa"), ("ver", "crear", "editar", "borrar")),
     "usuarios": (_("Usuarios"), ("ver", "crear", "editar", "borrar")),
     "roles": (_("Roles y permisos"), ("ver", "crear", "editar", "borrar")),
+    "seguridad": (_("Seguridad: accesos, sesiones, auditoría y avisos"), ("ver", "editar")),
 }
 
 

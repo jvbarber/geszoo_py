@@ -1,0 +1,24 @@
+{% extends "seguridad/lista.html" %}{% load i18n geszoo %}
+{% block antes_tabla %}
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3"><div class="card card-body gz-kpi"><span class="gz-kpi-icono {% if n_nuevos %}gz-tono-rojo{% else %}gz-tono-verde{% endif %}"><i class="ti ti-bug"></i></span><div><div class="gz-kpi-valor">{{ n_nuevos }}</div><div class="gz-kpi-texto">{% translate "sin revisar" %}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-azul"><i class="ti ti-calendar-week"></i></span><div class="flex-fill"><div class="gz-kpi-valor">{{ n_semana }}</div><div class="gz-kpi-texto">{% translate "en 7 días" %}</div></div>{% minigrafica serie "#d63939" 90 30 %}</div></div>
+  <div class="col-6 col-lg-3"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-ambar"><i class="ti ti-browser"></i></span><div><div class="gz-kpi-valor">{{ n_js }}</div><div class="gz-kpi-texto">{% translate "del navegador (7 días)" %}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-morado"><i class="ti ti-clock-cog"></i></span><div><div class="gz-kpi-valor">{{ n_tareas }}</div><div class="gz-kpi-texto">{% translate "de tareas (7 días)" %}</div></div></div></div>
+</div>
+{% if grupos %}
+<div class="card mb-3">
+  <div class="card-header"><h3 class="card-title">{% translate "Errores pendientes que más se repiten" %}</h3></div>
+  <div class="list-group list-group-flush">
+    {% for g in grupos %}
+    <a class="list-group-item list-group-item-action" href="{% url 'seguridad:error' g.ultimo.pk %}"><div class="d-flex gap-3 align-items-center">
+      <span class="gz-repeticiones">{{ g.n }}×</span>
+      <div class="min-w-0 flex-fill"><div class="fw-semibold text-truncate">{{ g.excepcion|default:g.codigo }}</div><div class="small text-secondary text-truncate">{{ g.ultimo.url }} · {% translate "último" %} {{ g.ultimo.fecha|date:"d/m H:i" }}</div></div>
+      <i class="ti ti-chevron-right text-secondary"></i>
+    </div></a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+<div class="btn-group mb-3" role="group"><a class="btn{% if estado != 'abiertos' %} btn-primary{% endif %}" href="?">{% translate "Todos" %}</a><a class="btn{% if estado == 'abiertos' %} btn-primary{% endif %}" href="?estado=abiertos">{% translate "Pendientes" %}</a></div>
+{% endblock %}

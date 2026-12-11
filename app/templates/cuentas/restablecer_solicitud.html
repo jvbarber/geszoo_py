@@ -1,14 +1,15 @@
 {% extends "acceso.html" %}{% load i18n %}
 {% block titulo %}{% translate "Contraseña olvidada" %}{% endblock %}
 {% block contenido %}
-<h2 class="h2 text-center mb-3">{% translate "¿Has olvidado la contraseña?" %}</h2>
+<div class="gz-acceso-cabecera"><span class="gz-acceso-icono"><i class="ti ti-lock-question"></i></span><h2>{% translate "¿Has olvidado la contraseña?" %}</h2></div>
 <p class="text-secondary">{% translate "Escribe tu correo y te enviaremos un enlace para crear una nueva." %}</p>
-<form method="post" novalidate>{% csrf_token %}
+<form method="post" novalidate class="gz-form-acceso">{% csrf_token %}
   <div class="mb-3">
     <label class="form-label required" for="id_email">{% translate "Correo electrónico" %}</label>
-    <input type="email" name="email" id="id_email" class="form-control" autocomplete="email" required autofocus>
+    <div class="input-icon"><span class="input-icon-addon"><i class="ti ti-mail"></i></span>
+    <input type="email" name="email" id="id_email" class="form-control form-control-lg" autocomplete="email" required autofocus></div>
   </div>
-  <div class="form-footer"><button type="submit" class="btn btn-primary w-100">{% translate "Enviar enlace" %}</button></div>
+  <div class="form-footer"><button type="submit" class="btn btn-primary btn-lg w-100">{% translate "Enviar enlace" %}</button></div>
 </form>
 {% endblock %}
-{% block pie %}<div class="text-center mt-3"><a href="{% url 'cuentas:login' %}">{% translate "Volver al inicio de sesión" %}</a></div>{% endblock %}
+{% block pie %}<div class="text-center mt-4"><a href="{% url 'cuentas:login' %}"><i class="ti ti-arrow-left me-1"></i>{% translate "Volver al inicio de sesión" %}</a></div>{% endblock %}

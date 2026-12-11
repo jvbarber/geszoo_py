@@ -1,0 +1,9 @@
+{% load i18n %}<nav class="gz-subnav mb-3 d-print-none" aria-label="{% translate 'Seguridad' %}">
+  <a href="{% url 'seguridad:resumen' %}" class="{% if pestana == 'resumen' %}activo{% endif %}"><i class="ti ti-shield-check"></i>{% translate "Resumen" %}</a>
+  <a href="{% url 'seguridad:sesiones' %}" class="{% if pestana == 'sesiones' %}activo{% endif %}"><i class="ti ti-devices"></i>{% translate "Sesiones" %}</a>
+  <a href="{% url 'seguridad:accesos' %}" class="{% if pestana == 'accesos' %}activo{% endif %}"><i class="ti ti-login"></i>{% translate "Accesos" %}</a>
+  <a href="{% url 'seguridad:auditoria' %}" class="{% if pestana == 'auditoria' %}activo{% endif %}"><i class="ti ti-list-search"></i>{% translate "Auditoría" %}</a>
+  {% if user.es_admin_global %}<a href="{% url 'seguridad:errores' %}" class="{% if pestana == 'errores' %}activo{% endif %}"><i class="ti ti-bug"></i>{% translate "Errores" %}{% if errores_nuevos_menu %}<span class="badge bg-red text-white ms-1">{{ errores_nuevos_menu }}</span>{% endif %}</a>{% endif %}
+  <a href="{% url 'seguridad:avisos' %}" class="{% if pestana == 'avisos' %}activo{% endif %}"><i class="ti ti-bell-ringing"></i>{% translate "Avisos" %}</a>
+  {% if user.es_admin_global %}<a href="{% url 'api:panel' %}" class="{% if pestana == 'api' %}activo{% endif %}"><i class="ti ti-api"></i>{% translate "API" %}</a>{% endif %}
+</nav>

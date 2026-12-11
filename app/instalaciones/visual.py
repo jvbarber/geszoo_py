@@ -157,7 +157,8 @@ def _exportar_controles(request, formato, instalaciones):
         if conf and conf.maximo is not None:
             lineas.append(Serie(_("Máximo"), [float(conf.maximo)] * len(puntos), "#e03131", True))
         bloques.append(Grafico(f"{inst.nombre} · {param.nombre}{' (' + param.unidad + ')' if param.unidad else ''}",
-                               [p[0].strftime("%d/%m %H:%M") for p in puntos], lineas, alto=140))
+                               [p[0].strftime("%d/%m %H:%M") for p in puntos], lineas, alto=140,
+                               clave=f"control-{inst.pk}-{param.pk}"))
     bloques.append(Tabla(cab, [fila(v) for v in valores[:5001]], anchos=[1.5, 2, 1.8, 1, 0.8, 0.8, 0.8, 0.9, 1.5]))
     return pdf_respuesta(titulo, titulo, bloques, request=request, filtros=filtros, horizontal=True)
 

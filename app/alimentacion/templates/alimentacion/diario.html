@@ -1,0 +1,138 @@
+{% extends "base.html" %}{% load i18n geszoo %}
+{% block titulo %}{% translate "Diario de alimentación" %}{% endblock %}
+{% block migas %}<div class="page-pretitle">{% translate "Alimentación" %}</div>{% endblock %}
+{% block cabecera %}{% translate "Diario de alimentación" %}{% endblock %}
+{% block acciones %}
+  <a class="btn" href="{% url 'alimentacion:hoja' %}?fecha={{ dia|date:'Y-m-d' }}{% if equipo %}&equipo={{ equipo }}{% endif %}"><i class="ti ti-clipboard-list me-1"></i>{% translate "Hoja del día" %}</a>
+  <a class="btn" href="?vista=tabla{% if individuo_id %}&individuo={{ individuo_id }}{% endif %}"><i class="ti ti-table me-1"></i>{% translate "Ver como tabla" %}</a>
+  {% include "parciales/exportar.html" %}
+{% endblock %}
+{% block contenido %}
+<form method="get" class="card mb-3">
+  <div class="card-body">
+    <div class="gz-filtros">
+      <select name="equipo" class="form-select" aria-label="{% translate 'Equipo' %}" data-autoenvio>
+        <option value="">{% translate "Todos los equipos" %}</option>
+        {% for e in equipos %}<option value="{{ e.pk }}"{% if e.pk|stringformat:"s" == equipo %} selected{% endif %}>{{ e.nombre }}</option>{% endfor %}
+      </select>
+      <select name="individuo" class="form-select" aria-label="{% translate 'Individuo' %}" data-autoenvio>
+        <option value="">{% translate "Todos los individuos" %}</option>
+        {% for i in todos %}<option value="{{ i.pk }}"{% if i.pk|stringformat:"s" == individuo_id %} selected{% endif %}>{{ i.nombre }} · {{ i.especie }}</option>{% endfor %}
+      </select>
+      <div class="btn-group" role="group" aria-label="{% translate 'Días' %}">
+        {% for d in rangos %}<input type="radio" class="btn-check" name="dias" id="d{{ d }}" value="{{ d }}"{% if d == dias_rango %} checked{% endif %} data-autoenvio><label class="btn" for="d{{ d }}">{{ d }} d</label>{% endfor %}
+      </div>
+      <input type="hidden" name="hasta" value="{{ hasta|date:'Y-m-d' }}">
+      <div class="btn-group ms-lg-auto" role="group" aria-label="{% translate 'Periodo' %}">
+        <a class="btn btn-icon" href="?equipo={{ equipo }}&individuo={{ individuo_id }}&dias={{ dias_rango }}&hasta={{ anterior|date:'Y-m-d' }}" aria-label="{% translate 'Anterior' %}"><i class="ti ti-chevron-left"></i></a>
+        <span class="btn gz-periodo" aria-live="polite">{{ desde|date:"d M" }} – {{ hasta|date:"d M Y" }}</span>
+        <a class="btn btn-icon{% if not hay_siguiente %} disabled{% endif %}" href="?equipo={{ equipo }}&individuo={{ individuo_id }}&dias={{ dias_rango }}&hasta={{ siguiente|date:'Y-m-d' }}" aria-label="{% translate 'Siguiente' %}"><i class="ti ti-chevron-right"></i></a>
+        <a class="btn" href="?equipo={{ equipo }}&individuo={{ individuo_id }}&dias={{ dias_rango }}">{% translate "Hoy" %}</a>
+      </div>
+    </div>
+  </div>
+</form>
+
+<div class="row g-3 mb-3">
+  <div class="col-12 col-sm-6 col-xl"><div class="card card-body gz-kpi">{% anillo kpis.pct kpis.tono 52 6 %}<div><div class="gz-kpi-texto">{% translate "Consumo medio" %}</div><div class="small text-secondary">{% blocktranslate count n=dias_rango %}en {{ n }} día{% plural %}en {{ n }} días{% endblocktranslate %}</div></div></div></div>
+  <div class="col-6 col-sm-6 col-xl"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-verde"><i class="ti ti-fish"></i></span><div><div class="gz-kpi-valor">{{ kpis.consumido_kg|floatformat:1 }} <small>kg</small></div><div class="gz-kpi-texto">{% blocktranslate with p=kpis.pautado_kg|floatformat:1 %}de {{ p }} kg pautados{% endblocktranslate %}</div></div></div></div>
+  <div class="col-6 col-sm-4 col-xl"><div class="card card-body gz-kpi"><span class="gz-kpi-icono {% if kpis.rechazos %}gz-tono-rojo{% else %}gz-tono-verde{% endif %}"><i class="ti ti-mood-sick"></i></span><div><div class="gz-kpi-valor">{{ kpis.rechazos }}</div><div class="gz-kpi-texto">{% translate "alimentos rechazados" %}</div></div></div></div>
+  <div class="col-6 col-sm-4 col-xl"><div class="card card-body gz-kpi"><span class="gz-kpi-icono {% if kpis.bajos %}gz-tono-naranja{% else %}gz-tono-verde{% endif %}"><i class="ti ti-trending-down"></i></span><div><div class="gz-kpi-valor">{{ kpis.bajos }}</div><div class="gz-kpi-texto">{% blocktranslate %}días bajo el {{ umbral }} %{% endblocktranslate %}</div></div></div></div>
+  <div class="col-6 col-sm-4 col-xl"><div class="card card-body gz-kpi"><span class="gz-kpi-icono gz-tono-azul"><i class="ti ti-target-arrow"></i></span><div><div class="gz-kpi-valor">{{ kpis.entreno_kg|floatformat:1 }} <small>kg</small></div><div class="gz-kpi-texto">{% translate "dados en entrenos" %}</div></div></div></div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-header flex-wrap gap-2">
+    <h3 class="card-title me-auto">{% translate "Cuánto ha comido cada día" %}</h3>
+    <div class="gz-leyenda" aria-label="{% translate 'Leyenda' %}">
+      <span><i class="gz-mc ok"></i>≥ 90 %</span><span><i class="gz-mc aviso"></i>60–89 %</span><span><i class="gz-mc alerta"></i>&lt; 60 %</span>
+      <span><i class="gz-mc pendiente"></i>{% translate "sin anotar" %}</span><span><i class="gz-mc vacio"></i>{% translate "sin pauta" %}</span>
+    </div>
+  </div>
+  {% if filas %}
+  <div class="gz-mapa-scroll">
+    <div class="gz-mapa gz-mapa-{{ dias_rango }}" role="table" aria-label="{% translate 'Consumo por individuo y día' %}">
+      <div class="gz-mapa-fila gz-mapa-cabecera" role="row">
+        <div class="gz-mapa-nombre" role="columnheader">{% translate "Individuo" %}</div>
+        {% for m in media_dia %}
+        <a class="gz-mapa-dia{% if m.elegido %} elegido{% endif %}{% if m.fecha == hoy %} hoy{% endif %}" role="columnheader" href="?equipo={{ equipo }}&individuo={{ individuo_id }}&dias={{ dias_rango }}&hasta={{ hasta|date:'Y-m-d' }}&dia={{ m.fecha|date:'Y-m-d' }}#detalle" title="{{ m.fecha|date:'l j F' }}{% if m.pct is not None %} · {{ m.pct }} %{% endif %}">
+          <span class="gz-mapa-dsem">{{ m.fecha|date:"D"|slice:":2" }}</span><span class="gz-mapa-dnum">{{ m.fecha|date:"j" }}</span>
+          <span class="gz-mapa-media {{ m.tono }}">{{ m.pct|default_if_none:"" }}</span>
+        </a>
+        {% endfor %}
+        <div class="gz-mapa-total" role="columnheader">{% translate "Media" %}</div>
+      </div>
+      {% for f in filas %}
+      {% ifchanged f.individuo.equipo_id %}<div class="gz-mapa-grupo" role="row"><span role="cell"><i class="ti ti-users-group me-1"></i>{{ f.individuo.equipo.nombre|default:"—" }}</span></div>{% endifchanged %}
+      <div class="gz-mapa-fila" role="row">
+        <a class="gz-mapa-nombre" role="rowheader" href="?equipo={{ equipo }}&individuo={{ f.individuo.pk }}&dias={{ dias_rango }}&hasta={{ hasta|date:'Y-m-d' }}&dia={{ dia|date:'Y-m-d' }}" title="{% translate 'Ver solo este individuo' %}">
+          {% avatar f.individuo "xs" %}<span class="text-truncate"><strong>{{ f.individuo.nombre }}</strong><small>{{ f.individuo.especie }}</small></span>
+        </a>
+        {% for c in f.celdas %}
+        {% if c.d %}<a class="gz-mc {{ c.estado }}{% if c.elegido %} elegido{% endif %}" role="cell" href="?equipo={{ equipo }}&individuo={{ individuo_id }}&dias={{ dias_rango }}&hasta={{ hasta|date:'Y-m-d' }}&dia={{ c.fecha|date:'Y-m-d' }}#ind-{{ f.individuo.pk }}" title="{{ f.individuo.nombre }} · {{ c.fecha|date:'D j' }} · {% if c.d.pct is not None %}{{ c.d.pct }} % · {% endif %}{{ c.d.consumido|default_if_none:'–'|floatformat:'0' }} / {{ c.d.pautado|floatformat:'0' }} g{% if c.d.pendientes %} · {% blocktranslate count n=c.d.pendientes %}{{ n }} sin anotar{% plural %}{{ n }} sin anotar{% endblocktranslate %}{% endif %}"><span>{% if c.d.pct is not None %}{{ c.d.pct }}{% elif c.d.pendientes %}·{% endif %}</span></a>
+        {% else %}<span class="gz-mc vacio{% if c.futuro %} futuro{% endif %}{% if c.elegido %} elegido{% endif %}" role="cell" title="{{ c.fecha|date:'D j' }} · {% translate 'sin pauta' %}"></span>{% endif %}
+        {% endfor %}
+        <div class="gz-mapa-total" role="cell"><span class="gz-chip {{ f.tono }}">{{ f.media|default_if_none:"–" }}{% if f.media is not None %} %{% endif %}</span></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% if limitado %}<div class="card-footer small text-secondary">{% translate "Se muestran los primeros 60 individuos: elige un equipo para ver el resto." %}</div>{% endif %}
+  {% else %}
+  <div class="empty"><div class="empty-icon"><i class="ti ti-fish-off"></i></div><p class="empty-title">{% translate "No hay individuos con alimentación en este periodo" %}</p></div>
+  {% endif %}
+</div>
+
+<div class="d-flex flex-wrap align-items-center gap-2 mb-2" id="detalle">
+  <h3 class="m-0 me-auto"><i class="ti ti-calendar-event me-1 text-secondary"></i>{{ dia|date:"l j \d\e F" }}</h3>
+  <div class="btn-group" role="group" aria-label="{% translate 'Día' %}">
+    {% for m in media_dia %}<a class="btn btn-sm gz-dia-boton{% if m.elegido %} btn-primary{% endif %}" href="?equipo={{ equipo }}&individuo={{ individuo_id }}&dias={{ dias_rango }}&hasta={{ hasta|date:'Y-m-d' }}&dia={{ m.fecha|date:'Y-m-d' }}#detalle" title="{{ m.fecha|date:'l j' }}">{{ m.fecha|date:"j" }}</a>{% endfor %}
+  </div>
+</div>
+{% if ocultas %}<div class="alert alert-success d-flex flex-wrap align-items-center gap-2 py-2"><i class="ti ti-circle-check fs-2"></i><span class="me-auto">{% blocktranslate count n=ocultas %}{{ n }} individuo más ha comido lo pautado (90 % o más), sin notas ni tomas por anotar.{% plural %}{{ n }} individuos más han comido lo pautado (90 % o más), sin notas ni tomas por anotar.{% endblocktranslate %}</span><a class="btn btn-sm" href="?equipo={{ equipo }}&individuo={{ individuo_id }}&dias={{ dias_rango }}&hasta={{ hasta|date:'Y-m-d' }}&dia={{ dia|date:'Y-m-d' }}&todos=1#detalle">{% translate "Ver todos" %}</a></div>{% endif %}
+<div class="row row-cards">
+  {% for t in tarjetas %}
+  <div class="col-12 col-md-6 col-xxl-4" id="ind-{{ t.individuo.pk }}">
+    <div class="card h-100 gz-comida gz-comida-{{ t.tono|default:'sin' }}">
+      <div class="card-body pb-2">
+        <div class="d-flex align-items-center gap-3">
+          {% avatar t.individuo "md" %}
+          <div class="min-w-0 flex-fill">
+            <a class="fw-bold fs-3 text-reset" href="{% url 'individuos:ficha' t.individuo.pk %}#alimentacion">{{ t.individuo.nombre }}</a>
+            <div class="small text-secondary text-truncate">{{ t.individuo.especie }}</div>
+            <div class="small text-truncate"><strong>{{ t.consumido_kg|floatformat:2 }}</strong> {% translate "de" %} {{ t.pautado_kg|floatformat:2 }} kg · {{ t.kcal|floatformat:0 }} kcal</div>
+            <div class="d-flex flex-wrap gap-1 mt-1">
+              {% if t.pendientes %}<span class="gz-chip aviso"><i class="ti ti-pencil"></i>{% blocktranslate count n=t.pendientes %}{{ n }} sin anotar{% plural %}{{ n }} sin anotar{% endblocktranslate %}</span>{% endif %}
+              {% if t.obs %}<span class="gz-chip"><i class="ti ti-message-2"></i>{% blocktranslate count n=t.obs %}{{ n }} nota{% plural %}{{ n }} notas{% endblocktranslate %}</span>{% endif %}
+            </div>
+          </div>
+          {% anillo t.pct t.tono 64 7 %}
+        </div>
+      </div>
+      <ol class="gz-tomas">
+        {% for toma in t.tomas %}
+        <li class="gz-toma gz-toma-{{ toma.estado }}">
+          <div class="gz-toma-cab">
+            <span class="gz-toma-hora">{{ toma.hora|time:"H:i"|default:"—" }}</span>
+            <strong class="me-auto text-truncate">{{ toma.nombre }}</strong>
+            {% if toma.entreno %}<span class="gz-chip" title="{% translate 'Incluye comida dada en un entreno' %}"><i class="ti ti-target-arrow"></i></span>{% endif %}
+            <span class="gz-estado-toma">{% if toma.estado == "completa" %}<i class="ti ti-circle-check"></i>{% translate "Completa" %}{% elif toma.estado == "parcial" %}<i class="ti ti-circle-half-2"></i>{% translate "Parcial" %}{% elif toma.estado == "rechazada" %}<i class="ti ti-circle-x"></i>{% translate "Rechazada" %}{% else %}<i class="ti ti-clock"></i>{% translate "Sin anotar" %}{% endif %}</span>
+          </div>
+          {% for r in toma.lineas %}
+          <div class="gz-linea-comida">
+            <span class="text-truncate">{{ r.alimento.nombre }}</span>
+            <progress class="gz-progreso{% if r.estado == 'parcial' %} aviso{% elif r.estado == 'rechazada' %} alerta{% endif %}" max="{{ r.pautado_g|default:1|stringformat:'s' }}" value="{{ r.consumido_g|default:0|stringformat:'s' }}">{{ r.pct }} %</progress>
+            <span class="gz-gramos-txt">{% if r.consumido_g is not None %}<strong>{{ r.consumido_g|floatformat:"0" }}</strong>{% else %}<span class="text-secondary">–</span>{% endif %}<small>/{{ r.pautado_g|floatformat:"0" }} g</small></span>
+          </div>
+          {% if r.observaciones %}<div class="gz-nota-comida"><i class="ti ti-message-2"></i>{{ r.observaciones }}</div>{% endif %}
+          {% endfor %}
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="card"><div class="empty"><div class="empty-icon"><i class="ti ti-calendar-off"></i></div><p class="empty-title">{% translate "Nada pautado este día" %}</p></div></div></div>
+  {% endfor %}
+</div>
+{% endblock %}

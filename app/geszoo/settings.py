@@ -82,6 +82,8 @@ INSTALLED_APPS = [
     "diario",
     "enriquecimiento",
     "almacenes",
+    "seguridad",
+    "api",
 ]
 
 # Daphne (runserver ASGI) solo si está instalado: en la imagen siempre; en un entorno de
@@ -97,11 +99,14 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django_otp.middleware.OTPMiddleware",
+    "seguridad.middleware.PeticionMiddleware",
     "cuentas.middleware.MFARequeridoMiddleware",
     "cuentas.middleware.EmpresaActivaMiddleware",
     "cuentas.middleware.IdiomaUsuarioMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "seguridad.middleware.AuditoriaRespuestasMiddleware",
+    "seguridad.middleware.ErroresMiddleware",
 ]
 
 ROOT_URLCONF = "geszoo.urls"
@@ -209,6 +214,9 @@ CELERY_BEAT_SCHEDULE = {
     # Hoja diaria con 4 días de antelación (dieta pautada + medicación/suplementación).
     "hoja-diaria": {"task": "alimentacion.generar_hoja_diaria", "schedule": crontab(hour=2, minute=17)},
     "finalizar-pautas": {"task": "salud.finalizar_pautas", "schedule": crontab(hour=0, minute=41)},
+    # Índice de sesiones: quita las que Redis ya no tiene y cierra las abandonadas.
+    "podar-sesiones": {"task": "seguridad.podar_sesiones", "schedule": crontab(minute=23)},
+    "purgar-errores": {"task": "seguridad.purgar_errores", "schedule": crontab(hour=3, minute=37)},
 }
 
 # --- Sesiones -----------------------------------------------------------------
@@ -245,6 +253,11 @@ PASSWORD_RESET_TIMEOUT = int(env("PASSWORD_RESET_HORAS", "2")) * 3600
 # Intentos de login: tras LOGIN_MAX_FALLOS en LOGIN_BLOQUEO_MINUTOS se bloquea la cuenta/IP.
 LOGIN_MAX_FALLOS = int(env("LOGIN_MAX_FALLOS", "5"))
 LOGIN_BLOQUEO_MINUTOS = int(env("LOGIN_BLOQUEO_MINUTOS", "15"))
+# Bloqueo de la CUENTA (persistente, en seguridad.BloqueoCuenta) tras LOGIN_MAX_FALLOS_CUENTA
+# fallos seguidos; caduca a los LOGIN_BLOQUEO_CUENTA_MINUTOS (0 = hasta que la desbloquee
+# la administración). Se avisa con la regla «accesos_denegados».
+LOGIN_MAX_FALLOS_CUENTA = int(env("LOGIN_MAX_FALLOS_CUENTA", "10"))
+LOGIN_BLOQUEO_CUENTA_MINUTOS = int(env("LOGIN_BLOQUEO_CUENTA_MINUTOS", "60"))
 # MFA: obligatorio solo para el superadministrador (administrador global). Para el resto
 # está desactivado por defecto y lo activa el superadministrador usuario a usuario
 # (Usuario.mfa_obligatorio).
@@ -264,6 +277,22 @@ EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", "")
 EMAIL_TIMEOUT = 20
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "GesZoo <no-reply@polsatecles.com>")
 SERVER_EMAIL = DEFAULT_FROM_EMAIL
+
+# --- Errores y avisos ------------------------------------------------------------
+# Sin reglas de aviso para «errores», los errores se avisan a ERRORES_EMAIL.
+ERRORES_EMAIL = env_list("ERRORES_EMAIL")
+ERRORES_AVISO_MINUTOS = int(env("ERRORES_AVISO_MINUTOS", "30"))   # sin repetir aviso del mismo error
+ERRORES_DIAS_CONSERVAR = int(env("ERRORES_DIAS_CONSERVAR", "365"))
+ERRORES_JS_POR_MINUTO = int(env("ERRORES_JS_POR_MINUTO", "30"))
+AVISO_MASIVO_UMBRAL = int(env("AVISO_MASIVO_UMBRAL", "20"))
+AVISO_MASIVO_VENTANA_MIN = int(env("AVISO_MASIVO_VENTANA_MIN", "10"))
+
+# --- API externa ----------------------------------------------------------------------
+# Doble llave: el servidor la permite (API_PERMITIDA=true en el .env) Y el superadministrador
+# la activa en Seguridad → API. Por ahora está APAGADA: toda llamada recibe 503.
+API_PERMITIDA = env_bool("API_PERMITIDA", False)
+API_LIMITE_POR_MINUTO = int(env("API_LIMITE_POR_MINUTO", "60"))
+API_TOKEN_DIAS_MAX = int(env("API_TOKEN_DIAS_MAX", "365"))
 
 # --- Internacionalización -----------------------------------------------------
 # Castellano, valenciano e inglés. El valenciano usa el código «ca»: así los textos
@@ -321,6 +350,9 @@ LOGGING = {
     "loggers": {
         "django.security": {"handlers": ["consola"], "level": "WARNING", "propagate": False},
         "geszoo.auditoria": {"handlers": ["consola"], "level": "INFO", "propagate": False},
+        "geszoo.errores": {"handlers": ["consola"], "level": "WARNING", "propagate": False},
+        "geszoo.seguridad": {"handlers": ["consola"], "level": "INFO", "propagate": False},
+        "geszoo.api": {"handlers": ["consola"], "level": "INFO", "propagate": False},
     },
 }
 
@@ -335,3 +367,5 @@ if env_bool("GESZOO_TESTS", False):
     EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
     PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
     STORAGES["staticfiles"]["BACKEND"] = "django.contrib.staticfiles.storage.StaticFilesStorage"
+    for _nombre in ("geszoo.auditoria", "geszoo.seguridad", "geszoo.errores", "geszoo.api"):
+        LOGGING["loggers"][_nombre]["level"] = env("LOG_NIVEL_TESTS", "CRITICAL")

@@ -86,6 +86,7 @@ class Grafico:
     tipo: str = "lineas"            # lineas | barras
     unidad: str = ""
     alto: int = 190
+    clave: str = ""                 # = data-grafico-pdf del <canvas> que lo muestra en pantalla
 
 
 @dataclass
@@ -162,7 +163,93 @@ def _grafico(g, ancho):
     return d
 
 
-def pdf_bytes(titulo, bloques, empresa="", filtros=(), horizontal=False):
+# ------------------------------------------------------- gráficos tal y como se ven en pantalla
+MAX_GRAFICOS_PANTALLA = 40
+MAX_BYTES_GRAFICO = 3 * 1024 * 1024
+
+
+@dataclass
+class GraficoPantalla:
+    """Imagen de un gráfico tal y como lo ve el usuario (con las series que haya ocultado,
+    el rango elegido…), enviada por el navegador al pedir el PDF (static/js/app.js)."""
+    png: bytes
+    ancho: int
+    alto: int
+    ocultas: list = field(default_factory=list)
+
+
+def graficos_de_pantalla(request):
+    """{clave: GraficoPantalla} del POST «graficos». Cada imagen se valida y se vuelve a
+    codificar con Pillow (nunca se incrusta lo recibido tal cual). Lo no válido se ignora."""
+    import base64
+    import json
+
+    if request is None or request.method != "POST":
+        return {}
+    try:
+        lista = json.loads(request.POST.get("graficos") or "[]")
+    except ValueError:
+        return {}
+    salida = {}
+    if not isinstance(lista, list):
+        return salida
+    for g in lista[:MAX_GRAFICOS_PANTALLA]:
+        if not isinstance(g, dict):
+            continue
+        clave = str(g.get("clave") or "")[:80]
+        datos = str(g.get("png") or "")
+        ocultas = [str(x)[:100] for x in (g.get("ocultas") or []) if isinstance(x, (str, int, float))][:50]
+        png = None
+        if datos.startswith("data:image/png;base64,"):
+            try:
+                crudo = base64.b64decode(datos.split(",", 1)[1], validate=True)
+                if len(crudo) <= MAX_BYTES_GRAFICO:
+                    png = _png_limpio(crudo)
+            except (ValueError, OSError):
+                png = None
+        if clave and png:
+            salida[clave] = GraficoPantalla(png[0], png[1], png[2], ocultas)
+        elif clave and ocultas:
+            salida[clave] = GraficoPantalla(b"", 0, 0, ocultas)
+    return salida
+
+
+def _png_limpio(crudo):
+    """(png, ancho, alto) re-codificado sobre fondo blanco, o None si no es una imagen válida."""
+    from PIL import Image
+
+    with Image.open(io.BytesIO(crudo)) as img:
+        img.verify()
+    with Image.open(io.BytesIO(crudo)) as img:
+        if img.format != "PNG" or img.width > 6000 or img.height > 6000 or img.width < 10 or img.height < 10:
+            return None
+        img = img.convert("RGBA")
+        fondo = Image.new("RGB", img.size, "white")
+        fondo.paste(img, mask=img.getchannel("A"))
+        salida = io.BytesIO()
+        fondo.save(salida, "PNG", optimize=True)
+        return salida.getvalue(), img.width, img.height
+
+
+def _grafico_pantalla(g, pantalla, ancho):
+    """Título + imagen del gráfico como se ve, a todo el ancho y sin pasar de 10 cm de alto."""
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.lib.units import mm
+    from reportlab.platypus import Image, Paragraph
+
+    alto = ancho * pantalla.alto / pantalla.ancho
+    tope = 100 * mm
+    w, h = (ancho, alto) if alto <= tope else (ancho * tope / alto, tope)
+    titulo = Paragraph(f"<b>{_escapar(g.titulo)}</b>", ParagraphStyle("gt", fontName="Helvetica-Bold", fontSize=10,
+                                                                      leading=13, spaceAfter=3))
+    return [titulo, Image(io.BytesIO(pantalla.png), width=w, height=h)]
+
+
+def _escapar(texto):
+    return str(texto).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def pdf_bytes(titulo, bloques, empresa="", filtros=(), horizontal=False, pantalla=None):
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4, landscape
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
@@ -218,6 +305,14 @@ def pdf_bytes(titulo, bloques, empresa="", filtros=(), horizontal=False):
                                    ("TOPPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]))
             historia += [t, Spacer(1, 8)]
         elif isinstance(b, Grafico):
+            vista = (pantalla or {}).get(b.clave) if b.clave else None
+            if vista is not None and vista.png:
+                historia += [KeepTogether(_grafico_pantalla(b, vista, ancho)), Spacer(1, 8)]
+                continue
+            if vista is not None and vista.ocultas:
+                # Sin imagen válida: al menos sin las series que el usuario ocultó.
+                b = Grafico(b.titulo, b.etiquetas, [x for x in b.series if str(x.nombre) not in vista.ocultas],
+                            b.tipo, b.unidad, b.alto, b.clave)
             historia += [KeepTogether([_grafico(b, ancho)]), Spacer(1, 8)]
         elif isinstance(b, Tabla):
             if b.titulo:
@@ -249,8 +344,11 @@ def pdf_bytes(titulo, bloques, empresa="", filtros=(), horizontal=False):
 
 
 def pdf_respuesta(base, titulo, bloques, request=None, filtros=(), horizontal=False):
+    """PDF para descargar. Si el navegador envía los gráficos tal y como se ven (POST
+    «graficos»), se usan en lugar de dibujarlos de nuevo en el servidor."""
     empresa = getattr(request, "empresa", None) if request is not None else None
-    respuesta = HttpResponse(pdf_bytes(titulo, bloques, empresa or "", filtros, horizontal),
+    respuesta = HttpResponse(pdf_bytes(titulo, bloques, empresa or "", filtros, horizontal,
+                                       pantalla=graficos_de_pantalla(request)),
                              content_type="application/pdf")
     respuesta["Content-Disposition"] = f'inline; filename="{nombre_fichero(base, "pdf")}"'
     return respuesta

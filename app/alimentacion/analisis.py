@@ -186,14 +186,15 @@ def analisis(request):
                   (_("Consumido"), f"{kpis['consumido_kg']:.1f} kg"), (_("Pautado"), f"{kpis['pautado_kg']:.1f} kg"),
                   (_("kcal/día"), f"{kpis['kcal_dia']:.0f}"), (_("Días bajo el 80 %"), kpis["bajos"])]),
             Grafico(_("Consumo sobre lo pautado (%)"), etiquetas,
-                    [Serie(_("Total"), linea_total)] + [Serie(s["nombre"], s["valores"]) for s in series_ind]),
+                    [Serie(_("Total"), linea_total)] + [Serie(s["nombre"], s["valores"]) for s in series_ind],
+                    clave="pct"),
             Grafico(_("kcal pautadas y consumidas"), etiquetas,
-                    [Serie(_("Pautadas"), kcal_p, "#9fbdb8"), Serie(_("Consumidas"), kcal_c, "#f76707")],
-                    tipo="barras"),
+                    [Serie(_("kcal pautadas"), kcal_p, "#9fbdb8"), Serie(_("kcal consumidas"), kcal_c, "#f76707")],
+                    tipo="barras", clave="kcal"),
             Grafico(_("Consumo por alimento (kg)"), [a["alimento__nombre"][:14] for a in por_alimento],
                     [Serie(_("Pautado"), [float(a["pautado"] or 0) / 1000 for a in por_alimento], "#9fbdb8"),
                      Serie(_("Consumido"), [float(a["consumido"] or 0) / 1000 for a in por_alimento], "#0d8078")],
-                    tipo="barras"),
+                    tipo="barras", clave="alimentos"),
             Tabla([_("Individuo"), _("Especie"), _("Pautado (kg)"), _("Consumido (kg)"), _("%"),
                    _("Días con datos"), _("Días bajo el 80 %")],
                   [[f["individuo"].nombre, f["individuo"].especie, round(f["pautado_kg"], 2),
@@ -208,7 +209,7 @@ def analisis(request):
                 "alimentos_pautado": [round(float(a["pautado"] or 0) / 1000, 2) for a in por_alimento],
                 "alimentos_consumido": [round(float(a["consumido"] or 0) / 1000, 2) for a in por_alimento],
                 "txt": {"total": _("Total"), "kcal_p": _("kcal pautadas"), "kcal_c": _("kcal consumidas"),
-                        "kg_p": _("kg pautados"), "kg_c": _("kg consumidos")}}
+                        "kg_p": _("Pautado"), "kg_c": _("Consumido")}}
     if request.GET.get("json"):
         return JsonResponse(graficos)
     return render(request, "alimentacion/analisis.html", {

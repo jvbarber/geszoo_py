@@ -35,8 +35,8 @@ from organizacion.models import Departamento, Equipo
 from . import servicios
 from .configuracion import resolver
 from .forms import ComportamientoForm, ConfigForm, RolEntrenadorForm, SesionForm
-from .models import (BLOQUE_INFO, BLOQUES, Comportamiento, ConfiguracionDiario, ParticipanteSesion,
-                     ReglaComportamiento, RolEntrenador, SesionDiario, ValorComportamiento)
+from .models import (BLOQUE_INFO, BLOQUES, DECIMALES, Comportamiento, ConfiguracionDiario, ParticipanteSesion,
+                     ReglaComportamiento, RolEntrenador, SesionDiario, ValorComportamiento, redondear)
 
 
 def _exigir(usuario, accion, modulo="diario"):
@@ -85,6 +85,15 @@ def dia(request):
 
 
 # --- Formulario de sesión ------------------------------------------------------------------
+def _txt_input(valor, decimales, crudo=False):
+    """Valor para un <input type=number>: con punto y con los decimales configurados (4, no 4.00)."""
+    if valor is None or valor == "":
+        return ""
+    if crudo:   # lo que tecleó el usuario si no era válido, para que lo corrija
+        return str(valor)
+    return str(redondear(valor, decimales))
+
+
 def _contexto_formulario(request, individuo, form, config, filas=None, valores=None, errores_valores=None,
                          errores=None, sesion=None, token=None, comida=None):
     posibles = list(servicios.entrenadores_posibles(individuo))
@@ -105,7 +114,10 @@ def _contexto_formulario(request, individuo, form, config, filas=None, valores=N
     bloques = []
     for info, comps in config.por_bloque():
         bloques.append({"info": info, "comportamientos": [
-            {"obj": c, "valor": valores.get(c.pk), "error": (errores_valores or {}).get(c.pk)} for c in comps]})
+            {"obj": c, "valor": valores.get(c.pk), "error": (errores_valores or {}).get(c.pk),
+             "valor_txt": _txt_input(valores.get(c.pk), c.decimales, crudo=(errores_valores or {}).get(c.pk)),
+             "min_txt": _txt_input(c.minimo, c.decimales), "max_txt": _txt_input(c.maximo, c.decimales),
+             "paso_txt": _txt_input(c.paso_efectivo, c.decimales)} for c in comps]})
     ctx = {"individuo": individuo, "form": form, "config": config, "entrenadores": posibles, "roles": roles,
            "filas": filas_form, "bloques": bloques, "errores": errores or [], "sesion": sesion,
            "bloqueo_token": token, "max_filas": config.entrenadores_max,
@@ -324,11 +336,15 @@ def graficos(request, individuo):
     comps = {c.pk: c for c in Comportamiento.objects.filter(pk__in={f["comportamiento_id"] for f in filas})}
     series = {}
     for f in filas:
-        series.setdefault(f["comportamiento_id"], []).append([f["semana"].isoformat(), round(float(f["media"]), 2)])
+        # La media se redondea a los decimales del comportamiento (0 o 1).
+        decimales = comps[f["comportamiento_id"]].decimales
+        series.setdefault(f["comportamiento_id"], []).append([f["semana"].isoformat(),
+                                                             round(float(f["media"]), decimales)])
     sesiones = (SesionDiario.objects.filter(individuo=ind, fecha__gte=desde).annotate(semana=TruncWeek("fecha"))
                 .values("semana").annotate(n=Count("pk")).order_by("semana"))
     return JsonResponse({
         "comportamientos": [{"id": pk, "nombre": comps[pk].nombre, "bloque": comps[pk].bloque,
+                             "decimales": comps[pk].decimales, "unidad": comps[pk].unidad,
                              "bloque_nombre": str(BLOQUE_INFO[comps[pk].bloque]["nombre"]),
                              "color": BLOQUE_INFO[comps[pk].bloque]["color"], "datos": datos}
                             for pk, datos in series.items()],
@@ -442,6 +458,7 @@ class Comportamientos(TablaRemota):
         Columna("descripcion", gettext_lazy("Descripción")),
         Columna("minimo", gettext_lazy("Mín."), "numero"),
         Columna("maximo", gettext_lazy("Máx."), "numero"),
+        Columna("decimales", gettext_lazy("Decimales"), "opcion", opciones=DECIMALES),
         Columna("unidad", gettext_lazy("Unidad")),
         Columna("activo", gettext_lazy("Activo"), "bool"),
     ]

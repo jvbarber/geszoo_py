@@ -107,3 +107,17 @@ def error_403(request, exception=None):
 
 def error_404(request, exception=None):
     return render(request, "errores/404.html", status=404)
+
+
+def error_500(request):
+    """Página de error con el código que identifica el registro (seguridad.RegistroError)."""
+    from django.template import loader
+
+    try:
+        html = loader.render_to_string("errores/500.html", {"codigo": getattr(request, "error_uuid", "")},
+                                       request=request)
+    except Exception:   # si falla la plantilla, al menos el código
+        html = f"<h1>Error</h1><p>{getattr(request, 'error_uuid', '')}</p>"
+    from django.http import HttpResponseServerError
+
+    return HttpResponseServerError(html)

@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="{% static 'css/geszoo.css' %}">
   {% block css %}{% endblock %}
 </head>
-<body class="layout-fluid">
+<body class="layout-fluid" data-error-endpoint="{% url 'seguridad:error_js' %}">
 <div class="page">
   {% if user.is_authenticated %}{% include "parciales/menu.html" %}{% endif %}
   <div class="page-wrapper">
@@ -42,6 +42,7 @@
 {% if user.is_authenticated %}{% include "parciales/barra_inferior.html" %}{% endif %}
 <script src="{% static 'vendor/tabler/js/tabler.min.js' %}"></script>
 <script src="{% static 'vendor/tabulator/js/tabulator.min.js' %}"></script>
+<script src="{% static 'js/errores.js' %}"></script>
 <script src="{% static 'js/app.js' %}"></script>
 {% block js %}{% endblock %}
 </body>

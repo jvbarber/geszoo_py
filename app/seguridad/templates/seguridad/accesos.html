@@ -1,0 +1,16 @@
+{% extends "seguridad/lista.html" %}{% load i18n %}
+{% block antes_tabla %}
+{% if bloqueos %}
+<div class="card mb-3 border-warning">
+  <div class="card-header"><h3 class="card-title"><i class="ti ti-user-x me-2 text-warning"></i>{% translate "Cuentas bloqueadas" %}</h3></div>
+  <div class="list-group list-group-flush">
+    {% for b in bloqueos %}
+    <div class="list-group-item"><div class="d-flex flex-wrap gap-2 align-items-center">
+      <div class="me-auto"><strong>{{ b.usuario.email }}</strong><div class="small text-secondary">{{ b.motivo }} · {% translate "desde" %} {{ b.bloqueado_en|date:"d/m H:i" }}{% if b.ip %} · IP {{ b.ip }}{% endif %} · {% if b.hasta %}{% blocktranslate with h=b.hasta|date:"d/m H:i" %}se desbloquea sola el {{ h }}{% endblocktranslate %}{% else %}{% translate "hasta que se desbloquee a mano" %}{% endif %}</div></div>
+      {% if puede_editar %}<form method="post" action="{% url 'seguridad:desbloquear' b.usuario_id %}">{% csrf_token %}<button class="btn btn-warning"><i class="ti ti-lock-open me-1"></i>{% translate "Desbloquear" %}</button></form>{% endif %}
+    </div></div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

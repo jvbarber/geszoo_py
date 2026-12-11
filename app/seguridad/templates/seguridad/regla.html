@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load i18n %}
+{% block titulo %}{% translate "Regla de aviso" %}{% endblock %}
+{% block migas %}<div class="page-pretitle"><a href="{% url 'seguridad:avisos' %}">{% translate "Avisos" %}</a></div>{% endblock %}
+{% block cabecera %}{% if obj %}{{ obj.get_evento_display }}{% else %}{% translate "Nueva regla de aviso" %}{% endif %}{% endblock %}
+{% block contenido %}
+{% include subnav %}
+<form method="post" class="card gz-formulario-estrecho" novalidate>{% csrf_token %}
+  <div class="card-body">
+    {% for e in form.non_field_errors %}<div class="alert alert-danger">{{ e }}</div>{% endfor %}
+    {% include "parciales/campo.html" with campo=form.evento %}
+    {% include "parciales/campo.html" with campo=form.destinatarios %}
+    {% include "parciales/campo.html" with campo=form.activo %}
+    {% if global and not obj and empresa_activa %}<label class="form-check"><input class="form-check-input" type="checkbox" name="toda_plataforma" value="1"><span class="form-check-label">{% blocktranslate %}Para toda la plataforma (no solo {{ empresa_activa }}){% endblocktranslate %}</span></label>{% endif %}
+    <label class="form-check mt-2"><input class="form-check-input" type="checkbox" name="probar" value="1"><span class="form-check-label">{% translate "Enviar un correo de prueba al guardar" %}</span></label>
+  </div>
+  <div class="card-footer d-flex gap-2">
+    {% if obj %}<button class="btn btn-outline-danger me-auto" name="borrar" value="1" formnovalidate>{% translate "Borrar" %}</button>{% endif %}
+    <a class="btn ms-auto" href="{% url 'seguridad:avisos' %}">{% translate "Cancelar" %}</a>
+    <button class="btn btn-primary">{% translate "Guardar" %}</button>
+  </div>
+</form>
+{% endblock %}

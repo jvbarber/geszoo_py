@@ -1,8 +1,8 @@
 {% extends "acceso.html" %}{% load i18n %}
 {% block contenido %}
 {% if validlink %}
-<h2 class="h2 text-center mb-3">{% translate "Nueva contraseña" %}</h2>
-<form method="post" novalidate>{% csrf_token %}
+<div class="gz-acceso-cabecera"><span class="gz-acceso-icono"><i class="ti ti-key"></i></span><h2>{% translate "Nueva contraseña" %}</h2></div>
+<form method="post" novalidate class="gz-form-acceso">{% csrf_token %}
   {% for campo in form %}
   <div class="mb-3">
     <label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
@@ -11,7 +11,7 @@
     {% if campo.help_text %}<small class="form-hint">{{ campo.help_text|safe }}</small>{% endif %}
   </div>
   {% endfor %}
-  <div class="form-footer"><button type="submit" class="btn btn-primary w-100">{% translate "Guardar contraseña" %}</button></div>
+  <div class="form-footer"><button type="submit" class="btn btn-primary btn-lg w-100">{% translate "Guardar contraseña" %}</button></div>
 </form>
 {% else %}
 <div class="alert alert-warning">{% translate "El enlace no es válido o ha caducado. Solicita uno nuevo." %}</div>
